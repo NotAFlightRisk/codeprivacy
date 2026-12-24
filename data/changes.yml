@@ -2,6 +2,16 @@
 # .github/CONTRIBUTING.md
 
 - date: 2026-12-24
+  tool: coderabbit
+  kind: policy
+  title: CodeRabbit's docs say it's stopped taking new opt-outs from data storage
+  summary: You could opt out of its Knowledge Base, which stores things like learnings and pull request history. Its docs now say that only the opt-outs people already had still count, though its privacy policy still says that you can opt out. There's no date on the change, but the old wording was still there on 20 December.
+  url: https://docs.coderabbit.ai/knowledge-base
+  source: "CodeRabbit docs: Knowledge Base overview"
+  quote: "You can’t set a new opt-out in the dashboard or the API, and CodeRabbit doesn’t offer it for new use."
+  before: https://web.archive.org/web/20261220065545/https://docs.coderabbit.ai/knowledge-base
+
+- date: 2026-12-24
   tool: augment-code
   kind: correction
   title: Augment keeps your code until you delete it
@@ -327,6 +337,16 @@
   url: https://zed.dev/blog/terms-update
   source: "Zed: We Overhauled Our Terms of Service and Privacy Policy"
   quote: "will not retain or use Customer Data for the purpose of improving or training the Service or any AI Provider products, except to the extent Customer explicitly opts-in"
+
+- date: 2026-02-02
+  tool: coderabbit
+  kind: policy
+  title: CodeRabbit's terms no longer say that it trains on open-source code
+  summary: The line saying that it uses open-source project code to train its system was taken out, so its terms now just say that it doesn't train on customers' code. Its privacy policy still says that it trains on open source.
+  url: https://www.coderabbit.ai/legal/terms-of-service
+  source: "CodeRabbit: Terms of Service"
+  quote: "Neither CodeRabbit nor its Third-Party AI Model Providers use Customer's code to train any AI models."
+  before: https://web.archive.org/web/20251201131023/https://www.coderabbit.ai/terms-of-service
 
 - date: 2026-01-29
   tool: kilo-code
