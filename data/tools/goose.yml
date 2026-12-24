@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Goose
+vendor: Agentic AI Foundation
+kind: client
+site: https://goose-docs.ai/
+domains: [goose-docs.ai, github.com]
+route:
+  path:
+    value: direct
+    note: Goose's docs have it connecting to your provider from your own network, and say that your provider's policies cover what you send.
+    sources: [firewall, provider-terms]
+  keeps:
+    value: local
+    note: Goose says that all your conversations are stored on your machine, and that its logs are never sent to external servers or third parties.
+    sources: [stored-locally, never-sent]
+  telemetry:
+    value: opt-in
+    note: Goose says it asks before it collects anonymous usage data, and that this never includes your conversations or code.
+    sources: [asks-first, not-code]
+gotchas:
+  - text: Goose can run on your Claude Code or ChatGPT subscription instead of an API key, and then it's that plan's rules that cover what you send.
+    sources: [subscriptions, provider-terms]
+  - text: If you turn on its machine learning check for prompt injection, Goose sends your recent messages and tool calls to whichever service you've set up for it.
+    sources: [injection-endpoint]
+  - text: Goose's logs keep the raw text of its last 10 requests to a model on your machine, along with the replies.
+    sources: [request-logs, last-10]
+  - text: A diagnostics report has your session's messages in it, so Goose says to read it through before you share it.
+    sources: [diagnostics]
+looked:
+  - https://goose-docs.ai/
+  - https://goose-docs.ai/docs/quickstart/
+  - https://goose-docs.ai/docs/getting-started/providers/
+  - https://goose-docs.ai/docs/guides/acp-providers/
+  - https://goose-docs.ai/docs/guides/config-files/
+  - https://goose-docs.ai/docs/guides/environment-variables/
+  - https://goose-docs.ai/docs/guides/logs/
+  - https://goose-docs.ai/docs/guides/roaming-agents/
+  - https://goose-docs.ai/docs/guides/security/prompt-injection-detection/
+  - https://goose-docs.ai/docs/guides/sessions/session-management/
+  - https://goose-docs.ai/docs/guides/usage-data/
+  - https://goose-docs.ai/docs/troubleshooting/diagnostics-and-reporting/
+  - https://goose-docs.ai/docs/troubleshooting/known-issues/
+  - https://github.com/aaif-goose/goose/blob/main/GOVERNANCE.md
+sources:
+  provider-terms:
+    url: https://goose-docs.ai/docs/guides/usage-data/
+    title: "Goose Docs: Anonymous Usage Data"
+    quote: "your conversations, prompts, and information accessed by goose might be sent to the provider and subject to their data retention and privacy policies"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261010203105/https://goose-docs.ai/docs/guides/usage-data/
+  stored-locally:
+    url: https://goose-docs.ai/docs/guides/logs/
+    title: "Goose Docs: goose Logging System"
+    quote: "All conversations and interactions (both CLI and Desktop) are stored locally in the following locations"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261025141005/https://goose-docs.ai/docs/guides/logs/
+  never-sent:
+    url: https://goose-docs.ai/docs/guides/logs/
+    title: "Goose Docs: goose Logging System"
+    quote: "These logs are never sent to external servers or third parties, ensuring that all goose data remains private and under your control."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261025141005/https://goose-docs.ai/docs/guides/logs/
+  asks-first:
+    url: https://goose-docs.ai/docs/guides/usage-data/
+    title: "Goose Docs: Anonymous Usage Data"
+    quote: "On first use, goose asks for permission to collect anonymous usage data to help improve the product."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261010203105/https://goose-docs.ai/docs/guides/usage-data/
+  not-code:
+    url: https://goose-docs.ai/docs/guides/usage-data/
+    title: "Goose Docs: Anonymous Usage Data"
+    quote: "Collected usage data doesn't include your conversations, code, tool arguments, error messages, or any personal data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261010203105/https://goose-docs.ai/docs/guides/usage-data/
+  subscriptions:
+    url: https://goose-docs.ai/docs/guides/acp-providers/
+    title: "Goose Docs: ACP Providers"
+    quote: "ACP providers let you use goose with your existing Claude Code or ChatGPT Plus/Pro subscriptions"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261212061349/https://goose-docs.ai/docs/guides/acp-providers/
+  injection-endpoint:
+    url: https://goose-docs.ai/docs/guides/security/prompt-injection-detection/
+    title: "Goose Docs: Prompt Injection Detection"
+    quote: "When ML-based detection is enabled, tool call content and recent messages are sent to the configured endpoint for analysis."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260926025842/https://goose-docs.ai/docs/guides/security/prompt-injection-detection/
+  request-logs:
+    url: https://goose-docs.ai/docs/guides/logs/
+    title: "Goose Docs: goose Logging System"
+    quote: "LLM request logs capture the raw request and response data sent to language model providers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261025141005/https://goose-docs.ai/docs/guides/logs/
+  last-10:
+    url: https://goose-docs.ai/docs/guides/logs/
+    title: "Goose Docs: goose Logging System"
+    quote: "These logs use a numbered rotation system that keeps the 10 most recent completed requests"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261025141005/https://goose-docs.ai/docs/guides/logs/
+  diagnostics:
+    url: https://goose-docs.ai/docs/troubleshooting/diagnostics-and-reporting/
+    title: "Goose Docs: Diagnostics and Reporting"
+    quote: "Diagnostics bundles contain your session messages and system information. If your session includes sensitive data (API keys, personal information, proprietary code), review the contents before sharing publicly."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260513105249/https://goose-docs.ai/docs/troubleshooting/diagnostics-and-reporting/
+  firewall:
+    url: https://goose-docs.ai/docs/troubleshooting/known-issues/
+    title: "Goose Docs: Known Issues"
+    quote: "If you're behind a corporate proxy or firewall and goose cannot connect to your LLM provider, you may see errors like"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261128220430/https://goose-docs.ai/docs/troubleshooting/known-issues/
