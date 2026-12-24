@@ -162,6 +162,7 @@
 
   small {
     display: block;
+    text-wrap: balance;
     font-size: var(--text-xs);
     font-weight: 400;
     color: var(--text-muted);

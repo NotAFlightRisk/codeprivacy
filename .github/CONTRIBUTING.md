@@ -67,7 +67,9 @@ sources:
 - `quote` is word for word, in one piece, and 30 words at most
 - `sources` lists the ids of one or two sources that back the answer up. Only `not-stated` and `no-offer` can go without them
 - `optout` is only for plans that train by default, or don't say
-- If two of the vendor's pages disagree, add `conflict` with the other answer and its sources
+- If a tool keeps your code for longer in one place than another, give the longest time and explain the rest in the `note`
+- If zero retention only covers the model provider, not the tool itself, add `partial: true` to `zdr`
+- If two of the vendor's pages disagree, put its contract or terms ahead of its docs, and add `conflict` with the other answer and its sources
 - If a page needs JavaScript, add `by_hand: true` to its source, as the daily check can't read it
 
 Only quote the vendor's own site. Press, reviews and forums don't count.

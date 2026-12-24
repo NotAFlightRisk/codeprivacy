@@ -84,10 +84,12 @@ function checkTool(raw: RawTool, flag: Flag, today: string) {
   ids.forEach((id, at) => {
     if (ids.indexOf(id) !== at) flag(['plans', at, 'id'], 'is already used by another plan');
   });
-  raw.plans?.forEach(({ trains, optout }, at) => {
+  raw.plans?.forEach(({ trains, optout, retention, zdr }, at) => {
     const matters = ['default-on', 'not-stated'].includes(trains.value);
     if (matters && !optout) flag(['plans', at], 'needs optout, since this plan might train');
     if (!matters && optout) flag(['plans', at, 'optout'], "can go, there's nothing to opt out of");
+    if (zdr.value === 'default' && !zdr.partial && retention.value !== 'none')
+      flag(['plans', at, 'zdr'], "can't be on by default when the plan keeps things, unless it's partial");
   });
 
   for (const { path, cell } of cellsOf(raw)) {

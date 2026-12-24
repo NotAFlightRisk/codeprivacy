@@ -35,11 +35,11 @@
 <section class="section" aria-labelledby="answers">
   <h2 id="answers">What the answers mean</h2>
   <div class="fields">
-    {#each data.fields as { id, question, options } (id)}
+    {#each data.fields as { id, question, options, partial } (id)}
       <div {id}>
         <h3>{question}</h3>
         <dl>
-          {#each Object.values(options) as { label, meaning, tone } (label)}
+          {#each Object.values( { ...options, ...(partial && { partial }) } ) as { label, meaning, tone } (label)}
             <div>
               <dt data-tone={tone}><span>{label}</span></dt>
               <dd>{meaning}</dd>
@@ -52,11 +52,15 @@
 </section>
 
 <section class="section" aria-labelledby="disagree">
-  <h2 id="disagree">When pages disagree</h2>
+  <h2 id="disagree">When there's more than one answer</h2>
   <div class="prose">
     <p>
-      Sometimes two pages from the same vendor say different things. We quote both, and say that
-      they disagree.
+      Sometimes a vendor's pages don't agree. We quote both, and put its contract or terms ahead of
+      its docs.
+    </p>
+    <p>
+      A tool can keep your code for longer in one place than another, like a chat in the cloud and
+      one in your editor. We give the longest time, and explain the rest beside it.
     </p>
   </div>
 </section>

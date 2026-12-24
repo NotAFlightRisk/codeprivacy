@@ -76,6 +76,7 @@ plans:
       sources: [enterprise-deletion, stores-threads]
     zdr:
       value: self-serve
+      partial: true
       note: Amp's terms let an admin limit the workspace to zero retention models, but that covers the model providers, and Amp still stores your threads.
       sources: [terms-zdr-setting, stores-threads]
 gotchas:

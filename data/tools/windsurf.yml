@@ -44,6 +44,7 @@ plans:
       sources: [docs-retention]
     zdr:
       value: self-serve
+      partial: true
       note: Opting out of training turns it on with Cognition's model providers, but the terms don't promise it for Cognition itself.
       sources: [tos-zdr, docs-zdr]
   - id: teams
@@ -64,6 +65,7 @@ plans:
       sources: [docs-retention]
     zdr:
       value: self-serve
+      partial: true
       note: An admin's training opt-out turns it on with Cognition's model providers, but the terms don't promise it for Cognition itself.
       sources: [tos-zdr, docs-zdr]
   - id: enterprise

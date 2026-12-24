@@ -47,6 +47,7 @@ function cell(field: Field) {
   const claim = { value, sources: list(text, { minItems: 1, maxItems: 2 }) };
   return map(['value'], {
     ...claim,
+    ...(field.partial && { partial: { const: true, description: field.partial.meaning } }),
     note: { ...text, description: 'Our plain reading of the quote, in a sentence' },
     conflict: map(['value', 'sources'], claim)
   });
