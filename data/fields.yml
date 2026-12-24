@@ -14,11 +14,11 @@ fields:
       opt-in:
         label: Only if you opt in
         tone: choice
-        meaning: The vendor states it won't train on them unless you choose to share them.
+        meaning: The vendor states it won't train on them unless you, or whoever runs the account, allow it.
       never:
         label: Doesn't train
         tone: clear
-        meaning: The vendor states it doesn't train on them on this plan.
+        meaning: The vendor states it doesn't train on them on this plan, and doesn't mention a way to allow it.
       not-stated:
         label: Not stated
         tone: unknown
