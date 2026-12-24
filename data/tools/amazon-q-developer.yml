@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Amazon Q Developer
+vendor: AWS
+kind: assistant
+site: https://aws.amazon.com/q/developer/
+domains: [aws.amazon.com]
+plans:
+  - id: free
+    label: Free Tier
+    type: individual
+    price: free
+    closed: true
+    trains:
+      value: default-on
+      note: AWS calls it service improvement, and its terms say that can include training its models and its affiliates'.
+      sources: [training-faq, training-terms]
+    optout:
+      value: you
+      note: AWS says you can opt out in your IDE's settings, or with an AWS Organizations policy.
+      sources: [optout-terms, optout-docs]
+    retention:
+      value: not-stated
+      note: AWS says console chats are deleted after 90 days, but gives no period for the Free Tier content it might keep to improve the service.
+      sources: [retention-faq, retention-console]
+    zdr: { value: no-offer }
+  - id: pro
+    label: Pro Tier
+    type: team
+    price: paid
+    closed: true
+    trains:
+      value: never
+      note: AWS says Pro content isn't used for service improvement or to train its foundation models.
+      sources: [training-pro-faq, training-pro-docs]
+    retention:
+      value: not-stated
+      note: AWS says console chats are deleted after 90 days, but gives no period for the questions, replies and code it stores from the IDE.
+      sources: [storage-docs, retention-console]
+    zdr: { value: no-offer }
+gotchas:
+  - text: New sign-ups closed on 15 May 2026, and support for the IDE plugins and paid plans ends on 30 April 2027. AWS points people to Kiro.
+    sources: [end-of-support, signups-closed]
+  - text: On the Free Tier there isn't one opt-out. The AWS console, each IDE and the command line have their own.
+    sources: [optout-depends]
+  - text: AWS says it may collect usage data on Pro as well as Free unless you turn it off in your IDE, and that it doesn't contain your code.
+    sources: [telemetry-faq, telemetry-no-code]
+  - text: Code it upgrades for you, such as a Java version bump, can be downloaded for up to 30 days afterwards.
+    sources: [transform-30]
+looked:
+  - https://aws.amazon.com/q/developer/faqs/
+  - https://aws.amazon.com/q/developer/pricing/
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/opt-out-IDE.html
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-protection.html
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-encryption.html
+  - https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html
+  - https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  - https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html
+  - https://docs.aws.amazon.com/assistant/latest/userguide/data-storage.html
+sources:
+  training-terms:
+    url: https://aws.amazon.com/service-terms/
+    title: AWS Service Terms, section 50.13.2
+    quote: "we may also use Amazon Q Content that does not contain personal data to develop and improve AWS and affiliate machine-learning and artificial intelligence technologies including to train machine-learning models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218220118/https://aws.amazon.com/service-terms/
+  training-faq:
+    url: https://aws.amazon.com/q/developer/faqs/
+    title: Amazon Q Developer FAQs
+    quote: "Unless explicitly opted out, content from Amazon Q Developer Free Tier might also be used to enhance and improve the quality of FMs."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260818185411/https://aws.amazon.com/q/developer/faqs/
+  training-pro-faq:
+    url: https://aws.amazon.com/q/developer/faqs/
+    title: Amazon Q Developer FAQs
+    quote: "For users who access Amazon Q Developer with the Pro Tier, your content is not used for service improvement, or to train any underlying foundation models (FMs)."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260818185411/https://aws.amazon.com/q/developer/faqs/
+  training-pro-docs:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+    title: "Amazon Q Developer User Guide: Amazon Q Developer service improvement"
+    quote: "We do not use content from Amazon Q Developer Pro or Amazon Q Business for service improvement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123064653/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+  optout-docs:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+    title: "Amazon Q Developer User Guide: Amazon Q Developer service improvement"
+    quote: "In the IDE, for Amazon Q Developer Free Tier, adjust your settings in the IDE."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123064653/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+  optout-terms:
+    url: https://aws.amazon.com/service-terms/
+    title: AWS Service Terms, section 50.13.3
+    quote: "You may instruct AWS not to use and store Amazon Q Content for service improvement as described in this Section 50.13"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218220118/https://aws.amazon.com/service-terms/
+  optout-depends:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+    title: "Amazon Q Developer User Guide: Amazon Q Developer service improvement"
+    quote: "The way you opt out of Amazon Q Developer Free Tier using content for service improvement depends on the environment where you use Amazon Q."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123064653/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
+  retention-faq:
+    url: https://aws.amazon.com/q/developer/faqs/
+    title: Amazon Q Developer FAQs
+    quote: "For Amazon Q Developer Free Tier users, we might retain content for the purpose of service improvement, based on a user's settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260818185411/https://aws.amazon.com/q/developer/faqs/
+  storage-docs:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html
+    title: "Amazon Q Developer User Guide: Data storage in Amazon Q Developer"
+    quote: "Amazon Q stores your questions, its responses, and additional context, such as console metadata and code, to generate responses to your questions and requests."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207131058/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html
+  retention-console:
+    url: https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html
+    title: "AWS assistant User Guide: Using the AWS assistant (Amazon Q in the console until November 2026)"
+    quote: "The AWS assistant deletes a conversation when you don't ask a new question in it for 90 days. It also deletes messages older than 90 days"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104334/https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html
+  telemetry-faq:
+    url: https://aws.amazon.com/q/developer/faqs/
+    title: Amazon Q Developer FAQs
+    quote: "AWS might collect and use client-side telemetry and usage metrics for service improvement purposes for both the Pro and Free Tiers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260818185411/https://aws.amazon.com/q/developer/faqs/
+  telemetry-no-code:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/opt-out-IDE.html
+    title: "Amazon Q Developer User Guide: Opt out of sharing your data in the IDE and command line"
+    quote: "Your client-side telemetry does not contain actual code."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207131058/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/opt-out-IDE.html
+  end-of-support:
+    url: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+    title: "AWS DevOps Blog: Amazon Q Developer end-of-support announcement"
+    quote: "Amazon Q Developer IDE plugins and paid Subscriptions will reach end of support on April 30, 2027, giving customers 12 months to transition to Kiro."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215021330/https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  signups-closed:
+    url: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+    title: "AWS DevOps Blog: Amazon Q Developer end-of-support announcement"
+    quote: "New signups will no longer available starting May 15, 2026."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215021330/https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  transform-30:
+    url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/how-CT-works.html
+    title: "Amazon Q Developer User Guide: How Amazon Q Developer transforms code"
+    quote: "The transformed code is available up to 30 days after the transformation completes."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209102409/https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/how-CT-works.html

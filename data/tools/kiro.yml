@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Kiro
+vendor: AWS
+kind: assistant
+site: https://kiro.dev/
+domains: [kiro.dev]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Kiro says it collects Free Tier content for service improvement by default, and that this can include model training.
+      sources: [training-docs, training-purpose]
+    optout:
+      value: you
+      note: Kiro says Free Tier users can opt out of sharing their content.
+      sources: [optout-docs]
+    retention:
+      value: not-stated
+      note: Kiro says it may store Free inputs for up to 60 days for abuse checks, but gives no period for service improvement content.
+      sources: [abuse-free]
+    zdr: { value: no-offer }
+  - id: pro
+    label: Pro, Pro+, Pro Max and Power
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Kiro says it collects individual subscribers' content for service improvement by default, and that this can include model training.
+      sources: [training-docs, training-purpose]
+    optout:
+      value: you
+      note: Kiro says individual subscribers can opt out of sharing their content.
+      sources: [optout-docs]
+    retention:
+      value: not-stated
+      note: Kiro says web sessions expire 90 days after their last activity, but gives no period for the IDE or CLI.
+      sources: [web-sessions]
+    zdr: { value: no-offer }
+  - id: teams
+    label: Teams and enterprises (credit pooling)
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Kiro says it doesn't use enterprise users' content for service improvement, and counts everyone in a credit pool as one.
+      sources: [training-enterprise, enterprise-user]
+    retention:
+      value: not-stated
+      note: Kiro says web sessions expire 90 days after their last activity, but gives no period for the other content it stores to run the service.
+      sources: [storage-enterprise, web-sessions]
+    zdr: { value: no-offer }
+  - id: enterprise-tiers
+    label: Enterprise Pro, Pro+, Pro Max and Power
+    type: enterprise
+    price: paid
+    closed: true
+    trains:
+      value: never
+      note: Kiro says it doesn't use enterprise users' content for service improvement, and counts anyone subscribed through the AWS console as one.
+      sources: [training-enterprise, enterprise-user]
+    retention:
+      value: not-stated
+      note: Kiro says web sessions expire 90 days after their last activity, but gives no period for the other content it stores to run the service.
+      sources: [storage-enterprise, web-sessions]
+    zdr: { value: no-offer }
+gotchas:
+  - text: On the paid tiers it comes down to how you sign in. With GitHub, Google or an AWS Builder ID you count as an individual, so your content can be used for training unless you opt out.
+    sources: [individual-signin]
+  - text: Kiro Web has its own opt-out switch, separate from the ones in the IDE and CLI.
+    sources: [optout-web]
+  - text: On the Free plan, opting out doesn't stop Kiro storing your inputs to check for abuse.
+    sources: [abuse-optout]
+  - text: All traffic to Claude Fable 5.1 and 5.2, which only enterprise admins can switch on, is kept for up to 30 days to check for abuse.
+    sources: [fable-30]
+  - text: On the enterprise plans, an admin can log every chat and inline suggestion to the company's own storage.
+    sources: [prompt-logging]
+looked:
+  - https://kiro.dev/pricing/
+  - https://kiro.dev/faq/
+  - https://kiro.dev/docs/privacy-and-security/
+  - https://kiro.dev/docs/privacy-and-security/data-protection/
+  - https://kiro.dev/docs/privacy-and-security/compliance-validation/
+  - https://kiro.dev/docs/privacy-and-security/infrastructure-security/
+  - https://kiro.dev/docs/enterprise/concepts/
+  - https://kiro.dev/docs/enterprise/monitor-and-track/prompt-logging/
+  - https://kiro.dev/docs/billing/deleting-account/
+  - https://kiro.dev/docs/web/using-the-agent/
+  - https://kiro.dev/docs/cloud-sessions/
+  - https://kiro.dev/blog/fable-5-2/
+sources:
+  training-docs:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, opt out of data sharing"
+    quote: "By default, Kiro collects usage data, errors, crash reports, and other metrics as well as content for service improvement from Kiro Free Tier users and Kiro individual subscribers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  training-purpose:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, service improvement"
+    quote: "Kiro may use this content, for example, to provide better responses to common questions, fix Kiro operational issues, for de-bugging, or for model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  training-enterprise:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, service improvement"
+    quote: "We do not use content from Kiro enterprise users for service improvement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  enterprise-user:
+    url: https://kiro.dev/docs/enterprise/concepts/
+    title: "Kiro docs: Concepts, Kiro enterprise user"
+    quote: "A user that you have subscribed to a Kiro tier or added to a Kiro credit pool through the AWS console."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261204214323/https://kiro.dev/docs/enterprise/concepts/
+  individual-signin:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, service improvement"
+    quote: "Users that have a paid Kiro subscription and access it through a social login provider (like GitHub or Google) or through AWS Builder ID are considered individual subscribers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  optout-docs:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, opt out of data sharing"
+    quote: "This section explains how to opt out of sharing your data in Kiro for Kiro Free Tier and Kiro individual subscribers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  optout-web:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, opt out on the web"
+    quote: "Allow AWS to use your Kiro Web content for service improvement"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  abuse-free:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, abuse detection"
+    quote: "for Free Tier users we may store your inputs for up to 60 days (unless otherwise required by law)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  abuse-optout:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, opt out of data sharing"
+    quote: "opting out of sharing your data for service improvement does not affect our ability to store your inputs for abuse detection purposes"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  fable-30:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, abuse detection"
+    quote: "For Anthropic Claude Fable 5.2 and Claude Fable 5.1, all traffic will be retained for up to 30 days"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  prompt-logging:
+    url: https://kiro.dev/docs/enterprise/monitor-and-track/prompt-logging/
+    title: "Kiro docs: Logging user prompts"
+    quote: "Kiro admins can enable the logging of all inline suggestions and chat conversations that users have in the Kiro IDE or the Kiro CLI."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104424/https://kiro.dev/docs/enterprise/monitor-and-track/prompt-logging/
+  storage-enterprise:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs: Data protection, data storage"
+    quote: "your content, such as prompts and responses, may be stored in the region where your profile is configured in order to provide and maintain the service"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  web-sessions:
+    url: https://kiro.dev/docs/web/using-the-agent/
+    title: "Kiro docs: Using the agent, data retention"
+    quote: "Sessions expire 90 days after their last activity."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261105041748/https://kiro.dev/docs/web/using-the-agent/

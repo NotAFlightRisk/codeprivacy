@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Zed
+vendor: Zed Industries
+kind: assistant
+site: https://zed.dev/
+domains: [zed.dev]
+plans:
+  - id: personal
+    label: Personal
+    type: individual
+    price: free
+    trains:
+      value: opt-in
+      note: Zed says data sharing is opt-in on its free plan, for example when you rate an AI reply.
+      sources: [terms-training, free-pro-opt-in]
+    retention:
+      value: none
+      note: Zed says it doesn't keep prompts or code by default, but this plan uses your own keys or agents, so your provider's terms apply.
+      sources: [no-retain-default, provider-own-terms]
+    zdr:
+      value: no-offer
+      note: Zed's zero retention agreements cover its hosted models, which it says need a Pro, Student or Business plan.
+      sources: [hosted-needs-plan, provider-zdr]
+  - id: pro
+    label: Pro
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: Zed says sharing is opt-in, by rating an AI reply or by joining edit prediction training on open source projects.
+      sources: [terms-training, free-pro-opt-in]
+    retention:
+      value: none
+      note: Zed says it doesn't keep prompts or code by default, though Anthropic keeps what you send its Fable models for at least 30 days.
+      sources: [not-retained, covered-models]
+    zdr:
+      value: default
+      note: Zed says its provider agreements require zero retention, except for models whose makers keep prompts for safety checks, like Anthropic's Fable.
+      sources: [provider-zdr]
+  - id: student
+    label: Student
+    type: individual
+    price: free
+    closed: true
+    trains:
+      value: opt-in
+      note: Zed's terms say it won't train on your data unless you opt in through a specific feature.
+      sources: [terms-training]
+    retention:
+      value: none
+      note: Zed says it doesn't keep prompts or code by default, only what you share as feedback or training data.
+      sources: [not-retained]
+    zdr:
+      value: default
+      note: Zed says its provider agreements require zero retention, and this plan's hosted AI credits only cover OpenAI's GPT Luna models.
+      sources: [provider-zdr, student-luna]
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Zed says sharing is off by default, and only an admin can switch it on.
+      sources: [business-off, business-members]
+    retention:
+      value: none
+      note: Zed says it doesn't keep prompts or code by default, though Anthropic keeps what you send its Fable models for at least 30 days.
+      sources: [not-retained, covered-models]
+    zdr:
+      value: default
+      note: Zed says its provider agreements require zero retention, except for models whose makers keep prompts for safety checks, like Anthropic's Fable.
+      sources: [provider-zdr]
+gotchas:
+  - text: Zed says it can't opt out of Anthropic keeping prompts to its Fable models, and that using your own API key doesn't avoid it either.
+    sources: [covered-no-opt-out, own-key-no-help]
+  - text: Rating an AI reply sends Zed the whole conversation, not just the reply you rated.
+    sources: [rating-sends-thread]
+  - text: If you opt in to edit prediction training, Zed may put code samples from your open source projects in a public dataset.
+    sources: [public-dataset]
+  - text: With your own API keys, a gateway or an external agent like Claude Agent, that company's terms apply rather than Zed's.
+    sources: [own-keys]
+looked:
+  - https://zed.dev/pricing
+  - https://zed.dev/business
+  - https://zed.dev/privacy
+  - https://zed.dev/privacy-policy
+  - https://zed.dev/terms/zed
+  - https://zed.dev/blog/terms-update
+  - https://zed.dev/docs/ai/privacy-and-security
+  - https://zed.dev/docs/ai/ai-improvement
+  - https://zed.dev/docs/business/privacy
+  - https://zed.dev/docs/business/overview
+  - https://zed.dev/docs/business/admin-controls
+  - https://zed.dev/docs/account/plans-and-pricing
+  - https://zed.dev/docs/telemetry
+sources:
+  free-pro-opt-in:
+    url: https://zed.dev/docs/business/privacy
+    title: Zed docs, Privacy for Business
+    quote: "On Free and Pro, data sharing is opt-in"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220115300/https://zed.dev/docs/business/privacy
+  terms-training:
+    url: https://zed.dev/terms/zed
+    title: Zed Product Terms
+    quote: "will not retain or use Customer Data for the purpose of improving or training the Services or any such AI Provider's products, except to the extent Customer explicitly opts in"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261212144950/https://zed.dev/terms/zed
+  not-retained:
+    url: https://zed.dev/docs/telemetry
+    title: Zed docs, Telemetry in Zed
+    quote: "Zed does not store your prompts or code unless you explicitly share feedback or opt into Edit Prediction training data collection."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261112181914/https://zed.dev/docs/telemetry
+  no-retain-default:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "Zed does not retain your prompts or code context by default."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  provider-own-terms:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "The provider handles requests under its own terms."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  own-keys:
+    url: https://zed.dev/docs/business/privacy
+    title: Zed docs, Privacy for Business
+    quote: "Bring-your-own-key, gateways, local or self-hosted models, External Agents, and Terminal Threads are subject to each provider, gateway, server, agent, or CLI’s own terms."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220115300/https://zed.dev/docs/business/privacy
+  hosted-needs-plan:
+    url: https://zed.dev/docs/account/plans-and-pricing
+    title: Zed docs, Plans & Pricing
+    quote: "Zed’s hosted models and Edit Predictions require a Pro, Student, or Business plan."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205180551/https://zed.dev/docs/account/plans-and-pricing
+  provider-zdr:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "For Zed-hosted models, Zed has no-training commitments from model providers, and provider agreements require zero data retention for inference requests except for provider-designated models with safety retention"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  covered-models:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "Anthropic retains prompts and outputs for models it designates as Covered Models, including Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5, for at least 30 days"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  covered-no-opt-out:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "Zed cannot opt out of this retention; it applies wherever these models are served."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  own-key-no-help:
+    url: https://zed.dev/docs/ai/privacy-and-security
+    title: Zed docs, AI Privacy
+    quote: "Switching to your own API key or subscription does not avoid this retention for covered models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210143244/https://zed.dev/docs/ai/privacy-and-security
+  student-luna:
+    url: https://zed.dev/docs/account/plans-and-pricing
+    title: Zed docs, Plans & Pricing
+    quote: "The Zed Student plan includes unlimited Edit Predictions and $10/month in hosted AI credits for GPT Luna only."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205180551/https://zed.dev/docs/account/plans-and-pricing
+  business-off:
+    url: https://zed.dev/docs/business/admin-controls
+    title: Zed docs, Admin Controls
+    quote: "On Business, it’s off by default and controlled by the Agent Thread Feedback and Edit Prediction Feedback toggles above."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261115200245/https://zed.dev/docs/business/admin-controls
+  business-members:
+    url: https://zed.dev/docs/business/privacy
+    title: Zed docs, Privacy for Business
+    quote: "Members can’t opt in individually. Administrators can enable Edit Prediction Feedback to allow this."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220115300/https://zed.dev/docs/business/privacy
+  rating-sends-thread:
+    url: https://zed.dev/docs/ai/ai-improvement
+    title: Zed docs, Feedback and Training Data
+    quote: "Rating an AI response sends the conversation thread to Zed."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205143520/https://zed.dev/docs/ai/ai-improvement
+  public-dataset:
+    url: https://zed.dev/docs/ai/ai-improvement
+    title: Zed docs, Feedback and Training Data
+    quote: "The training dataset is publicly available at huggingface.co/datasets/zed-industries/zeta."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205143520/https://zed.dev/docs/ai/ai-improvement

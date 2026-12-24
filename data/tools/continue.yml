@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Continue
+vendor: Continue
+kind: client
+site: https://continue.dev/
+domains: [continue.dev, github.com]
+route:
+  path:
+    value: direct
+    note: Continue's guide to its GitHub review bot says code goes straight to the model you set up, and that no Continue service reads it.
+    sources: [direct-llm, no-hosted]
+  keeps:
+    value: local
+    note: Continue's docs say it stores its data in a folder on your computer, including the development data it logs.
+    sources: [data-folder, dev-data]
+  telemetry:
+    value: none
+    note: Continue says its last release, 2.0.0, took telemetry out, though its older privacy notice still describes an opt-out.
+    sources: [telemetry-removed]
+    conflict:
+      value: opt-out
+      sources: [privacy-telemetry]
+gotchas:
+  - text: Continue was bought by Cursor, and its code is read-only and no longer maintained.
+    sources: [acquired, unmaintained]
+  - text: On older versions, Continue's docs say to turn off "Allow Anonymous Telemetry" in the settings to stop it contacting PostHog.
+    sources: [offline-guide]
+  - text: Continue logs development data on your computer, and a config can have it sent to a remote address as well.
+    sources: [dev-data-remote]
+looked:
+  - https://continue.dev/
+  - https://continue.dev/privacy/
+  - https://docs.continue.dev/cli/quickstart
+  - https://docs.continue.dev/customize/deep-dives/development-data
+  - https://docs.continue.dev/customize/model-providers/overview
+  - https://docs.continue.dev/customize/model-providers/top-level/anthropic
+  - https://docs.continue.dev/customize/model-providers/top-level/openai
+  - https://docs.continue.dev/customize/models
+  - https://docs.continue.dev/customize/overview
+  - https://docs.continue.dev/guides/running-continue-without-internet
+  - https://docs.continue.dev/ide-extensions/install
+  - https://github.com/continuedev/continue
+sources:
+  data-folder:
+    url: https://docs.continue.dev/faqs
+    title: "Continue Docs: FAQs"
+    quote: "Continue stores its data in the ~/.continue directory"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261119223715/https://docs.continue.dev/faqs
+  dev-data:
+    url: https://docs.continue.dev/customize/deep-dives/development-data
+    title: "Continue Docs: How to Collect and Manage Development Data in Continue"
+    quote: "By default, this development data is saved to .continue/dev_data on your local machine."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214200544/https://docs.continue.dev/customize/deep-dives/development-data
+  telemetry-removed:
+    url: https://github.com/continuedev/continue
+    title: "Continue on GitHub: README"
+    quote: "This included removing anonymous telemetry, pulling out authentication, squashing bugs, and more."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222023941/https://github.com/continuedev/continue
+  privacy-telemetry:
+    url: https://continue.dev/privacy/
+    title: "Continue Privacy Notice"
+    quote: "This data may be collected from both our open-source (unless you choose to opt-out of such data sharing) and our non-open-source offerings (including our website)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214200544/https://continue.dev/privacy/
+  offline-guide:
+    url: https://docs.continue.dev/guides/running-continue-without-internet
+    title: "Continue Docs: How to Run Continue Without Internet"
+    quote: "Turn off \"Allow Anonymous Telemetry\" in the user settings. This will stop Continue from attempting requests to PostHog"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209234301/https://docs.continue.dev/guides/running-continue-without-internet
+  acquired:
+    url: https://continue.dev/
+    title: "Continue has joined Cursor"
+    quote: "Continue was acquired by Cursor."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222023926/https://continue.dev/
+  unmaintained:
+    url: https://github.com/continuedev/continue
+    title: "Continue on GitHub: README"
+    quote: "repository is no longer actively maintained and is read-only for all users"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222023941/https://github.com/continuedev/continue
+  dev-data-remote:
+    url: https://docs.continue.dev/customize/deep-dives/development-data
+    title: "Continue Docs: How to Collect and Manage Development Data in Continue"
+    quote: "You can also configure custom destinations for your data, including remote HTTP endpoints and local file directories."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214200544/https://docs.continue.dev/customize/deep-dives/development-data
+  direct-llm:
+    url: https://github.com/continuedev/continue/blob/main/docs/guides/github-pr-review-bot.mdx
+    title: "Continue on GitHub: Code Review Bot with Continue and GitHub Actions"
+    quote: "Runs in your GitHub Actions runner (code is sent directly to your configured LLM)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104420/https://github.com/continuedev/continue/blob/main/docs/guides/github-pr-review-bot.mdx
+  no-hosted:
+    url: https://github.com/continuedev/continue/blob/main/docs/guides/github-pr-review-bot.mdx
+    title: "Continue on GitHub: Code Review Bot with Continue and GitHub Actions"
+    quote: "No hosted Continue service reads your code."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104420/https://github.com/continuedev/continue/blob/main/docs/guides/github-pr-review-bot.mdx

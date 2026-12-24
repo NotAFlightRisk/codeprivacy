@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Devin Desktop
+formerly: Windsurf
+vendor: Cognition
+kind: assistant
+site: https://devin.ai/desktop
+domains: [devin.ai, cognition.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Cognition's terms say it may use your data for model training, and its docs say that's the default.
+      sources: [tos-training, docs-default]
+    optout:
+      value: nobody
+      note: The terms only give the opt-out to paid plans, so Free doesn't get one.
+      sources: [tos-paid-optout, docs-optout]
+    retention:
+      value: account
+      note: Cognition says it keeps data for as long as you're a customer, unless you tell it otherwise.
+      sources: [docs-retention]
+    zdr:
+      value: no-offer
+      note: The terms only bring in zero retention with the training opt-out, which is for paid plans.
+      sources: [tos-paid-optout, tos-zdr]
+  - id: pro-and-max
+    label: Pro and Max
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Cognition's terms say it may use your data for model training unless you opt out.
+      sources: [tos-training, docs-default]
+    optout:
+      value: you
+      note: Paid plans can opt out by turning off a setting called Allow training.
+      sources: [tos-paid-optout, docs-optout]
+    retention:
+      value: account
+      note: Cognition says it keeps data for as long as you're a customer, unless you tell it otherwise.
+      sources: [docs-retention]
+    zdr:
+      value: self-serve
+      note: Opting out of training turns it on with Cognition's model providers, but the terms don't promise it for Cognition itself.
+      sources: [tos-zdr, docs-zdr]
+  - id: teams
+    label: Teams
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Cognition's terms say it may use your team's data for model training unless an admin opts out.
+      sources: [tos-training, docs-default]
+    optout:
+      value: admin
+      note: The terms say only an administrator can opt a Teams plan out.
+      sources: [tos-teams-optout, docs-teams-optout]
+    retention:
+      value: account
+      note: Cognition says it keeps data for as long as you're a customer, unless you tell it otherwise.
+      sources: [docs-retention]
+    zdr:
+      value: self-serve
+      note: An admin's training opt-out turns it on with Cognition's model providers, but the terms don't promise it for Cognition itself.
+      sources: [tos-zdr, docs-zdr]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Cognition's enterprise agreement says it won't train on your data unless you've agreed to it in writing.
+      sources: [msa-training, docs-enterprise-training]
+    retention:
+      value: account
+      note: Cognition says it keeps data for as long as you're a customer, unless your agreement says otherwise.
+      sources: [docs-enterprise-retention]
+    zdr:
+      value: contract
+      note: Cognition's docs say federal deployments have it switched on, and its release notes mention enterprises with it, but neither says how you get it.
+      sources: [docs-federal-zdr, relnotes-zdr]
+gotchas:
+  - text: Zero retention has exceptions. Cognition says it can still keep code its safety and abuse checks have flagged.
+    sources: [tos-abuse]
+  - text: When you leave, the terms say Cognition may delete your data, not that it will.
+    sources: [tos-termination]
+  - text: Cognition says feedback and "User Interaction Data" are kept for as long as it decides. That page doesn't say what counts as User Interaction Data.
+    sources: [docs-interaction-data]
+  - text: On Teams and Enterprise, an admin can allow some Anthropic and OpenAI models that need data kept for up to 30 days.
+    sources: [desktop-anthropic-retention, desktop-openai-retention]
+looked:
+  - https://devin.ai/pricing
+  - https://devin.ai/desktop
+  - https://cognition.com/legal/platform-terms-of-service
+  - https://cognition.com/legal/platform-terms-of-service/june-2026
+  - https://cognition.com/legal/enterprise-terms-of-service
+  - https://cognition.com/legal/privacy-policy
+  - https://cognition.com/legal/data-processing-statement
+  - https://cognition.com/legal/security
+  - https://docs.devin.ai/admin/security
+  - https://docs.devin.ai/enterprise/security-access/security/enterprise-security
+  - https://docs.devin.ai/desktop/controls
+  - https://docs.devin.ai/federal/compliance
+  - https://docs.devin.ai/release-notes/2026
+  - https://trust.cognition.ai/
+sources:
+  tos-training:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "Cognition may use Customer Data for model training purposes and to improve and enhance the Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  tos-paid-optout:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "If you subscribe to a paid Service Tier, you may opt out of this use"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  tos-zdr:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "Customer Data will not be used for any other purpose, including training language models; and (B) Zero Data Retention will be enabled with our model providers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  tos-teams-optout:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "For the Teams Service Tier, only an administrator may exercise the Opt-Out."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  tos-abuse:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "ZDR does not preclude retention or disclosure of Customer Data (i) flagged on automated safety and abuse-detection classifiers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  tos-termination:
+    url: https://cognition.com/legal/platform-terms-of-service
+    title: Cognition Platform Terms of Service
+    quote: "Upon termination of these Terms or your subscription, we may at our option delete any Customer Data or other data associated with your account."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173655/https://cognition.com/legal/platform-terms-of-service
+  docs-default:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "By default, we may use your data for model training purposes to improve and enhance the Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-optout:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "If you’re on a paid plan, you can opt out at any time by turning off Allow training under Data controls & privacy in Settings > General."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-zdr:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "After you opt out, your data will not be used for training and Zero Data Retention will be enabled with our model providers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-teams-optout:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "On the Teams plan, only an administrator can exercise the opt-out."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-enterprise-training:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "If you are an Enterprise customer, we will never train on your data without your express prior written consent."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-retention:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "Cognition only retains data processed through Devin for the duration of the relationship with a given Customer, unless otherwise specified by the Customers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-interaction-data:
+    url: https://docs.devin.ai/admin/security
+    title: "Devin Docs: Security at Cognition"
+    quote: "Any Feedback Data and User Interaction Data are retained as long as needed and as determined by Cognition."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://docs.devin.ai/admin/security
+  docs-enterprise-retention:
+    url: https://docs.devin.ai/enterprise/security-access/security/enterprise-security
+    title: "Devin Docs: Enterprise security"
+    quote: "Cognition retains data processed through Devin only for the duration of the customer relationship unless specified otherwise."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261106003829/https://docs.devin.ai/enterprise/security-access/security/enterprise-security
+  msa-training:
+    url: https://cognition.com/legal/enterprise-terms-of-service
+    title: Cognition Master Services Agreement
+    quote: "Licensor will not use, or permit any third party to use, any Customer Data to train any artificial intelligence model without Customer's express prior written consent."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219041313/https://cognition.com/legal/enterprise-terms-of-service
+  docs-federal-zdr:
+    url: https://docs.devin.ai/federal/compliance
+    title: "Devin Docs: Compliance and availability"
+    quote: "Zero Data Retention (ZDR) is enabled for all Devin Desktop and Devin CLI features in federal deployments."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261006053543/https://docs.devin.ai/federal/compliance
+  relnotes-zdr:
+    url: https://docs.devin.ai/release-notes/2026
+    title: "Devin Docs: 2026 release notes"
+    quote: "now available to all enterprises with the Ultra preview enabled, including those with zero data retention"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217064129/https://docs.devin.ai/release-notes/2026
+  desktop-anthropic-retention:
+    url: https://docs.devin.ai/desktop/controls
+    title: "Devin Docs: Devin Desktop controls"
+    quote: "Anthropic stores this data for up to 30 days and does not train on it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203043604/https://docs.devin.ai/desktop/controls
+  desktop-openai-retention:
+    url: https://docs.devin.ai/desktop/controls
+    title: "Devin Docs: Devin Desktop controls"
+    quote: "OpenAI stores this data for up to 30 days and does not train on it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203043604/https://docs.devin.ai/desktop/controls

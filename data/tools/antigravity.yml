@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Antigravity
+vendor: Google
+kind: assistant
+site: https://antigravity.google/
+domains: [antigravity.google, cloud.google.com, workspaceupdates.googleblog.com]
+plans:
+  - id: individual
+    label: Individual
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Google's terms say it uses your interactions to improve its machine learning, unless you change the setting.
+      sources: [terms-training, terms-optout]
+    optout:
+      value: you
+      note: There's one switch, called Enable Telemetry, under Account in Settings.
+      sources: [docs-switch, docs-telemetry]
+    retention:
+      value: until-deleted
+      note: Google says it stores your interactions and uses them until you ask for them to be deleted.
+      sources: [terms-store, terms-until-deletion]
+    zdr:
+      value: no-offer
+      note: The terms only bring up zero retention to say some third-party models can't have it.
+      sources: [terms-no-zdr]
+  - id: google-ai-pro-and-ultra
+    label: Google AI Pro and Ultra
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Even on a paid plan, Google's terms say it uses your interactions to improve its machine learning, unless you change the setting.
+      sources: [terms-training, terms-optout]
+    optout:
+      value: you
+      note: There's one switch, called Enable Telemetry, under Account in Settings.
+      sources: [docs-switch, docs-telemetry]
+    retention:
+      value: until-deleted
+      note: Google says it stores your interactions and uses them until you ask for them to be deleted.
+      sources: [terms-store, terms-until-deletion]
+    zdr:
+      value: no-offer
+      note: The terms only bring up zero retention to say some third-party models can't have it.
+      sources: [terms-no-zdr]
+  - id: gemini-team
+    label: Gemini Team (Standard and Premium)
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Google's terms say it won't use Team plan interactions to improve its machine learning by default, and its docs say the same about training.
+      sources: [terms-team, docs-team]
+    retention:
+      value: until-deleted
+      note: Antigravity's terms, which cover Team plans, say your data is stored and used until you ask for it to be deleted.
+      sources: [terms-store, terms-until-deletion]
+    zdr:
+      value: no-offer
+  - id: pay-as-you-go
+    label: Pay as you go
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Google's docs say prepaid credit use doesn't train AI models by default, and that training telemetry is turned off on its servers.
+      sources: [docs-credits, docs-server-off]
+    retention:
+      value: until-deleted
+      note: Google's cloud terms put pay-as-you-go credits under Antigravity's own terms, which say your data is used until you ask for it to be deleted.
+      sources: [terms-until-deletion, cloud-terms-credits]
+    zdr:
+      value: no-offer
+  - id: gemini-enterprise
+    label: Gemini Enterprise
+    type: enterprise
+    price: paid
+    trains:
+      value: opt-in
+      note: Google's cloud terms say it won't train on your data without your permission, and its docs say Gemini Enterprise doesn't use your prompts for it.
+      sources: [cloud-terms-training, docs-enterprise-training]
+    retention:
+      value: 30 days
+      note: With what it calls its frontier models, Google says it stores prompts and replies in your organisation's account for up to 30 days, to check for misuse.
+      sources: [cloud-terms-frontier, docs-frontier-logs]
+    zdr:
+      value: contract
+      note: Under a Cloud Master Agreement, Google says its 30-day frontier logs meet zero retention standards, and prompts to its other models aren't logged for abuse.
+      sources: [docs-frontier-zdr, docs-master-exempt]
+gotchas:
+  - text: Turning Telemetry off doesn't stop everything. Google says it still uses your data to run the service, handle feedback and keep Antigravity safe.
+    sources: [terms-telemetry-off]
+  - text: Google says its staff and contractors may read your interactions, and asks you not to send anything confidential.
+    sources: [terms-reviewers]
+  - text: To get your interactions deleted, the terms say to email Google's support. Data from Remote Agents can be deleted in settings too.
+    sources: [terms-email]
+  - text: Some third-party models only work with Telemetry on, and the terms say the provider keeps what you send for 30 days.
+    sources: [terms-no-zdr]
+  - text: On Gemini Enterprise, what you send to OpenAI models might be kept for up to 30 days, and prompts that Google's safety checks flag for up to 90.
+    sources: [docs-openai, docs-flagged]
+looked:
+  - https://antigravity.google/pricing/
+  - https://antigravity.google/terms/
+  - https://antigravity.google/privacy/
+  - https://antigravity.google/docs/plans/
+  - https://antigravity.google/docs/faq/
+  - https://antigravity.google/docs/settings/
+  - https://antigravity.google/docs/getting-started/
+  - https://antigravity.google/docs/remote-agents/
+  - https://antigravity.google/docs/teams/
+  - https://antigravity.google/docs/workspace/
+  - https://antigravity.google/docs/enterprise/
+  - https://antigravity.google/docs/business/
+  - https://antigravity.google/docs/business/security/
+  - https://antigravity.google/docs/business/gemini-admin-console/
+  - https://antigravity.google/docs/gemini-api/
+  - https://cloud.google.com/terms/service-terms
+  - https://docs.cloud.google.com/gemini/enterprise/docs/security-overview
+  - https://docs.cloud.google.com/gemini/enterprise/docs/compliance-security-controls
+  - https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview
+  - https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings
+  - https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+  - https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention
+  - https://one.google.com/terms-of-service
+sources:
+  terms-training:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "We use Interactions to evaluate, develop, and improve Google and Alphabet research, products, services and machine learning technologies."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-optout:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "If you don’t want your Interactions used in this way, navigate to settings to change your preference on how such data is used."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-team:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "via Team plans in Gemini for business, we will not use your Interactions to evaluate, develop, and improve Google and Alphabet research, products, services and machine learning technologies by default"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-telemetry-off:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "Even when your Telemetry is toggled off, Google still uses your data to provide the service, process any feedback and help keep Antigravity safe."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-store:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "When you use the Service, we record and store your user data, interaction data pertaining to your usage of the Service"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-until-deletion:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "Note that such Interactions will be used in accordance with the terms of this Agreement unless and until you request deletion"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-email:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "request that your Interactions be deleted, you can email antigravity-support@google.com. When using the Remote Agents feature, you will also be able to delete your data at any time"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-reviewers:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "Google employees and contractors may access, view, review and use Interactions. Please don’t submit confidential information or any data you wouldn’t want a reviewer to see"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  terms-no-zdr:
+    url: https://antigravity.google/terms/
+    title: Google Antigravity Additional Terms of Service
+    quote: "To use these models, you must enable the telemetry toggle. These third-party models are ineligible for Zero Data Retention (ZDR) and are subject to a 30-day safety retention period"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222003235/https://antigravity.google/terms/
+  docs-telemetry:
+    url: https://antigravity.google/docs/settings/
+    title: "Google Antigravity Docs: Settings"
+    quote: "When toggled on, Antigravity collects interactions for use in evaluating, developing, and improving Antigravity and models that support Antigravity."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224010403/https://antigravity.google/docs/settings/
+  docs-switch:
+    url: https://antigravity.google/docs/settings/
+    title: "Google Antigravity Docs: Settings"
+    quote: "The Enable Telemetry setting is located in the Settings panel under the Account section."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224010403/https://antigravity.google/docs/settings/
+  docs-team:
+    url: https://antigravity.google/docs/teams/
+    title: "Google Antigravity Docs: Gemini Team plans"
+    quote: "usage is governed by the Antigravity Terms of Service and Google’s privacy notices. By default, your company data is not used to train AI models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222041716/https://antigravity.google/docs/teams/
+  docs-credits:
+    url: https://antigravity.google/docs/workspace/
+    title: "Google Antigravity Docs: Google Workspace accounts"
+    quote: "by default, data processed by Antigravity using prepaid credits is not used to train AI models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223063249/https://antigravity.google/docs/workspace/
+  docs-server-off:
+    url: https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-antigravity
+    title: "Google Cloud docs: Set up and manage Google Antigravity"
+    quote: "Those terms govern data handling, and prompt and training telemetry is turned off on the server."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224110527/https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-antigravity
+  docs-enterprise-training:
+    url: https://docs.cloud.google.com/gemini/enterprise/docs/security-overview
+    title: "Google Cloud docs: Gemini Enterprise security overview"
+    quote: "Gemini Enterprise doesn't use your prompts, generated responses, or connected enterprise data (whether ingested or accessed through federated search) to train Google's foundation models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105214/https://docs.cloud.google.com/gemini/enterprise/docs/security-overview
+  docs-openai:
+    url: https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings
+    title: "Google Cloud docs: AI developer tools settings"
+    quote: "OpenAI models don't support Zero Data Retention and are governed by the Advanced AI Safety Addendum, under which prompts and responses might be retained for up to 30 days"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105358/https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings
+  docs-frontier-logs:
+    url: https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+    title: "Google Cloud docs: Abuse monitoring"
+    quote: "These logs are stored securely inside the customer's environment for up to 30 days."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022359/https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+  cloud-terms-training:
+    url: https://cloud.google.com/terms/service-terms
+    title: Google Cloud Service Specific Terms
+    quote: "Google will not use Customer Data to train or fine-tune any AI/ML models without Customer's prior permission or instruction."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223025959/https://cloud.google.com/terms/service-terms
+  cloud-terms-frontier:
+    url: https://cloud.google.com/terms/service-terms
+    title: Google Cloud Service Specific Terms
+    quote: "store for up to thirty (30) days in Customer’s Account certain Customer Data, such as prompts and Generated Output, in order to use automated tools to review that Customer Data"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223025959/https://cloud.google.com/terms/service-terms
+  cloud-terms-credits:
+    url: https://cloud.google.com/terms/service-terms
+    title: Google Cloud Service Specific Terms
+    quote: "or use with pay-as-you-go credits with no base Gemini plan, is subject to the terms at https://antigravity.google (and not the Agreement)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223025959/https://cloud.google.com/terms/service-terms
+  docs-master-exempt:
+    url: https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+    title: "Google Cloud docs: Abuse monitoring"
+    quote: "customers with a Google Cloud Master Agreement are exempt from prompt logging for this abuse monitoring by default"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022359/https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+  docs-flagged:
+    url: https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+    title: "Google Cloud docs: Abuse monitoring"
+    quote: "This data is stored securely for up to 90 days in the same region or multi-region selected by the customer for their project"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022359/https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+  docs-frontier-zdr:
+    url: https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+    title: "Google Cloud docs: Abuse monitoring"
+    quote: "these logs adhere to ZDR standards for customers with Cloud Master Agreements, as they are stored inside the customer's environment and exempt from human review"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022359/https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring

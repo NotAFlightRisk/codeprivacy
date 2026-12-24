@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Aider
+vendor: Aider AI
+kind: client
+site: https://aider.chat/
+domains: [aider.chat]
+route:
+  path:
+    value: direct
+    note: Aider's docs describe it connecting directly to the big model providers' APIs, and say it never collects your code.
+    sources: [direct-connect, never-collects]
+  keeps:
+    value: local
+    note: Aider says it never collects your code or chats, and its docs show chat history going into a file.
+    sources: [never-collects, chat-history]
+  telemetry:
+    value: opt-in
+    note: Aider says it only collects analytics if you agree, and that they never include your code, chats or keys.
+    sources: [analytics-opt-in, never-collects]
+gotchas:
+  - text: Each request also carries a map of your repo, with a list of its files, not just the ones you've added to the chat.
+    sources: [repo-map]
+  - text: Aider's OpenRouter guide tells you to allow providers that may train on your inputs if you want to use every model.
+    sources: [openrouter-train]
+  - text: When Aider asks whether it can collect anonymous analytics, the prompt's default answer is yes.
+    sources: [default-yes]
+looked:
+  - https://aider.chat/
+  - https://aider.chat/docs/legal/privacy.html
+  - https://aider.chat/docs/llms.html
+  - https://aider.chat/docs/llms/openrouter.html
+  - https://aider.chat/docs/llms/other.html
+  - https://aider.chat/docs/more/analytics.html
+  - https://aider.chat/docs/repomap.html
+  - https://aider.chat/docs/troubleshooting/models-and-keys.html
+sources:
+  direct-connect:
+    url: https://aider.chat/docs/troubleshooting/token-limits.html
+    title: "Aider Docs: Token limits"
+    quote: "Aider has been well tested when directly connecting to major LLM provider cloud APIs."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261112042100/https://aider.chat/docs/troubleshooting/token-limits.html
+  never-collects:
+    url: https://aider.chat/docs/more/analytics.html
+    title: "Aider Docs: Analytics"
+    quote: "never collects your code, chat messages, keys or personal info"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208020738/https://aider.chat/docs/more/analytics.html
+  chat-history:
+    url: https://aider.chat/docs/config/options.html
+    title: "Aider Docs: Options reference"
+    quote: "Specify the chat history file (default: .aider.chat.history.md)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214234318/https://aider.chat/docs/config/options.html
+  analytics-opt-in:
+    url: https://aider.chat/docs/more/analytics.html
+    title: "Aider Docs: Analytics"
+    quote: "Analytics are only collected if you agree and opt-in."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208020738/https://aider.chat/docs/more/analytics.html
+  openrouter-train:
+    url: https://aider.chat/docs/llms/openrouter.html
+    title: "Aider Docs: OpenRouter"
+    quote: "Be sure to “enable providers that may train on inputs” to allow use of all models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261204234545/https://aider.chat/docs/llms/openrouter.html
+  default-yes:
+    url: https://aider.chat/docs/more/analytics.html
+    title: "Aider Docs: Analytics"
+    quote: "Allow collection of anonymous analytics to help improve aider? (Y)es/(N)o [Yes]:"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208020738/https://aider.chat/docs/more/analytics.html
+  repo-map:
+    url: https://aider.chat/docs/repomap.html
+    title: "Aider Docs: Repository map"
+    quote: "Aider sends a repo map to the LLM along with each change request from the user. The repo map contains a list of the files in the repo"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261001183036/https://aider.chat/docs/repomap.html

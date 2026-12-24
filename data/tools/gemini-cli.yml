@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Gemini CLI
+vendor: Google
+kind: client
+site: https://geminicli.com/
+domains: [geminicli.com, github.com, githubusercontent.com, ai.google.dev, aistudio.google.com, developers.google.com]
+route:
+  path:
+    value: direct
+    note: Google's docs say the CLI sends your prompts to the Gemini API with your own key, or to Vertex AI if you set that up.
+    sources: [core-gemini-api, tos-vertex]
+  keeps:
+    value: local
+    note: The CLI saves your chats on your own disk, while what the Gemini API keeps is down to that API's own terms.
+    sources: [sessions-location, tos-services]
+  telemetry:
+    value: opt-out
+    note: Google says the CLI sends usage statistics until you turn them off in settings.json, but not your prompts or the replies.
+    sources: [usage-optout, usage-no-content]
+gotchas:
+  - text: With an unpaid Gemini API key, Google's terms say it uses what you send to improve its products and machine learning, unless you're in the UK, the EEA or Switzerland.
+    sources: [api-unpaid, api-region]
+  - text: There's a separate telemetry export that's off by default. Once you turn it on it includes your prompts, unless you switch that part off as well.
+    sources: [otel-prompts]
+  - text: Signing in with a personal Google account stopped working on 18 June 2026, so you need an API key, Vertex AI or a Code Assist licence.
+    sources: [login-gone]
+looked:
+  - https://geminicli.com/docs/resources/tos-privacy/
+  - https://geminicli.com/docs/reference/configuration/
+  - https://geminicli.com/docs/cli/telemetry/
+  - https://geminicli.com/docs/cli/session-management/
+  - https://geminicli.com/docs/cli/checkpointing/
+  - https://geminicli.com/docs/core/
+  - https://geminicli.com/docs/get-started/authentication/
+  - https://geminicli.com/docs/resources/quota-and-pricing/
+  - https://geminicli.com/docs/resources/faq/
+  - https://github.com/google-gemini/gemini-cli
+  - https://ai.google.dev/gemini-api/terms
+  - https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals
+sources:
+  core-gemini-api:
+    url: https://geminicli.com/docs/core/
+    title: "Gemini CLI docs: Gemini CLI core"
+    quote: "Securely communicating with the Google Gemini API, sending user prompts, and receiving model responses."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260814004701/https://geminicli.com/docs/core/
+  tos-vertex:
+    url: https://geminicli.com/docs/resources/tos-privacy/
+    title: "Gemini CLI: License, Terms of Service, and Privacy Notices"
+    quote: "If you are using a Gemini API key for authentication with a Vertex AI GenAI API backend, these Terms of Service and Privacy Notice documents apply"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261107021555/https://geminicli.com/docs/resources/tos-privacy/
+  tos-services:
+    url: https://geminicli.com/docs/resources/tos-privacy/
+    title: "Gemini CLI: License, Terms of Service, and Privacy Notices"
+    quote: "When you use Gemini CLI to access or use Google’s services, the Terms of Service and Privacy Notices applicable to those services apply to such access and use."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261107021555/https://geminicli.com/docs/resources/tos-privacy/
+  sessions-location:
+    url: https://geminicli.com/docs/cli/session-management/
+    title: "Gemini CLI docs: Session management"
+    quote: "Sessions are stored in ~/.gemini/tmp/<project_hash>/chats/"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261204140521/https://geminicli.com/docs/cli/session-management/
+  usage-optout:
+    url: https://geminicli.com/docs/reference/configuration/
+    title: "Gemini CLI docs: Gemini CLI configuration"
+    quote: "You can opt out of usage statistics collection at any time by setting the usageStatisticsEnabled property to false under the privacy category in your settings.json file"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218195044/https://geminicli.com/docs/reference/configuration/
+  usage-no-content:
+    url: https://geminicli.com/docs/reference/configuration/
+    title: "Gemini CLI docs: Gemini CLI configuration"
+    quote: "We do not log the content of your prompts or the responses from the Gemini model."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218195044/https://geminicli.com/docs/reference/configuration/
+  otel-prompts:
+    url: https://geminicli.com/docs/cli/telemetry/
+    title: "Gemini CLI docs: Observability with OpenTelemetry"
+    quote: "prompt (string; excluded if telemetry.logPrompts is false)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209083935/https://geminicli.com/docs/cli/telemetry/
+  api-unpaid:
+    url: https://ai.google.dev/gemini-api/terms
+    title: Gemini API Additional Terms of Service
+    quote: "Google uses the content you submit to the Services and any generated responses to provide, improve, and develop Google products and services and machine learning technologies"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261102111737/https://ai.google.dev/gemini-api/terms
+  api-region:
+    url: https://ai.google.dev/gemini-api/terms
+    title: Gemini API Additional Terms of Service
+    quote: 'If you''re in the European Economic Area, Switzerland, or the United Kingdom, the terms under "How Google uses Your Data" in "Paid Services" apply to all Services'
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261102111737/https://ai.google.dev/gemini-api/terms
+  login-gone:
+    url: https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals
+    title: "Google for Developers: Gemini Code Assist consumer accounts"
+    quote: "As part of the deprecation, you can no longer use the Login with Google option to access the IDE extensions or Gemini CLI."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221182909/https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals

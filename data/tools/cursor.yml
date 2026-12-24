@@ -1,0 +1,347 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Grok Build
+formerly: Cursor
+vendor: SpaceXSI
+kind: assistant
+site: https://cursor.com/
+domains: [cursor.com, docs.grok.com, spacexsi.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: not-stated
+      note: SpaceXSI's terms allow training subject to your settings, and Cursor's privacy policy says only if you've explicitly agreed, but neither says how the setting starts out.
+      sources: [xsub-training]
+      conflict:
+        value: opt-in
+        sources: [privacy-agreed]
+    optout:
+      value: you
+      note: Turning on Privacy Mode in settings stops it on any plan, though Cursor's privacy pages don't say if a new account starts with it on.
+      sources: [datause-on, security-anyone]
+    retention:
+      value: as-needed
+      note: Cursor's privacy policy sets no time limit, though the terms say chats and content you ask it to delete go within 30 days.
+      sources: [privacy-retention, xsub-deletion]
+    zdr:
+      value: self-serve
+      note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
+      sources: [datause-zdr, security-anyone]
+  - id: plus
+    label: Plus
+    type: individual
+    price: paid
+    trains:
+      value: not-stated
+      note: SpaceXSI's terms allow training subject to your settings, and Cursor's privacy policy says only if you've explicitly agreed, but neither says how the setting starts out.
+      sources: [xsub-training]
+      conflict:
+        value: opt-in
+        sources: [privacy-agreed]
+    optout:
+      value: you
+      note: Turning on Privacy Mode in settings stops it on any plan, though Cursor's privacy pages don't say if a new account starts with it on.
+      sources: [datause-on, security-anyone]
+    retention:
+      value: as-needed
+      note: Cursor's privacy policy sets no time limit, though the terms say chats and content you ask it to delete go within 30 days.
+      sources: [privacy-retention, xsub-deletion]
+    zdr:
+      value: self-serve
+      note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
+      sources: [datause-zdr, security-anyone]
+  - id: premium-super-and-ultra
+    label: Premium, Super and Ultra
+    type: individual
+    price: paid
+    trains:
+      value: not-stated
+      note: SpaceXSI's terms allow training subject to your settings, and Cursor's privacy policy says only if you've explicitly agreed, but neither says how the setting starts out.
+      sources: [xsub-training]
+      conflict:
+        value: opt-in
+        sources: [privacy-agreed]
+    optout:
+      value: you
+      note: Turning on Privacy Mode in settings stops it on any plan, though Cursor's privacy pages don't say if a new account starts with it on.
+      sources: [datause-on, security-anyone]
+    retention:
+      value: until-deleted
+      note: Cloud Agent chats are kept until you delete them, while Cursor's privacy policy sets no time limit for the rest.
+      sources: [cloud-history, privacy-retention]
+    zdr:
+      value: self-serve
+      note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
+      sources: [datause-zdr, security-anyone]
+  - id: teams
+    label: Teams
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: SpaceXSI's business terms say it won't train on your content, subject to settings your team controls.
+      sources: [business-training, business-settings]
+    retention:
+      value: until-deleted
+      note: Cloud Agent chats are kept until someone deletes them, while SpaceXSI's business terms say content otherwise goes within 30 days.
+      sources: [cloud-history, business-retention]
+    zdr:
+      value: default
+      note: Privacy Mode is on by default for teams and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
+      sources: [docs-teams-default, docs-zdr-models]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: SpaceXSI's business terms say it won't train on your content, subject to settings your organisation controls.
+      sources: [business-training, business-settings]
+    retention:
+      value: until-deleted
+      note: Cloud Agent chats are kept until someone deletes them, though an Enterprise admin can cap that at 90 days.
+      sources: [cloud-history, cloud-cap]
+    zdr:
+      value: default
+      note: Privacy Mode is on by default for Enterprise and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
+      sources: [docs-enterprise-default, docs-zdr-models]
+  - id: legacy-hobby
+    label: Hobby (legacy)
+    type: individual
+    price: free
+    closed: true
+    trains:
+      value: opt-in
+      note: Cursor's own terms, which older plans keep, say it won't train on your content unless you've explicitly agreed.
+      sources: [cursor-tos-training]
+    retention:
+      value: as-needed
+      note: Cursor's privacy policy sets no time limit, saying only that it keeps personal data for as long as it's needed.
+      sources: [privacy-retention]
+    zdr:
+      value: self-serve
+      note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
+      sources: [datause-zdr, security-anyone]
+  - id: legacy-pro
+    label: Start, Pro, Pro+ and Ultra (legacy)
+    type: individual
+    price: paid
+    closed: true
+    trains:
+      value: opt-in
+      note: Cursor's own terms, which older plans keep, say it won't train on your content unless you've explicitly agreed.
+      sources: [cursor-tos-training, bundled-legacy]
+    retention:
+      value: until-deleted
+      note: Cloud Agent chats are kept until you delete them, while Cursor's privacy policy sets no time limit for the rest.
+      sources: [cloud-history, privacy-retention]
+    zdr:
+      value: self-serve
+      note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
+      sources: [datause-zdr, security-anyone]
+  - id: legacy-teams
+    label: Teams (legacy)
+    type: team
+    price: paid
+    closed: true
+    trains:
+      value: opt-in
+      note: Cursor's terms and its customer agreement both say it won't train on your data unless you've explicitly agreed.
+      sources: [msa-training, cursor-tos-training]
+    retention:
+      value: until-deleted
+      note: Cloud Agent chats are kept until someone deletes them, and Cursor's customer agreement says your data goes 31 days after you leave.
+      sources: [cloud-history, msa-deletion]
+    zdr:
+      value: default
+      note: Privacy Mode is on by default for teams and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
+      sources: [docs-teams-default, docs-zdr-models]
+gotchas:
+  - text: Cursor is now Grok Build. New plans fall under SpaceXSI's terms, while older ones stay on Cursor's until you move.
+    sources: [bundled-legacy]
+  - text: This covers the editor that used to be Cursor. The Grok Build terminal app has a privacy setting of its own, the /privacy command.
+    sources: [terminal-privacy]
+  - text: Opting out has limits. Prompts that trip an abuse check may be stored for investigation, and the terms for new individual plans still allow use for safety, security and evaluation.
+    sources: [datause-abuse, xsub-even-if]
+  - text: Cloud Agents still work with Privacy Mode on, and keep your code for as long as they need it to run.
+    sources: [cloud-privacy-mode]
+  - text: Using your own API key doesn't send your code straight to the provider. Requests still go through Cursor's servers, and its zero retention deals don't cover them.
+    sources: [datause-own-key, docs-own-key-zdr]
+looked:
+  - https://cursor.com/data-use
+  - https://cursor.com/security
+  - https://cursor.com/privacy
+  - https://cursor.com/terms-of-service
+  - https://cursor.com/terms/msa
+  - https://cursor.com/terms/dpa
+  - https://spacexsi.com/legal/x-subscription-terms-of-service
+  - https://spacexsi.com/legal/x-subscription-terms-of-service/previous-2026-10-27
+  - https://spacexsi.com/legal/bundled-subscription-terms
+  - https://spacexsi.com/legal/terms-of-service-enterprise
+  - https://spacexsi.com/legal/x-subscription-cursor-addendum
+  - https://spacexsi.com/legal/x-subscription-grok-addendum
+  - https://spacexsi.com/legal/privacy-policy
+  - https://spacexsi.com/legal/faq
+  - https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy
+  - https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+  - https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
+  - https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans
+  - https://docs.grok.com/build/agents-window/account/teams/pricing
+  - https://docs.grok.com/build/agents-window/cloud-agent/security
+  - https://docs.grok.com/build/agents-window/cloud-agent/security-network
+  - https://docs.grok.com/build/modes-and-commands
+  - https://docs.grok.com/x-subscription/overview
+  - https://web.archive.org/web/20261223071612/https://grok.com/pricing
+sources:
+  xsub-training:
+    url: https://spacexsi.com/legal/x-subscription-terms-of-service
+    title: X Subscription Consumer Terms of Service
+    quote: "Subject to disclosures or user settings, your User Content may be used to improve our products and services and train our models or third-party models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222033202/https://spacexsi.com/legal/x-subscription-terms-of-service
+  xsub-even-if:
+    url: https://spacexsi.com/legal/x-subscription-terms-of-service
+    title: X Subscription Consumer Terms of Service
+    quote: "Even if you opt out of having your User Content used for model training, we may still use your User Content for safety security and evaluation purposes"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222033202/https://spacexsi.com/legal/x-subscription-terms-of-service
+  xsub-deletion:
+    url: https://spacexsi.com/legal/x-subscription-terms-of-service
+    title: X Subscription Consumer Terms of Service
+    quote: "Private chats and other content you ask us to delete are queued and removed within 30 days except as required by law."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222033202/https://spacexsi.com/legal/x-subscription-terms-of-service
+  bundled-legacy:
+    url: https://spacexsi.com/legal/bundled-subscription-terms
+    title: Bundled Subscription Terms of Service
+    quote: "that subscription remains governed by your existing Consumer or Teams plan (“Cursor Legacy Terms”), unless you purchase a new combined plan"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222031320/https://spacexsi.com/legal/bundled-subscription-terms
+  business-training:
+    url: https://spacexsi.com/legal/terms-of-service-enterprise
+    title: SpaceXSI Terms of Service - Enterprise
+    quote: "SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261211000959/https://spacexsi.com/legal/terms-of-service-enterprise
+  business-settings:
+    url: https://spacexsi.com/legal/terms-of-service-enterprise
+    title: SpaceXSI Terms of Service - Enterprise
+    quote: "subject to disclosures to Customer and Customer-controlled user settings"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261211000959/https://spacexsi.com/legal/terms-of-service-enterprise
+  business-retention:
+    url: https://spacexsi.com/legal/terms-of-service-enterprise
+    title: SpaceXSI Terms of Service - Enterprise
+    quote: "All User Content will be automatically and permanently deleted no later than 30 days after the end of the interaction or session in which it was submitted"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261211000959/https://spacexsi.com/legal/terms-of-service-enterprise
+  privacy-agreed:
+    url: https://cursor.com/privacy
+    title: Cursor Privacy Policy
+    quote: "(3) you’ve explicitly agreed to their use for such training purposes"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218233837/https://cursor.com/privacy
+  privacy-retention:
+    url: https://cursor.com/privacy
+    title: Cursor Privacy Policy
+    quote: "Anysphere retains your personal data only for as long as necessary to operate the Service effectively and to support legitimate business needs"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218233837/https://cursor.com/privacy
+  cursor-tos-training:
+    url: https://cursor.com/terms-of-service
+    title: Cursor Terms of Service
+    quote: "ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261216191616/https://cursor.com/terms-of-service
+  msa-training:
+    url: https://cursor.com/terms/msa
+    title: Cursor Master Services Agreement
+    quote: "ANYSPHERE WILL NOT USE CUSTOMER DATA OR SUGGESTIONS TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS CUSTOMER EXPLICITLY AGREES TO SUCH USE."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209221400/https://cursor.com/terms/msa
+  msa-deletion:
+    url: https://cursor.com/terms/msa
+    title: Cursor Master Services Agreement
+    quote: "Customer Data shall be deleted thirty-one (31) days following termination"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209221400/https://cursor.com/terms/msa
+  datause-on:
+    url: https://cursor.com/data-use
+    title: "Cursor: Data Use & Privacy Overview"
+    quote: "If you enable “Privacy Mode” in Cursor’s settings: Customer Data will not be used for training by Cursor."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218045808/https://cursor.com/data-use
+  datause-zdr:
+    url: https://cursor.com/data-use
+    title: "Cursor: Data Use & Privacy Overview"
+    quote: "Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218045808/https://cursor.com/data-use
+  datause-abuse:
+    url: https://cursor.com/data-use
+    title: "Cursor: Data Use & Privacy Overview"
+    quote: "if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218045808/https://cursor.com/data-use
+  datause-own-key:
+    url: https://cursor.com/data-use
+    title: "Cursor: Data Use & Privacy Overview"
+    quote: "Even if you use your API key, your requests will still go through our backend!"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218045808/https://cursor.com/data-use
+  security-anyone:
+    url: https://cursor.com/security
+    title: "Cursor: Security"
+    quote: "Privacy Mode is available to anyone (free or Pro)."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222163509/https://cursor.com/security
+  docs-teams-default:
+    url: https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy
+    title: "Grok Build docs: Privacy and data"
+    quote: "For teams, Privacy Mode is enabled by default for all team members."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214161758/https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy
+  docs-own-key-zdr:
+    url: https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy
+    title: "Grok Build docs: Privacy and data"
+    quote: "ZDR doesn't apply when you use your own API keys."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214161758/https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy
+  docs-enterprise-default:
+    url: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+    title: "Grok Build docs: Privacy and data governance"
+    quote: "Privacy Mode is on by default for Enterprise teams."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218233734/https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+  docs-zdr-models:
+    url: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+    title: "Grok Build docs: Privacy and data governance"
+    quote: "Most models run under Grok Build's ZDR agreements, so providers don't store inputs or outputs or train on your data"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218233734/https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+  cloud-history:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security
+    title: "Grok Build docs: Cloud Agent security"
+    quote: "Kept indefinitely by default so you can revisit and resume runs; deletable on demand"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219005312/https://docs.grok.com/build/agents-window/cloud-agent/security
+  cloud-cap:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security-network
+    title: "Grok Build docs: Cloud Agent secrets and network"
+    quote: "Enterprise team admins can cap how long the team's Cloud Agent data is kept from Team Settings on the Cloud Agents dashboard. The available windows are Indefinite and 90 days"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219005259/https://docs.grok.com/build/agents-window/cloud-agent/security-network
+  cloud-privacy-mode:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security-network
+    title: "Grok Build docs: Cloud Agent secrets and network"
+    quote: "Cloud Agents are available in Privacy Mode. Grok Build never trains on your code and retains code only to run the agent."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219005259/https://docs.grok.com/build/agents-window/cloud-agent/security-network
+  terminal-privacy:
+    url: https://docs.grok.com/build/modes-and-commands
+    title: "Grok Build docs: Modes and commands"
+    quote: "Show or toggle privacy and data-retention status"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219113113/https://docs.grok.com/build/modes-and-commands

@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: OpenCode
+vendor: Anomaly
+kind: client
+site: https://opencode.ai/
+domains: [opencode.ai, github.com]
+route:
+  path:
+    value: both
+    note: OpenCode says a provider you sign in to gets requests straight from your device, while Console models and keys go through its gateway.
+    sources: [direct-policy, console-gateway]
+  keeps:
+    value: local
+    note: Sessions are saved on your own disk, and its terms say it won't retain content, but its product page says free models store data.
+    sources: [terms-not-retained, local-sessions]
+    conflict:
+      value: some
+      sources: [product-faq]
+  telemetry:
+    value: not-stated
+    note: Its policy says the desktop app may send crash reports designed to leave out prompts and files, but doesn't say whether it sends usage data.
+    sources: [crash-report, crash-content]
+gotchas:
+  - text: OpenCode says data sent to some of its free models, such as Big Pickle, may be used to improve the model.
+    sources: [free-training]
+  - text: On an unpaid account, OpenCode's terms let it use your prompts and output to develop and improve its hosted services.
+    sources: [unpaid-accounts]
+  - text: If you sign in with a Google AI plan, OpenCode says Google may use your prompts and code to improve its products, human review included.
+    sources: [google-plan]
+  - text: Agents hosted by OpenCode Console, such as in Slack or GitHub, are different. It stores those sessions until 30 days after the last activity.
+    sources: [hosted-agents]
+  - text: Session sharing has gone. OpenCode pulled the /share feature in October 2026.
+    sources: [share-ended]
+looked:
+  - https://opencode.ai/
+  - https://opencode.ai/legal/privacy-policy
+  - https://opencode.ai/legal/terms-of-service
+  - https://opencode.ai/product
+  - https://opencode.ai/docs/cli/
+  - https://opencode.ai/docs/config/
+  - https://opencode.ai/docs/console/models/
+  - https://opencode.ai/docs/console/providers/
+  - https://opencode.ai/docs/network/
+  - https://opencode.ai/docs/troubleshooting/
+  - https://opencode.ai/v1/docs/enterprise/
+sources:
+  direct-policy:
+    url: https://opencode.ai/legal/privacy-policy
+    title: "OpenCode Privacy Policy"
+    quote: "the app sends your sign-in and model requests, including your prompts, code, files and other content, directly from your device to that provider"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
+  console-gateway:
+    url: https://opencode.ai/docs/console/providers/
+    title: "OpenCode Docs: Console providers"
+    quote: "Console stores the credential and serves each provider through its gateway, so members use the models without ever seeing the provider key."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261211083900/https://opencode.ai/docs/console/providers/
+  terms-not-retained:
+    url: https://opencode.ai/legal/terms-of-service
+    title: "OpenCode Terms of Use"
+    quote: "Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261213115611/https://opencode.ai/legal/terms-of-service
+  local-sessions:
+    url: https://opencode.ai/docs/cli/web/
+    title: "OpenCode Docs: Web"
+    quote: "Mount the data directory, /root/.local/share/opencode. It holds the database with your sessions"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217091058/https://opencode.ai/docs/cli/web/
+  crash-report:
+    url: https://opencode.ai/legal/privacy-policy
+    title: "OpenCode Privacy Policy"
+    quote: "If the OpenCode desktop app crashes, it may send a crash report"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
+  crash-content:
+    url: https://opencode.ai/legal/privacy-policy
+    title: "OpenCode Privacy Policy"
+    quote: "Crash reports are designed not to include your sign-in tokens, prompts or file contents."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
+  free-training:
+    url: https://opencode.ai/docs/console/models/
+    title: "OpenCode Docs: Console models"
+    quote: "Big Pickle: During its free period, collected data may be used to improve the model."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223051553/https://opencode.ai/docs/console/models/
+  unpaid-accounts:
+    url: https://opencode.ai/legal/terms-of-service
+    title: "OpenCode Terms of Use"
+    quote: "if you are using the Services through an unpaid account, we may use Content to further develop and improve our Services"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261213115611/https://opencode.ai/legal/terms-of-service
+  google-plan:
+    url: https://opencode.ai/legal/privacy-policy
+    title: "OpenCode Privacy Policy"
+    quote: "For the Google AI plan, Google treats this usage as an unpaid service under its Gemini API terms and may use it to improve its products, including through human review"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
+  hosted-agents:
+    url: https://opencode.ai/legal/privacy-policy
+    title: "OpenCode Privacy Policy"
+    quote: "We delete a session and its sandbox 30 days after its last activity"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
+  share-ended:
+    url: https://github.com/anomalyco/opencode/pull/55718
+    title: "OpenCode on GitHub: pull request 55718"
+    quote: "V1 hotfix that discontinues session sharing."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261026043414/https://github.com/anomalyco/opencode/pull/55718
+  product-faq:
+    url: https://opencode.ai/product
+    title: "OpenCode: Product"
+    quote: "Your data and information is only stored when you use our free models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224001009/https://opencode.ai/product

@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Augment Code
+vendor: Augment Code
+kind: assistant
+site: https://www.augmentcode.com/
+domains: [augmentcode.com, harness.io]
+plans:
+  - id: standard-business
+    label: Standard and Business
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Augment's terms promise that your code and what it writes for you are never used to train any AI model.
+      sources: [pro-never-trains, pricing-no-training]
+    retention:
+      value: as-needed
+      note: Augment says Cosmos conversations are saved indefinitely and don't expire, and that it stores your indexed code too, without saying for how long.
+      sources: [sessions-indefinite, stores-code]
+    zdr:
+      value: no-offer
+      note: Augment's terms, privacy policy and security page don't mention zero retention, and its marketing pages disagree about whether it has it.
+      sources: [guide-no-zdr]
+      conflict:
+        value: default
+        sources: [product-zdr]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Augment's terms promise that your code and what it writes for you are never used to train any AI model.
+      sources: [ent-never-trains, pricing-no-training]
+    retention:
+      value: as-needed
+      note: Augment says Cosmos conversations are saved indefinitely and don't expire, and that it stores your indexed code too, without saying for how long.
+      sources: [sessions-indefinite, stores-code]
+    zdr:
+      value: no-offer
+      note: Augment's terms, privacy policy and security page don't mention zero retention, and its marketing pages disagree about whether it has it.
+      sources: [guide-no-zdr]
+      conflict:
+        value: default
+        sources: [product-zdr]
+gotchas:
+  - text: Harness bought Cosmos, the Auggie CLI and the Context Engine in October 2026, though the terms still name Augment Computing as the company.
+    sources: [harness-buys, terms-company]
+  - text: Augment's Community terms let it train on your code and sell anonymised versions of it, though its pricing page no longer lists a free plan.
+    sources: [community-trains, community-sells]
+  - text: Some models, like Claude Fable 5.2, only work in workspaces that let the model's provider keep data.
+    sources: [fable-retention]
+  - text: Opening a project uploads your codebase to Augment's cloud, apart from the files your .gitignore and .augmentignore leave out.
+    sources: [codebase-uploaded]
+  - text: Deleting a file from Cosmos's shared storage doesn't erase it, as Augment says deletions are recorded as "tombstones rather than erasures".
+    sources: [file-tombstones]
+looked:
+  - https://www.augmentcode.com/pricing
+  - https://www.augmentcode.com/security
+  - https://www.augmentcode.com/legal
+  - https://www.augmentcode.com/legal/professional-terms-of-service
+  - https://www.augmentcode.com/legal/enterprise-terms-of-service
+  - https://www.augmentcode.com/legal/community-terms-of-service
+  - https://www.augmentcode.com/legal/privacy-policy
+  - https://www.augmentcode.com/product/cloud-agents
+  - https://trust.augmentcode.com/
+  - https://www.augmentcode.com/blog/augment-code-next-chapter
+  - https://www.harness.io/blog/harness-acquires-augment-code-cosmos
+  - https://docs.augmentcode.com/cosmos/sessions-overview
+  - https://docs.augmentcode.com/cosmos/understanding-files
+  - https://docs.augmentcode.com/using-augment/chat
+  - https://docs.augmentcode.com/setup-augment/workspace-indexing
+  - https://docs.augmentcode.com/models/available-models
+  - https://docs.augmentcode.com/cosmos/guides/admin-checklist
+sources:
+  pro-never-trains:
+    url: https://www.augmentcode.com/legal/professional-terms-of-service
+    title: Augment Professional Terms of Service
+    quote: "your Customer Code or Output is never used to train any artificial intelligence models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206232553/https://www.augmentcode.com/legal/professional-terms-of-service
+  ent-never-trains:
+    url: https://www.augmentcode.com/legal/enterprise-terms-of-service
+    title: Augment Enterprise Terms of Service
+    quote: "your Customer Code or Output is never used to train any artificial intelligence models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261125204447/https://www.augmentcode.com/legal/enterprise-terms-of-service
+  pricing-no-training:
+    url: https://www.augmentcode.com/pricing
+    title: Augment Code Pricing
+    quote: "All paid plans exclude any AI training on your data as part of our Commercial Terms of Service."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222050100/https://www.augmentcode.com/pricing
+  sessions-indefinite:
+    url: https://docs.augmentcode.com/cosmos/sessions-overview
+    title: Augment docs, Using Sessions
+    quote: "A Session's conversation is saved indefinitely — it doesn't expire."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261101144608/https://docs.augmentcode.com/cosmos/sessions-overview
+  codebase-uploaded:
+    url: https://docs.augmentcode.com/setup-augment/workspace-indexing
+    title: Augment docs, Index your workspace
+    quote: "your codebase will be automatically uploaded to Augment's secure cloud. You can control what files get indexed using .gitignore and .augmentignore files."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260711171810/https://docs.augmentcode.com/setup-augment/workspace-indexing
+  stores-code:
+    url: https://docs.augmentcode.com/setup-augment/workspace-indexing
+    title: Augment docs, Index your workspace
+    quote: "Augment stores your code securely and privately to enable our powerful context engine."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260711171810/https://docs.augmentcode.com/setup-augment/workspace-indexing
+  guide-no-zdr:
+    url: https://www.augmentcode.com/tools/best-antigravity-alternatives
+    title: Augment Code guides, Antigravity alternatives
+    quote: "Augment Code does not offer a true zero data retention mode."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260711170958/https://www.augmentcode.com/tools/best-antigravity-alternatives
+  product-zdr:
+    url: https://www.augmentcode.com/product/cloud-agents
+    title: Augment Code, Cloud Agents
+    quote: "Zero data retention"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261011122316/https://www.augmentcode.com/product/cloud-agents
+  harness-buys:
+    url: https://www.harness.io/blog/harness-acquires-augment-code-cosmos
+    title: Harness blog, Harness acquires Augment Code
+    quote: "Harness has acquired select Augment Code assets, including Cosmos, the Auggie CLI, the Code Context Engine, and related technology."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123030728/https://www.harness.io/blog/harness-acquires-augment-code-cosmos
+  terms-company:
+    url: https://www.augmentcode.com/legal/professional-terms-of-service
+    title: Augment Professional Terms of Service
+    quote: "your use of Augment Computing, Inc.'s (\"Company\" and or \"we\")"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206232553/https://www.augmentcode.com/legal/professional-terms-of-service
+  community-trains:
+    url: https://www.augmentcode.com/legal/community-terms-of-service
+    title: Augment Community Terms of Service
+    quote: "as a condition of your access to the Solution, you grant us the right to use your Customer Code, Output, and Usage Data to train the artificial intelligence models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207220626/https://www.augmentcode.com/legal/community-terms-of-service
+  community-sells:
+    url: https://www.augmentcode.com/legal/community-terms-of-service
+    title: Augment Community Terms of Service
+    quote: "Augment may use, share, license, or sell anonymized versions of your Customer Code, Usage Data, and Output"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207220626/https://www.augmentcode.com/legal/community-terms-of-service
+  fable-retention:
+    url: https://docs.augmentcode.com/models/available-models
+    title: Augment docs, Available models
+    quote: "Claude Fable 5.2 is available in eligible workspaces that allow provider data retention."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215203531/https://docs.augmentcode.com/models/available-models
+  file-tombstones:
+    url: https://docs.augmentcode.com/cosmos/understanding-files
+    title: Augment docs, Files
+    quote: "deletions are recorded as tombstones rather than erasures"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260516091430/https://docs.augmentcode.com/cosmos/understanding-files

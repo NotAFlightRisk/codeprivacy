@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Gemini Code Assist
+vendor: Google
+kind: assistant
+site: https://docs.cloud.google.com/gemini/docs/codeassist/overview
+domains: [cloud.google.com, developers.google.com]
+plans:
+  - id: standard
+    label: Standard
+    type: team
+    price: paid
+    closed: true
+    trains:
+      value: opt-in
+      note: Google's cloud terms say it won't train on your data without your permission, and its docs say prompts are never used for it.
+      sources: [terms-training, docs-never-train]
+    retention:
+      value: none
+      note: Google says it doesn't store prompts or responses, unless your organisation turns on logging.
+      sources: [docs-stateless, docs-not-stored]
+    zdr:
+      value: default
+      note: Google doesn't call it zero retention, but says prompts are only processed to answer the request and aren't stored.
+      sources: [docs-stateless, docs-not-stored]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: paid
+    closed: true
+    trains:
+      value: opt-in
+      note: Google's cloud terms say it won't train on your data without your permission, and its docs say prompts are never used for it.
+      sources: [terms-training, docs-never-train]
+    retention:
+      value: none
+      note: Google says it doesn't store prompts or responses, unless your organisation turns on logging.
+      sources: [docs-stateless, docs-not-stored]
+    zdr:
+      value: default
+      note: Google doesn't call it zero retention, but says prompts aren't stored, though code customisation stores your repositories if you set it up.
+      sources: [docs-stateless, customisation-storage]
+gotchas:
+  - text: It's closing. Google says yearly subscriptions can't be renewed after 31 January 2027, or monthly ones after 31 December 2027.
+    sources: [sunset-monthly, sunset-annual]
+  - text: Code customisation, on Enterprise, has Google index and store your private repositories so it can suggest code from them.
+    sources: [customisation-storage]
+  - text: If an admin turns on logging, your prompts and the replies are kept in your organisation's Cloud Logging, where they can be read.
+    sources: [logging]
+  - text: Joining Google's tester programme for early features can include sharing your data. Google says that's for improving products, not training Gemini.
+    sources: [tester-programme]
+  - text: Google's cloud terms say it may log prompts that its safety tools flag, to check whether its rules were broken.
+    sources: [terms-flagged]
+looked:
+  - https://docs.cloud.google.com/gemini/docs/discover/data-governance
+  - https://docs.cloud.google.com/gemini/docs/discover/works
+  - https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance
+  - https://docs.cloud.google.com/gemini/docs/codeassist/sunset
+  - https://docs.cloud.google.com/gemini/docs/release-notes
+  - https://docs.cloud.google.com/gemini/docs/codeassist/code-customization-overview
+  - https://docs.cloud.google.com/gemini/docs/codeassist/configure-release-channels
+  - https://docs.cloud.google.com/gemini/docs/admin-settings
+  - https://docs.cloud.google.com/gemini/docs/log-gemini
+  - https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli
+  - https://cloud.google.com/terms/service-terms
+  - https://cloud.google.com/products/gemini/pricing
+  - https://developers.google.com/gemini-code-assist/docs/deprecations
+sources:
+  terms-training:
+    url: https://cloud.google.com/terms/service-terms
+    title: Google Cloud Service Specific Terms
+    quote: "Google will not use Customer Data to train or fine-tune any AI/ML models without Customer's prior permission or instruction."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223025959/https://cloud.google.com/terms/service-terms
+  terms-flagged:
+    url: https://cloud.google.com/terms/
+    title: Google Cloud Terms of Service
+    quote: "if these tools detect potential abuse or violations of Google’s AUP or Prohibited Use Policy, Google may log Customer prompts solely for the purpose of reviewing"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222224826/https://cloud.google.com/terms/
+  docs-never-train:
+    url: https://docs.cloud.google.com/gemini/docs/discover/works
+    title: "Google Cloud docs: How Gemini works in Google Cloud"
+    quote: "Your prompts and generated responses are processed ephemerally to serve each request and are never used to train or fine-tune underlying models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105105/https://docs.cloud.google.com/gemini/docs/discover/works
+  docs-stateless:
+    url: https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance
+    title: "Google Cloud docs: Security, privacy, and compliance for Gemini Code Assist Standard and Enterprise"
+    quote: "Because Gemini Code Assist Standard and Enterprise are stateless Google Cloud services, they don't store prompts and responses in Google Cloud."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207091444/https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance
+  docs-not-stored:
+    url: https://docs.cloud.google.com/gemini/docs/discover/works
+    title: "Google Cloud docs: How Gemini works in Google Cloud"
+    quote: "Any data sent to the Gemini models is used strictly for serving a response to the request, and unless instructed by you, isn't stored."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260917051359/https://docs.cloud.google.com/gemini/docs/discover/works
+  customisation-storage:
+    url: https://docs.cloud.google.com/gemini/docs/codeassist/code-customization-overview
+    title: "Google Cloud docs: Code customization overview"
+    quote: "We index and store your code in a dedicated single-tenant environment."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261122043610/https://docs.cloud.google.com/gemini/docs/codeassist/code-customization-overview
+  logging:
+    url: https://docs.cloud.google.com/gemini/docs/log-gemini
+    title: "Google Cloud docs: View Gemini Code Assist logs"
+    quote: "Collecting Gemini Code Assist activity in Cloud Logging lets you audit developer prompts, model responses, and metadata logs such as telemetry data and accepted lines of code."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261103180249/https://docs.cloud.google.com/gemini/docs/log-gemini
+  tester-programme:
+    url: https://docs.cloud.google.com/gemini/docs/discover/data-governance
+    title: "Google Cloud docs: How Gemini products in Google Cloud use your data"
+    quote: "which lets you optionally share data, but the data is used for product improvements, not for training Gemini models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223014243/https://docs.cloud.google.com/gemini/docs/discover/data-governance
+  sunset-annual:
+    url: https://docs.cloud.google.com/gemini/docs/codeassist/sunset
+    title: "Google Cloud docs: Gemini Code Assist Standard and Enterprise subscriptions"
+    quote: "until January 31, 2027. After this date, annual subscriptions can't be renewed."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221144906/https://docs.cloud.google.com/gemini/docs/codeassist/sunset
+  sunset-monthly:
+    url: https://docs.cloud.google.com/gemini/docs/codeassist/sunset
+    title: "Google Cloud docs: Gemini Code Assist Standard and Enterprise subscriptions"
+    quote: "until December 31, 2027. After this date, monthly subscriptions can't be renewed."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221144906/https://docs.cloud.google.com/gemini/docs/codeassist/sunset

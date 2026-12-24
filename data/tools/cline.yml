@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Cline
+vendor: Cline
+kind: client
+site: https://cline.bot/
+domains: [cline.bot]
+route:
+  path:
+    value: both
+    note: Cline says your own key sends prompts straight to the provider, but its own credits and ClinePass send them through Cline.
+    sources: [own-key, cline-key]
+  keeps:
+    value: local
+    note: With your own key, Cline says it doesn't collect your prompts, and that task history stays on your computer.
+    sources: [own-key, task-history]
+  telemetry:
+    value: opt-out
+    note: Cline says it's on by default, and leaves out code and prompts except for requests to its own two providers.
+    sources: [telemetry-default, telemetry-content]
+gotchas:
+  - text: Cline is joining Replit. New sign-ups are closed, and its credits and ClinePass only work until 15 January 2027.
+    sources: [joining-replit]
+  - text: For requests to Cline's own providers, its usage data can include your prompt and the model's reply.
+    sources: [telemetry-prompts]
+  - text: Cline's terms let it use content you send it to improve its products, unless you've bought a per-seat subscription.
+    sources: [tos-improve, tos-seat]
+  - text: Cline says use of its free models may help improve how those models perform.
+    sources: [free-models]
+  - text: A .clineignore file doesn't keep files private. Cline says it can still reach them in other ways, such as shell commands.
+    sources: [clineignore]
+looked:
+  - https://cline.bot/
+  - https://cline.bot/privacy
+  - https://docs.cline.bot/enterprise-solutions/monitoring/telemetry
+  - https://docs.cline.bot/enterprise-solutions/overview
+  - https://docs.cline.bot/getting-started/authorizing-with-cline
+  - https://docs.cline.bot/getting-started/cline-provider
+  - https://docs.cline.bot/getting-started/clinepass
+  - https://docs.cline.bot/getting-started/free-models
+  - https://docs.cline.bot/joining-replit
+  - https://docs.cline.bot/resources/deprecations
+  - https://docs.cline.bot/usage/cloud-agents
+sources:
+  own-key:
+    url: https://cline.bot/privacy
+    title: "Cline Privacy Notice"
+    quote: "If you use your own API keys to access the AI model, you provide this information directly to the third-party provider, and we do not collect it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217094055/https://cline.bot/privacy
+  cline-key:
+    url: https://cline.bot/privacy
+    title: "Cline Privacy Notice"
+    quote: "if you use API keys provided by Cline rather than your own, we collect this information in order to facilitate your requests to third-party AI model providers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217094055/https://cline.bot/privacy
+  task-history:
+    url: https://docs.cline.bot/joining-replit
+    title: "Cline Docs: Cline is joining Replit"
+    quote: "Task history and settings in the extension, CLI, and desktop app are stored on your computer, so they stay where they are."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223193656/https://docs.cline.bot/joining-replit
+  telemetry-default:
+    url: https://cline.bot/tos
+    title: "Cline Terms of Service"
+    quote: "Telemetry is on by default and can be disabled at any time in the extension settings, after which no telemetry data will be transmitted to or retained by Cline."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217094058/https://cline.bot/tos
+  telemetry-content:
+    url: https://docs.cline.bot/enterprise-solutions/monitoring/telemetry
+    title: "Cline Docs: Cline Telemetry"
+    quote: "Cline’s telemetry doesn’t include your code, file contents or prompts, except for requests to the Cline and ClinePass providers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214161850/https://docs.cline.bot/enterprise-solutions/monitoring/telemetry
+  telemetry-prompts:
+    url: https://docs.cline.bot/enterprise-solutions/monitoring/telemetry
+    title: "Cline Docs: Cline Telemetry"
+    quote: "telemetry for these requests can include the prompt and the model’s response"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214161850/https://docs.cline.bot/enterprise-solutions/monitoring/telemetry
+  tos-improve:
+    url: https://cline.bot/tos
+    title: "Cline Terms of Service"
+    quote: "otherwise use your User Content: to provide, maintain, troubleshoot, and secure the Service and any related support you request; to improve and develop the Service and Cline's products"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217094058/https://cline.bot/tos
+  tos-seat:
+    url: https://cline.bot/tos
+    title: "Cline Terms of Service"
+    quote: "when you purchase a per-seat Subscription (defined below) on your User Account, this subsection 2 will not apply during such Subscription"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217094058/https://cline.bot/tos
+  free-models:
+    url: https://docs.cline.bot/getting-started/free-models
+    title: "Cline Docs: Cline Free Models"
+    quote: "Free model usage may be used to help improve model performance and quality."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220233959/https://docs.cline.bot/getting-started/free-models
+  clineignore:
+    url: https://docs.cline.bot/resources/deprecations
+    title: "Cline Docs: Deprecations"
+    quote: "it was never designed to prevent access to those files. Cline can still access project files through other methods, including shell commands."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218195053/https://docs.cline.bot/resources/deprecations
+  joining-replit:
+    url: https://docs.cline.bot/getting-started/clinepass
+    title: "Cline Docs: ClinePass"
+    quote: "Cline is joining Replit. New Cline account sign-ups are closed, and Cline credits and ClinePass work until January 15, 2027."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220234527/https://docs.cline.bot/getting-started/clinepass

@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Tabnine
+vendor: Tabnine
+kind: assistant
+site: https://docs.tabnine.com/main
+domains: [tabnine.com, tricentis.com]
+plans:
+  - id: enterprise-saas
+    label: Enterprise (SaaS)
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Tabnine says it doesn't train on your code unless you opt for a private custom model, though its docs say those need private installations.
+      sources: [saas-no-train, custom-model-option]
+    retention:
+      value: none
+      note: Tabnine says it never stores your code, and doesn't keep it any longer than the model needs to answer.
+      sources: [no-retain, saas-never-stores]
+    zdr:
+      value: default
+      note: Tabnine says its no-retain policy holds whichever model you use, though it also says third-party models may have different privacy policies.
+      sources: [no-train-no-retain, third-party-models]
+  - id: enterprise-private
+    label: Enterprise (private installation)
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Tabnine says it doesn't train its models on your code, though your company can choose a private one trained on it in your own installation.
+      sources: [no-train, custom-model-option]
+    retention:
+      value: none
+      note: Tabnine says code is discarded once you've had your answer, and that this goes for on-premises and private cloud installs too.
+      sources: [private-too]
+    zdr:
+      value: default
+      note: Tabnine says a private installation never stores your code, and that no code is ever sent to its own servers.
+      sources: [private-too, no-code-sent]
+gotchas:
+  - text: Tricentis, a software testing company, bought Tabnine in July 2026.
+    sources: [tricentis-buys]
+  - text: If an admin connects your team's repositories, Tabnine says it deletes the copied code after indexing but keeps the index on its servers.
+    sources: [rag-index]
+  - text: Even with a self-hosted server, Tabnine says usage data from its editor plugin gets streamed on to Tabnine.
+    sources: [client-telemetry]
+  - text: Tabnine's command line tool only gets critical updates until 31 December 2026, and will be dropped after that.
+    sources: [cli-ends]
+looked:
+  - https://docs.tabnine.com/main/welcome/readme/privacy
+  - https://docs.tabnine.com/main/welcome/readme/security
+  - https://docs.tabnine.com/main/welcome/readme/ai-models
+  - https://docs.tabnine.com/main/welcome/readme/personalization
+  - https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans
+  - https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
+  - https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-private-installation
+  - https://docs.tabnine.com/main/welcome/readme/architecture/deployment-options
+  - https://trust.tabnine.com/
+  - https://www.tricentis.com/news/tricentis-acquires-tabnine
+  - https://be.tricentis.com/media-assets/pdf/legal-tabnine-terms-of-use.pdf
+  - https://be.tricentis.com/media-assets/pdf/legal-tabnine-privacy-policy.pdf
+sources:
+  saas-no-train:
+    url: https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
+    title: Tabnine docs, Enterprise (SaaS)
+    quote: "Tabnine doesn't train on your code (unless you specifically opt for a private custom model for your team)."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260521111801/https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
+  saas-never-stores:
+    url: https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
+    title: Tabnine docs, Enterprise (SaaS)
+    quote: "Your code remains private: Tabnine never stores your code."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260521111801/https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
+  no-retain:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "Tabnine doesn’t retain any user code beyond the immediate time frame required for inferencing the model."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  no-train-no-retain:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "Tabnine has a no-train-no-retain policy. This is in place regardless which model is being used."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  third-party-models:
+    url: https://docs.tabnine.com/main/welcome/readme/ai-models
+    title: Tabnine docs, AI Models
+    quote: "The privacy policies and the protection offered by these third-party models may be different from the Tabnine models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261122043546/https://docs.tabnine.com/main/welcome/readme/ai-models
+  no-train:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "Tabnine does not train its models on your code"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  custom-model-option:
+    url: https://docs.tabnine.com/main/welcome/readme/personalization
+    title: Tabnine docs, Personalization
+    quote: "customization (an option for Tabnine Enterprise customers): Training and hosting the private customized model is done in the customer’s isolated private installation"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260921015215/https://docs.tabnine.com/main/welcome/readme/personalization
+  private-too:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "the code is discarded and is never stored. This is true even for Tabnine Enterprise’s private deployment options (on-premises and VPC)."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  no-code-sent:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "No code or PII data is ever sent to Tabnine’s servers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  tricentis-buys:
+    url: https://www.tricentis.com/news/tricentis-acquires-tabnine
+    title: Tricentis news, Tricentis acquires Tabnine
+    quote: "July 30, 2026 – Tricentis, the global leader in agentic quality engineering, today announced the acquisition of Tabnine"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261201015958/https://www.tricentis.com/news/tricentis-acquires-tabnine
+    by_hand: true
+  rag-index:
+    url: https://docs.tabnine.com/main/welcome/readme/personalization/connection-global-codebase-awareness
+    title: Tabnine docs, Global Codebase Awareness
+    quote: "are deleted immediately after indexing is complete. The RAG index is securely retained on Tabnine servers and remains private."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260610114914/https://docs.tabnine.com/main/welcome/readme/personalization/connection-global-codebase-awareness
+  client-telemetry:
+    url: https://docs.tabnine.com/main/welcome/readme/privacy
+    title: Tabnine docs, Privacy
+    quote: "The Tabnine client sends telemetry to Tabnine’s self-hosted server (which is then streamed to Tabnine’s servers) on various user interactions."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
+  cli-ends:
+    url: https://docs.tabnine.com/main/getting-started/tabnine-cli
+    title: Tabnine docs, Tabnine CLI
+    quote: "It will receive only critical updates through December 31, 2026. After that, we will fully deprecate it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261119091716/https://docs.tabnine.com/main/getting-started/tabnine-cli

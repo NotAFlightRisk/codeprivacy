@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: OpenAI Codex
+vendor: OpenAI
+kind: assistant
+site: https://openai.com/codex/
+domains: [openai.com, chatgpt.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: OpenAI says data sharing is on by default, and that the same ChatGPT setting covers your Codex conversations.
+      sources: [on-by-default, codex-setting]
+    optout:
+      value: you
+      note: OpenAI says you can turn off "Improve the model for everyone" yourself and keep your history.
+      sources: [on-by-default]
+    retention:
+      value: until-deleted
+      note: OpenAI says Codex chats stay in your account until you delete them.
+      sources: [codex-chats]
+    zdr: { value: no-offer }
+  - id: go
+    label: Go
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: OpenAI's terms say it may train on your content unless you opt out, and its help centre says the same about Go by name.
+      sources: [terms-of-use, go-consumer-plan]
+    optout:
+      value: you
+      note: OpenAI's terms say you can opt out yourself, and its help centre says your ChatGPT setting covers Codex.
+      sources: [terms-of-use, codex-setting]
+    retention:
+      value: until-deleted
+      note: OpenAI says Codex chats stay in your account until you delete them.
+      sources: [codex-chats]
+    zdr: { value: no-offer }
+  - id: plus-pro
+    label: Plus and Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: OpenAI says data sharing is on by default, and that the same ChatGPT setting covers your Codex conversations.
+      sources: [on-by-default, codex-setting]
+    optout:
+      value: you
+      note: OpenAI says you can turn off "Improve the model for everyone" yourself and keep your history.
+      sources: [on-by-default]
+    retention:
+      value: until-deleted
+      note: OpenAI says Codex chats stay in your account until you delete them.
+      sources: [codex-chats]
+    zdr: { value: no-offer }
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: OpenAI says it doesn't use Business content to improve its models, unless your organisation has opted in.
+      sources: [services-agreement, business-opt-in]
+    retention:
+      value: until-deleted
+      note: OpenAI's docs say Business workspaces keep chats indefinitely unless you delete them, but its enterprise privacy page says admins can control how long.
+      sources: [business-indefinite, codex-chats]
+      conflict: { value: admin-set, sources: [business-retention] }
+    zdr:
+      value: no-offer
+      note: OpenAI says its zero retention option is for the API, and doesn't set how long ChatGPT keeps things.
+      sources: [zdr-api-only]
+  - id: enterprise-edu
+    label: Enterprise and Edu
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: OpenAI says it doesn't use this content to improve its models, unless your organisation has signed a separate agreement allowing it.
+      sources: [services-agreement, enterprise-opt-in]
+    retention:
+      value: admin-set
+      note: OpenAI says your workspace admins control how long data is kept, and that Codex follows those settings.
+      sources: [enterprise-retention, codex-follows-workspace]
+    zdr:
+      value: no-offer
+      note: OpenAI says its zero retention option is for the API, and doesn't set how long ChatGPT keeps things.
+      sources: [zdr-api-only]
+  - id: api-key
+    label: API Key
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: OpenAI says it doesn't train on API data, unless you explicitly opt in to sharing it.
+      sources: [services-agreement, api-training]
+    retention:
+      value: 30 days
+      note: OpenAI says it may keep API inputs and outputs for up to 30 days, and that Codex follows your API organisation's settings.
+      sources: [api-30-days, codex-follows-api-org]
+    zdr:
+      value: approval
+      note: OpenAI says eligible customers can get it, but have to be approved first.
+      sources: [zdr-approval]
+gotchas:
+  - text: Feedback overrides the opt-out on personal plans. OpenAI says that if you rate a reply, it may use the whole conversation to improve its models.
+    sources: [feedback]
+  - text: If you had training on, OpenAI says deleting a chat doesn't remove a copy it's already separated from your account.
+    sources: [deleted-chats]
+  - text: For some API customers its sales team doesn't manage, OpenAI says it may use API content to train safety classifiers.
+    sources: [safety-classifiers]
+  - text: Zero retention on the API can be cut back. OpenAI says it can make models ineligible for it for specific customers, with written notice first.
+    sources: [zdr-models]
+  - text: Daybreak Blue, OpenAI's trusted-access mode for security work, has its own training switch, and that's on by default too.
+    sources: [daybreak]
+looked:
+  - https://chatgpt.com/pricing/
+  - https://chatgpt.com/codex/pricing/
+  - https://openai.com/business/pricing/
+  - https://trust.openai.com/
+  - https://openai.com/enterprise-privacy/
+  - https://openai.com/business-data/
+  - https://openai.com/consumer-privacy/
+  - https://openai.com/policies/row-privacy-policy/
+  - https://openai.com/policies/row-terms-of-use/
+  - https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  - https://help.openai.com/en/articles/7730893-data-controls-faq
+  - https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt
+  - https://help.openai.com/en/articles/8266418-data-retention-when-a-member-is-removed-from-a-workspace
+  - https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
+  - https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app
+  - https://help.openai.com/en/articles/20001545-using-codex-cloud
+  - https://help.openai.com/en/articles/20001107-codex-security
+  - https://help.openai.com/en/articles/20001730-support-for-chatgpt-and-codex-usage-on-personal-plans
+  - https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt
+  - https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security
+  - https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security
+  - https://learn.chatgpt.com/docs/enterprise/governance
+  - https://learn.chatgpt.com/docs/enterprise/compliance-api
+  - https://developers.openai.com/api/docs/guides/your-data
+  - https://openai.com/index/response-to-nyt-data-demands/
+sources:
+  on-by-default:
+    url: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+    title: "OpenAI Help Center: Data controls in ChatGPT"
+    quote: "On personal workspaces with ChatGPT Free, Plus, or Pro, data sharing is enabled by default. You can turn off Improve the model for everyone and keep your chat history."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222162354/https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+  codex-setting:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "When you use Codex with a personal ChatGPT account, your ChatGPT model-training preference applies to your Codex conversations."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223010356/https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  terms-of-use:
+    url: https://openai.com/policies/row-terms-of-use/
+    title: Terms of Use
+    quote: "If you do not want us to use your Content to train our models, you can opt out by following the instructions in this article"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194921/https://openai.com/policies/row-terms-of-use/
+  go-consumer-plan:
+    url: https://help.openai.com/en/articles/8554407-gpts-in-chatgpt
+    title: "OpenAI Help Center: GPTs in ChatGPT"
+    quote: "For consumer plans, including Free, Plus, Go, and Pro, data may be used for training depending on whether you have opted out."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208081348/https://help.openai.com/en/articles/8554407-gpts-in-chatgpt
+  codex-chats:
+    url: https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app
+    title: "OpenAI Help Center: Archiving and deleting Codex chats in the ChatGPT app"
+    quote: "If you are signed into ChatGPT, chats you keep (unarchived or archived) are saved in your account until you delete them."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202194705/https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app
+  services-agreement:
+    url: https://openai.com/policies/services-agreement/
+    title: OpenAI Services Agreement
+    quote: "OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223042225/https://openai.com/policies/services-agreement/
+  business-opt-in:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "for ChatGPT Business, OpenAI does not use this content to improve its models unless the organization has opted in by accepting the applicable online terms"
+    read: 2026-12-24
+  business-indefinite:
+    url: https://learn.chatgpt.com/docs/enterprise/user-lifecycle
+    title: "ChatGPT Learn: User lifecycle management"
+    quote: "Business workspaces keep chats, files, and canvas documents indefinitely."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221182635/https://learn.chatgpt.com/docs/enterprise/user-lifecycle
+  business-retention:
+    url: https://openai.com/enterprise-privacy/
+    title: Enterprise privacy at OpenAI
+    quote: "Your workspace admins can control how long your data is retained."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194920/https://openai.com/enterprise-privacy/
+  zdr-api-only:
+    url: https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security
+    title: "ChatGPT Learn: ChatGPT cloud security"
+    quote: "OpenAI API Zero Data Retention is an API-specific control and doesn’t define retention for ChatGPT."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221183102/https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security
+  enterprise-opt-in:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "For ChatGPT Enterprise and ChatGPT Edu, OpenAI does not use prompts, responses, or files to improve its models unless the organization has entered into a separate agreement permitting such use."
+    read: 2026-12-24
+  enterprise-retention:
+    url: https://openai.com/enterprise-privacy/
+    title: Enterprise privacy at OpenAI
+    quote: "Your workspace admins control how long your data is retained."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194920/https://openai.com/enterprise-privacy/
+  codex-follows-workspace:
+    url: https://learn.chatgpt.com/docs/auth
+    title: "ChatGPT Learn: Authentication"
+    quote: "Codex usage follows your ChatGPT workspace permissions, role-based access control (RBAC), and ChatGPT Enterprise retention and residency settings"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221182605/https://learn.chatgpt.com/docs/auth
+  api-training:
+    url: https://developers.openai.com/api/docs/guides/your-data
+    title: "OpenAI API Docs: Data controls in the OpenAI platform"
+    quote: "data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022436/https://developers.openai.com/api/docs/guides/your-data
+  api-30-days:
+    url: https://openai.com/enterprise-privacy/
+    title: Enterprise privacy at OpenAI
+    quote: "OpenAI may securely retain API inputs and outputs for up to 30 days to provide the services and to identify abuse."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194920/https://openai.com/enterprise-privacy/
+  codex-follows-api-org:
+    url: https://learn.chatgpt.com/docs/auth
+    title: "ChatGPT Learn: Authentication"
+    quote: "With an API key, usage follows your API organization’s retention and data-sharing settings instead."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221182605/https://learn.chatgpt.com/docs/auth
+  zdr-approval:
+    url: https://developers.openai.com/api/docs/guides/your-data
+    title: "OpenAI API Docs: Data controls in the OpenAI platform"
+    quote: "Eligible customers may have their customer content excluded from these abuse monitoring logs, subject to the limitations below, by getting approved for the Zero Data Retention"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022436/https://developers.openai.com/api/docs/guides/your-data
+  feedback:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "we may use the entire conversation associated with that feedback to improve our models, even if you have opted out of model training"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223010356/https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  deleted-chats:
+    url: https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app
+    title: "OpenAI Help Center: Archiving and deleting Codex chats in the ChatGPT app"
+    quote: "You allow us to use your content to improve our models, and your conversation has already been de-identified and disassociated from your account"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202194705/https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app
+  safety-classifiers:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "a limited subset of API customers who do not have modified retention enabled and are not managed by our sales team, we may use API content to train safety classifiers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223010356/https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  zdr-models:
+    url: https://developers.openai.com/api/docs/guides/your-data
+    title: "OpenAI API Docs: Data controls in the OpenAI platform"
+    quote: "we reserve the right to make models ineligible for Zero Data Retention or Modified Abuse Monitoring for specific customers, as notified in advance to the impacted customers in writing"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224022436/https://developers.openai.com/api/docs/guides/your-data
+  daybreak:
+    url: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+    title: "OpenAI Help Center: Data controls in ChatGPT"
+    quote: "Daybreak Blue has a separate model improvement setting, similar to the one in ChatGPT. It is on by default, and you can turn it off"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222162354/https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt

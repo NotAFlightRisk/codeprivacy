@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: GitHub Copilot
+vendor: GitHub
+kind: assistant
+site: https://github.com/features/copilot
+domains: [github.com, github.trust.page]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: GitHub says it trains its models on your prompts, the replies and code snippets unless you opt out.
+      sources: [training-blog, training-terms]
+    optout:
+      value: you
+      note: GitHub says you can turn it off in your personal Copilot settings.
+      sources: [optout-docs, optout-terms]
+    retention:
+      value: account
+      note: GitHub gives no figure for Copilot Free, but its privacy statement says it keeps personal data as long as your account is active.
+      sources: [retention-privacy, privacy-scope]
+    zdr: { value: no-offer }
+  - id: student
+    label: Student
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: GitHub's pages disagree - its terms let it train on individual licences with no exception for students, but its FAQ says Copilot Student isn't affected.
+      sources: [training-terms]
+      conflict:
+        value: never
+        sources: [training-students]
+    optout:
+      value: you
+      note: GitHub's terms let anyone on an individual licence opt out in their account settings.
+      sources: [optout-terms]
+    retention:
+      value: account
+      note: GitHub says cloud sandbox chats stay for the life of the account, Actions-based ones for 28 days, with no figure given for the editor.
+      sources: [retention-cloud, retention-privacy]
+    zdr: { value: no-offer }
+  - id: pro
+    label: Pro, Pro+ and Max
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: GitHub says it may train its models on your prompts, the replies and code snippets, unless you opt out.
+      sources: [training-paid, training-terms]
+    optout:
+      value: you
+      note: GitHub says you can turn it off in your personal Copilot settings.
+      sources: [optout-docs, optout-terms]
+    retention:
+      value: account
+      note: GitHub says cloud sandbox chats stay for the life of the account, Actions-based ones for 28 days, with no figure given for the editor.
+      sources: [retention-cloud, retention-privacy]
+    zdr: { value: no-offer }
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: GitHub says it doesn't train on Business data, and its contract only allows it on the customer's documented instructions.
+      sources: [training-business, training-contract]
+    retention:
+      value: account
+      note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
+      sources: [retention-cloud, retention-ide]
+    zdr:
+      value: approval
+      note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
+      sources: [zdr-approval]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: paid
+    trains:
+      value: never
+      note: GitHub says it doesn't train on Enterprise data, and its contract only allows it on the customer's documented instructions.
+      sources: [training-business, training-contract]
+    retention:
+      value: account
+      note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
+      sources: [retention-cloud, retention-ide]
+    zdr:
+      value: approval
+      note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
+      sources: [zdr-approval]
+gotchas:
+  - text: Opting out only counts from that day on, and it doesn't cover the code in your public repos.
+    sources: [optout-forward, optout-scope]
+  - text: Private repos count too. On individual plans, code from one that's sent to Copilot can be used for training, unless you've opted out or you're in a paid organisation.
+    sources: [private-repos, paid-orgs]
+  - text: Copilot CLI and app sessions sync to your GitHub account by default, unless you're on Business or Enterprise, where an admin has to allow it.
+    sources: [sync-default]
+  - text: Anthropic keeps prompts and replies by default on Claude Fable 5.1, Fable 5.2 and Opus 5.6. GitHub says the zero retention exemption for Fable only runs to the end of 2026.
+    sources: [anthropic-retention, zdr-exemption]
+looked:
+  - https://github.com/features/copilot
+  - https://github.com/features/copilot/plans
+  - https://docs.github.com/en/copilot/get-started/plans
+  - https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
+  - https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  - https://copilot.github.trust.page/faq
+  - https://github.com/customer-terms/github-generative-ai-services-terms
+  - https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  - https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  - https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
+  - https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
+  - https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+  - https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud
+  - https://github.com/orgs/community/discussions/188488
+sources:
+  training-blog:
+    url: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
+    title: "GitHub Blog: Updates to GitHub Copilot interaction data usage policy"
+    quote: "inputs, outputs, code snippets, and associated context—from Copilot Free, Pro, and Pro+ users will be used to train and improve our AI models unless they opt out"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206074603/https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
+  training-paid:
+    url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+    title: "GitHub Docs: Managing GitHub Copilot policies as an individual subscriber"
+    quote: "Copilot Pro, Copilot Pro+, or Copilot Max plan, GitHub may use your interactions with GitHub features and services—including inputs, outputs, code snippets, and associated context—to train and improve AI models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219050031/https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  training-terms:
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    title: GitHub Terms of Service, section J.3
+    quote: "You also grant GitHub and its Affiliates a license to collect and use your Inputs and Outputs to develop, train and improve artificial intelligence and machine learning models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223092740/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  training-students:
+    url: https://github.com/orgs/community/discussions/188488
+    title: "GitHub's FAQ: Privacy Statement update on Copilot data use for model training"
+    quote: "No, under our policy, students that have access to Copilot Student and teachers that access Copilot Pro for free are not affected."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261021132148/https://github.com/orgs/community/discussions/188488
+  paid-orgs:
+    url: https://github.com/orgs/community/discussions/188488
+    title: "GitHub's FAQ: Privacy Statement update on Copilot data use for model training"
+    quote: "If a user’s GitHub account is a member of or outside collaborator with a paid organization, we exclude their interaction data from model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261021132148/https://github.com/orgs/community/discussions/188488
+  training-business:
+    url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+    title: "GitHub Docs: Managing GitHub Copilot policies as an individual subscriber"
+    quote: "GitHub does not use Copilot Business or Copilot Enterprise customer data to train AI models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219050031/https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  training-contract:
+    url: https://github.com/customer-terms/github-generative-ai-services-terms
+    title: GitHub Generative AI Services Terms
+    quote: "GitHub will not use Inputs or Outputs to train generative AI models, unless you have given us documented instructions to do so."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222201205/https://github.com/customer-terms/github-generative-ai-services-terms
+  optout-docs:
+    url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+    title: "GitHub Docs: Managing GitHub Copilot policies as an individual subscriber"
+    quote: "You can opt-out from allowing your data to be used for training in your personal settings for GitHub Copilot."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219050031/https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  optout-terms:
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    title: GitHub Terms of Service, section J.3
+    quote: "unless (a) you opt out through your account settings, or (b) your use of the Service is governed by a GitHub Customer Agreement or volume licensing agreement"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223092740/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  optout-forward:
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    title: GitHub Terms of Service, section J.3
+    quote: "If you opt out, GitHub will not collect or use your Inputs and Outputs for the purposes described in this paragraph from the effective date of your opt-out going forward."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223092740/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  optout-scope:
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    title: GitHub Terms of Service, section J.3
+    quote: "does not apply to the license granted in Sections D.4-D.8 or to any Content that does not constitute Input or Output (including Content stored in public repositories)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223092740/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  private-repos:
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    title: GitHub Terms of Service, section E.3
+    quote: "If you provide your private repository content as Input to AI Features, we may use that Input to provide, develop, train, and improve the Service, including AI Features."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223092740/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  retention-cloud:
+    url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+    title: "GitHub Docs: GitHub Copilot in the cloud, chat data retention in a cloud sandbox"
+    quote: "Data is retained for the life of the account."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222015234/https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+  retention-privacy:
+    url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+    title: "GitHub General Privacy Statement: Security and Retention"
+    quote: "We’ll retain your Personal Data as long as your account is active and as needed to fulfill contractual obligations, comply with legal requirements, resolve disputes, and enforce agreements."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224005733/https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  privacy-scope:
+    url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+    title: "GitHub General Privacy Statement: Personal Data We Collect"
+    quote: "When you use our Services, we collect Personal Data included as part of the information you provide such as code, inputs, AI outputs, text, documents, images, or feedback."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224005733/https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  retention-ide:
+    url: https://copilot.github.trust.page/faq
+    title: "GitHub Copilot Trust Center FAQ: IDE, Copilot app and Copilot CLI, Business and Enterprise"
+    quote: "Inputs and Outputs: Not retained by default."
+    read: 2026-12-24
+    by_hand: true
+  zdr-approval:
+    url: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+    title: "GitHub Docs: Hosting of models for GitHub Copilot, Anthropic models"
+    quote: "Certain eligible Copilot Business and Copilot Enterprise customers may be approved for zero data retention (ZDR) access."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104637/https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  anthropic-retention:
+    url: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+    title: "GitHub Docs: Hosting of models for GitHub Copilot, Anthropic models"
+    quote: "When Claude Fable 5.1, Claude Fable 5.2, or Claude Opus 5.6 is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104637/https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  zdr-exemption:
+    url: https://blog.github.com/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/
+    title: "GitHub Changelog: Claude Fable 5.2 in GitHub Copilot"
+    quote: "Eligible customers can use Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 with zero data retention through the end of the calendar year under a time-bound exemption"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221161918/https://blog.github.com/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/
+  sync-default:
+    url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
+    title: "GitHub Docs: About GitHub Copilot session data"
+    quote: "By default, locally-run sessions created with Copilot CLI or the GitHub Copilot app are synced to your GitHub account."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221181802/https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data

@@ -1,0 +1,249 @@
+# When a vendor changed what it says about your code, newest first. How to add one is in
+# .github/CONTRIBUTING.md
+
+- date: 2026-12-23
+  tool: openai-codex
+  kind: policy
+  title: ChatGPT Business can now opt in to training by accepting online terms
+  summary: OpenAI's help page used to say that it took a separate signed agreement, as it still does for Enterprise and Edu. It's off by default on all three.
+  url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  source: "OpenAI Help Center: How your data is used to improve model performance"
+  quote: "for ChatGPT Business, OpenAI does not use this content to improve its models unless the organization has opted in by accepting the applicable online terms"
+  before: https://web.archive.org/web/20261223010356/https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+
+- date: 2026-12-21
+  tool: claude-code
+  kind: policy
+  title: Claude Code's new default Opus model needs 30-day retention
+  summary: The default is now Opus 5.6, and Anthropic keeps what you send it for 30 days, unless it's agreed zero retention for that model with your organisation. You can stay on 5.5 by setting ANTHROPIC_DEFAULT_OPUS_MODEL, and Enterprise plans haven't moved yet.
+  url: https://code.claude.com/docs/en/changelog
+  source: "Claude Code Docs: Changelog"
+  quote: "Changed the default Opus to one that requires data retention, unless your organization is confirmed for zero data retention with it"
+
+- date: 2026-12-21
+  tool: github-copilot
+  kind: policy
+  title: Claude Opus 5.6 comes to Copilot, and Anthropic keeps your prompts
+  summary: Anthropic keeps what you send Opus 5.6 and what comes back, to check for harmful use. It's off by default on Business and Enterprise without zero retention, and eligible enterprises can ask GitHub for that.
+  url: https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/
+  source: "GitHub Changelog: Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+  quote: "Claude Opus 5.6 requires data retention by default to operate Anthropic's safety classifiers. Zero data retention (ZDR) is available for eligible enterprise customers."
+
+- date: 2026-12-21
+  tool: cursor
+  kind: policy
+  title: Grok Build's terms reword how your content can be used for training
+  summary: The terms for its new individual plans used to say that you can choose whether your content trains its models. Now they say that it may be used for that, subject to your settings.
+  url: https://spacexsi.com/legal/x-subscription-terms-of-service
+  source: "SpaceXSI: X Subscription Consumer Terms of Service"
+  quote: "Subject to disclosures or user settings, your User Content may be used to improve our products and services and train our models or third-party models."
+  before: https://web.archive.org/web/20261209222748/https://spacexsi.com/legal/x-subscription-terms-of-service
+
+- date: 2026-12-16
+  tool: cline
+  kind: policy
+  title: Cline closes sign-ups as it joins Replit
+  summary: Cline accounts and credits stop working after 15 January 2027, though the editor extensions still work with your own key. Cline says it'll delete account data by 12 February 2027, bar anything it has to keep.
+  url: https://docs.cline.bot/joining-replit
+  source: "Cline Docs: Cline is joining Replit"
+  quote: "New Cline account sign-ups close. You can still sign in to an existing account."
+
+- date: 2026-12-15
+  tool: antigravity
+  kind: policy
+  title: Antigravity switches on for Google Workspace accounts
+  summary: It's on by default for eligible organisations, and an admin can turn it off. Google says it doesn't train its foundational models on Workspace content without permission, but the full Google Cloud terms are still to come.
+  url: https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html
+  source: "Google Workspace Updates: Simplify and manage Google Antigravity usage for Google Workspace accounts"
+  quote: "Your Workspace content is not used to train foundational Gemini models without explicit permission."
+
+- date: 2026-11-09
+  tool: opencode
+  kind: policy
+  title: OpenCode says how long its hosted agents keep your sessions
+  summary: Agents that OpenCode runs for you, such as in Slack, store each session until 30 days after you last used it.
+  url: https://opencode.ai/legal/privacy-policy
+  source: "OpenCode: Privacy Policy"
+  quote: "We delete a session and its sandbox 30 days after its last activity"
+
+- date: 2026-10-15
+  tool: opencode
+  kind: policy
+  title: OpenCode stops hosting shared sessions
+  summary: The /share command, which put a copy of your session online, has been removed.
+  url: https://github.com/anomalyco/opencode/pull/55718
+  source: "OpenCode on GitHub: pull request 55718"
+  quote: "V1 hotfix that discontinues session sharing."
+
+- date: 2026-09-16
+  tool: kiro
+  kind: policy
+  title: Claude Fable 5.1 in Kiro comes with 30-day retention
+  summary: AWS keeps what you send this model for 30 days to check for abuse, and people can review anything that gets flagged. It's only for enterprise plans, and an admin has to switch it on.
+  url: https://kiro.dev/blog/fable-5-1/
+  source: "Kiro: Claude Fable 5.1 is now available in Kiro"
+  quote: "You'll see a data retention notice indicating that AWS retains traffic for 30 days for abuse detection and that flagged traffic is subject to human review."
+
+- date: 2026-09-13
+  tool: amp
+  kind: policy
+  title: Amp extends its zero and minimal retention policy to every plan
+  summary: Amp says that everyone was already covered, but it only guaranteed it to Enterprise customers. It's about the AI providers behind Amp, which still stores your threads itself.
+  url: https://ampcode.com/news/free-agent
+  source: "Amp: Free Agent"
+  quote: "we're now formally extending our zero and minimal data retention policy to all Amp users and workspaces, not just to our Enterprise tier"
+
+- date: 2026-09-01
+  tool: github-copilot
+  kind: policy
+  title: Copilot offers zero retention on Claude Fable to some enterprises
+  summary: Eligible enterprises can use Fable 5.1 without Anthropic keeping their prompts. GitHub has since said that the exemption runs to the end of 2026.
+  url: https://blog.github.com/changelog/2026-09-01-claude-fable-5-1-generally-available-in-github-copilot/
+  source: "GitHub Changelog: Claude Fable 5.1 is generally available in GitHub Copilot"
+  quote: "Zero data retention access is available for certain eligible enterprise customers."
+
+- date: 2026-08-31
+  tool: mistral-vibe
+  kind: policy
+  title: Mistral stops leaving its Team plan out of training
+  summary: Its help page used to say that training didn't apply to Team or Enterprise. Now it only leaves out Enterprise, so on Team you have to opt out yourself. We couldn't find an announcement.
+  url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  source: "Mistral Help Center: Do you use my user data to train your Artificial Intelligence models?"
+  quote: "Input and output data are used by default to train our artificial intelligence models, unless you opt out of training at any time."
+  before: https://web.archive.org/web/20260829235937/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+
+- date: 2026-08-11
+  tool: claude-code
+  kind: policy
+  title: Enterprise admins can pull transcripts of local Claude Code sessions
+  summary: Anthropic's Compliance API now returns transcripts of sessions that run on people's own machines. It's in beta, for Claude Enterprise.
+  url: https://platform.claude.com/docs/en/release-notes/overview
+  source: "Claude Docs: Claude Platform release notes"
+  quote: "now returns transcripts of Cowork and Claude Code sessions that run on your users’ machines, in beta for Claude Enterprise organizations"
+
+- date: 2026-06-30
+  tool: windsurf
+  kind: policy
+  title: Windsurf moves to terms that allow training by default
+  summary: Cognition's own terms replaced Windsurf's, whose Teams version had ruled out training on your code. Paid plans can opt out, but on Teams only an admin can do it.
+  url: https://cognition.com/legal/platform-terms-of-service/june-2026
+  source: "Cognition: Platform Terms of Service (June 2026)"
+  quote: "Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out"
+  before: https://web.archive.org/web/20260531023015/https://windsurf.com/terms-of-service-teams
+
+- date: 2026-06-19
+  tool: continue
+  kind: policy
+  title: Continue's last release drops telemetry as the project closes
+  summary: Cursor bought Continue, and the repo is now read-only. Its final release, 2.0.0, took out anonymous telemetry and sign-in, so update if you're on an older one.
+  url: https://github.com/continuedev/continue
+  source: "Continue on GitHub: README"
+  quote: "This included removing anonymous telemetry, pulling out authentication, squashing bugs, and more."
+
+- date: 2026-06-18
+  tool: gemini-cli
+  kind: policy
+  title: Gemini CLI drops sign-in with a personal Google account
+  summary: You now need a Gemini API key, Vertex AI or a Code Assist licence, and each of those has its own terms for your prompts.
+  url: https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals
+  source: "Google for Developers: Gemini Code Assist consumer accounts"
+  quote: "As part of the deprecation, you can no longer use the Login with Google option to access the IDE extensions or Gemini CLI."
+
+- date: 2026-06-09
+  tool: claude-code
+  kind: policy
+  title: Anthropic's strongest models now need 30-day retention
+  summary: Organisations on zero retention have to let Anthropic keep prompts for 30 days if they want models such as Fable 5 in Claude Code. Its other models aren't affected.
+  url: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+  source: "Claude Help Center: Data retention practices for Covered Models"
+  quote: "Prompts submitted to, and outputs generated by, covered models are retained for 30 days to support our safety work, on every platform where these models are offered."
+
+- date: 2026-06-09
+  tool: github-copilot
+  kind: policy
+  title: Claude Fable 5 in Copilot lets Anthropic keep prompts for 30 days
+  summary: Every other Claude model in Copilot stayed on zero retention. Fable 5 is off by default on Business and Enterprise.
+  url: https://blog.github.com/changelog/2026-06-09-claude-fable-5-is-generally-available-for-github-copilot/
+  source: "GitHub Changelog: Claude Fable 5 is generally available for GitHub Copilot"
+  quote: "Anthropic retains prompts and outputs for up to 30 days to operate safety classifiers that detect harmful or abusive use."
+
+- date: 2026-06-09
+  tool: zed
+  kind: policy
+  title: Zed's zero retention gets an exception for Anthropic's top models
+  summary: Anthropic keeps what you send models such as Claude Fable 5, and Zed says that it can't opt you out of it.
+  url: https://zed.dev/blog/terms-update
+  source: "Zed: We Overhauled Our Terms of Service and Privacy Policy"
+  quote: "zero data retention now has an exception for provider-designated covered models (such as Anthropic's Mythos-class models), which require short-term safety retention by the provider"
+
+- date: 2026-04-24
+  tool: github-copilot
+  kind: policy
+  title: Copilot Free, Pro and Pro+ start training on your code by default
+  summary: GitHub now trains its models on your prompts, the replies and code snippets on these plans, unless you opt out in your settings. Business and Enterprise aren't affected.
+  url: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
+  source: "GitHub Blog: Updates to GitHub Copilot interaction data usage policy"
+  quote: "inputs, outputs, code snippets, and associated context—from Copilot Free, Pro, and Pro+ users will be used to train and improve our AI models unless they opt out"
+
+- date: 2026-03-02
+  tool: zed
+  kind: policy
+  title: Zed puts its no-training promise in its terms
+  summary: Zed says that it already worked this way, but its terms now say that neither it nor its AI providers train on your data unless you opt in.
+  url: https://zed.dev/blog/terms-update
+  source: "Zed: We Overhauled Our Terms of Service and Privacy Policy"
+  quote: "will not retain or use Customer Data for the purpose of improving or training the Service or any AI Provider products, except to the extent Customer explicitly opts-in"
+
+- date: 2025-12-18
+  tool: jetbrains-ai
+  kind: policy
+  title: JetBrains turns on code sharing for free non-commercial licences
+  summary: From version 2025.3.1, IDEs on these licences send JetBrains detailed code data by default, prompts included, and it can train its models on that. You can turn it off in the settings.
+  url: https://blog.jetbrains.com/blog/2025/09/30/detailed-data-sharing-for-better-ai/
+  source: "JetBrains Blog: Better AI Depends on Better Data: We Need Your Help"
+  quote: "Individuals using a free, non-commercial license – data sharing is enabled by default, but you can turn it off at any time in the settings."
+
+- date: 2025-10-22
+  tool: amp
+  kind: policy
+  title: Amp Free stops asking you to share your data for training
+  summary: Amp's free mode had launched a week earlier, and only worked if you shared your data. Amp dropped that, and switched training off for anyone who'd turned it on to get in.
+  url: https://ampcode.com/news/amp-free
+  source: "Amp: Amp Free"
+  quote: "Amp Free no longer requires you to opt into sharing your data for training."
+
+- date: 2025-09-26
+  tool: openai-codex
+  kind: policy
+  title: OpenAI's court-ordered hold on deleted data ends
+  summary: OpenAI says that deleted chats and API data clear within 30 days again. It still holds some data from April to September 2025 for the case.
+  url: https://openai.com/index/response-to-nyt-data-demands/
+  source: "OpenAI: How we're responding to The New York Times' data demands in order to protect user privacy"
+  quote: "Our obligations under the earlier order ended on September 26, 2025."
+
+- date: 2025-08-28
+  tool: claude-code
+  kind: policy
+  title: Anthropic adds a training setting that covers Claude Code
+  summary: It applies to Free, Pro and Max accounts. With it on, Anthropic can train on your sessions and keeps them for five years. With it off, it's 30 days.
+  url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+  source: "Anthropic: Updates to Consumer Terms and Privacy Policy"
+  quote: "We will train new models using data from Free, Pro, and Max accounts when this setting is on (including when you use Claude Code from these accounts)."
+
+- date: 2025-06-05
+  tool: openai-codex
+  kind: policy
+  title: A court order makes OpenAI keep deleted ChatGPT and API data
+  summary: The order came from the New York Times case, and covered ChatGPT Free, Plus, Pro and Team as well as the API. Enterprise, Edu and zero retention API customers weren't affected.
+  url: https://openai.com/index/response-to-nyt-data-demands/
+  source: "OpenAI: How we're responding to The New York Times' data demands in order to protect user privacy"
+  quote: "Right now, the court order forces us to retain consumer ChatGPT and API content going forward."
+
+- date: 2025-02-07
+  tool: amazon-q-developer
+  kind: policy
+  title: Amazon Q keeps transformed code for 30 days, up from 24 hours
+  summary: This is code that you run through its transformation feature, such as a Java upgrade.
+  url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/doc-history.html
+  source: "AWS: Document history for Amazon Q Developer User Guide"
+  quote: "Amazon Q now retains transformed code for 30 days, up from 24 hours."

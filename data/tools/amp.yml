@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Amp
+vendor: Amp
+kind: assistant
+site: https://ampcode.com/
+domains: [ampcode.com]
+plans:
+  - id: hobby
+    label: Hobby
+    type: individual
+    price: free
+    trains:
+      value: opt-in
+      note: Amp's terms say it doesn't train AI models on your content unless you've expressly opted in.
+      sources: [terms-training, security-training]
+    retention:
+      value: until-deleted
+      note: Amp says it stores your threads, including code files used as context, and removes them within 30 days of you deleting them.
+      sources: [thread-deletion, thread-contents]
+    zdr:
+      value: no-offer
+      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero]
+      conflict:
+        value: default
+        sources: [pricing-zdr-all]
+  - id: megawatt-gigawatt
+    label: Megawatt and Gigawatt
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: Amp's terms say it doesn't train AI models on your content unless you've expressly opted in.
+      sources: [terms-training, security-training]
+    retention:
+      value: until-deleted
+      note: Amp says it stores your threads, including code files used as context, and removes them within 30 days of you deleting them.
+      sources: [thread-deletion, thread-contents]
+    zdr:
+      value: no-offer
+      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero]
+      conflict:
+        value: default
+        sources: [pricing-zdr-all]
+  - id: teams
+    label: Teams
+    type: team
+    price: free
+    trains:
+      value: opt-in
+      note: Amp says it won't train on your data unless you've opted in, and in a workspace that needs an admin's approval too.
+      sources: [security-training, workspace-approval]
+    retention:
+      value: until-deleted
+      note: Amp says it stores your threads, including code files used as context, and removes them within 30 days of you deleting them.
+      sources: [thread-deletion, thread-contents]
+    zdr:
+      value: no-offer
+      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero]
+      conflict:
+        value: default
+        sources: [pricing-zdr-all]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Amp says training can never be switched on for an Enterprise workspace, whether it's paid or a trial.
+      sources: [terms-enterprise-never, enterprise-never]
+    retention:
+      value: until-deleted
+      note: Amp says Enterprise threads stay until they're deleted, either by hand or by the workspace's own data retention setting.
+      sources: [enterprise-deletion, stores-threads]
+    zdr:
+      value: self-serve
+      note: Amp's terms let an admin limit the workspace to zero retention models, but that covers the model providers, and Amp still stores your threads.
+      sources: [terms-zdr-setting, stores-threads]
+gotchas:
+  - text: If you connect your own Claude, ChatGPT or Grok subscription, that provider's training setting applies, not Amp's.
+    sources: [personal-subs]
+  - text: On a connected Google AI Ultra plan, Amp says Google may log your prompts, improve its products with them and have people review them.
+    sources: [google-ultra]
+  - text: Amp's minimal data retention still lets some model providers keep data for up to 30 days.
+    sources: [mdr-30-days]
+  - text: Joining a workspace with your existing account shows your personal threads to everyone in it, unless you've made them private.
+    sources: [existing-threads]
+  - text: On Enterprise, threads you create belong to the company that owns the workspace, not to you.
+    sources: [enterprise-owns]
+looked:
+  - https://ampcode.com/pricing
+  - https://ampcode.com/security
+  - https://ampcode.com/terms
+  - https://ampcode.com/privacy-policy
+  - https://ampcode.com/docs/enterprise/minimal-data-retention
+  - https://ampcode.com/docs/enterprise/allowed-models
+  - https://ampcode.com/news/amp-free
+  - https://ampcode.com/news/free-agent
+sources:
+  terms-training:
+    url: https://ampcode.com/terms
+    title: Amp License Terms
+    quote: "Amp does not use User Content to train AI models unless You have expressly opted in to such use through the Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
+  security-training:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "Neither Amp nor our subprocessors train models on your data, unless you have explicitly opted into training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  workspace-approval:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "If you’re on an Amp workspace, turning training on requires the approval of the Workspace Admin."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  enterprise-never:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "On an Amp Enterprise workspace plan (paid or trial) training can never be enabled."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  terms-enterprise-never:
+    url: https://ampcode.com/terms
+    title: Amp License Terms
+    quote: "will not use, and will not permit any third party acting on Amp’s behalf to use, User Content to train AI models, and training cannot be enabled for Enterprise workspaces"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
+  stores-threads:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "By default, Amp stores thread content in Google Cloud."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105843/https://ampcode.com/security
+  thread-contents:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "Thread data includes user messages, LLM responses, snippets of or entire code files used as context for the LLM requests, tool call results, and attachments."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  thread-deletion:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "When a thread is explicitly deleted, all data for that thread is removed within 30 days of thread deletion."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  enterprise-deletion:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "In Enterprise workspaces, threads can be deleted by deleting the thread directly, by deleting its project or the workspace, or by the workspace’s data retention setting."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  mdr-not-zero:
+    url: https://ampcode.com/docs/enterprise/minimal-data-retention
+    title: Amp docs, Minimal Data Retention
+    quote: "It limits how long third-party model providers retain prompts and responses. It does not mean that no data is ever retained."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203214455/https://ampcode.com/docs/enterprise/minimal-data-retention
+  terms-zdr-setting:
+    url: https://ampcode.com/terms
+    title: Amp License Terms
+    quote: "Where the Services provide a workspace setting that restricts model selection to Zero Data Retention eligible models, Zero Data Retention applies across the workspace only if the Customer enables that"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
+  pricing-zdr-all:
+    url: https://ampcode.com/pricing
+    title: Amp pricing, Questions & Answers
+    quote: "All users and workspaces, not just Enterprise, are covered by our zero and minimal data retention policy."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222053056/https://ampcode.com/pricing
+  mdr-30-days:
+    url: https://ampcode.com/docs/enterprise/minimal-data-retention
+    title: Amp docs, Minimal Data Retention
+    quote: "A provider may retain data for up to 30 days when specified in its current documentation."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203214455/https://ampcode.com/docs/enterprise/minimal-data-retention
+  personal-subs:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "Amp’s training setting doesn’t control how providers use data from your personal subscriptions."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105843/https://ampcode.com/security
+  google-ultra:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "If you use Gemini through Google AI Ultra, Google may log your prompts, use them to improve its products and have people review them."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105843/https://ampcode.com/security
+  existing-threads:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "existing personal threads will be visible in the workspace to all workspace members unless: (a) the user makes those threads “private”"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  enterprise-owns:
+    url: https://ampcode.com/security
+    title: Amp Security Reference
+    quote: "Threads created within an Enterprise workspace are owned by the enterprise that owns the workspace, not the individual user who created the thread."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security

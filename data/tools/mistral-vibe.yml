@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Mistral Vibe
+vendor: Mistral
+kind: assistant
+site: https://mistral.ai/products/vibe
+domains: [mistral.ai]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Mistral says it trains on what you put in and get back by default, unless you opt out.
+      sources: [consumer-terms, vibe-default]
+    optout:
+      value: you
+      note: Mistral says you can opt out in your own settings at any time.
+      sources: [vibe-opt-out]
+    retention:
+      value: until-deleted
+      note: Mistral says Vibe conversations stay until you delete them, and that calls to its API, as the CLI makes, are kept for 30 days.
+      sources: [vibe-kept, api-30-days]
+    zdr:
+      value: never
+      note: Mistral says zero retention only comes with pay-as-you-go, so anyone in Free mode has to switch that on first.
+      sources: [zdr-not-free, zdr-paid-plans]
+  - id: pro-max
+    label: Pro and Max
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Mistral says it trains on what you put in and get back by default, unless you opt out.
+      sources: [consumer-terms, vibe-default]
+    optout:
+      value: you
+      note: Mistral says you can opt out in your own settings at any time.
+      sources: [vibe-opt-out]
+    retention:
+      value: until-deleted
+      note: Mistral says Vibe conversations stay until you delete them, and that calls to its API, as the CLI makes, are kept for 30 days.
+      sources: [vibe-kept, api-30-days]
+    zdr:
+      value: approval
+      note: Mistral says it reviews each request, and that it covers Vibe CLI calls once pay-as-you-go is on.
+      sources: [zdr-review, zdr-cli]
+  - id: team
+    label: Team
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Mistral says Vibe trains by default unless you opt out, and lists only Enterprise as opted out from the start.
+      sources: [vibe-default, enterprise-default]
+    optout:
+      value: you
+      note: Mistral says Vibe users can opt out in their own settings, but its web steps go through the Admin panel, which needs an admin role.
+      sources: [vibe-opt-out, team-opt-out]
+      conflict: { value: admin, sources: [opt-out-steps, admin-role] }
+    retention:
+      value: until-deleted
+      note: Mistral says conversations stay until you delete them or your account, though admins can have chats deleted automatically after 30 to 365 days.
+      sources: [deleted-by-you, chat-retention-policy]
+    zdr:
+      value: approval
+      note: Mistral says it reviews each request, and that it covers Vibe CLI calls once pay-as-you-go is on.
+      sources: [zdr-review, zdr-cli]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Mistral says Enterprise is opted out by default, and that an admin has to switch training on.
+      sources: [enterprise-default]
+    retention:
+      value: until-deleted
+      note: Mistral says conversations stay until you delete them or your account, though admins can have chats deleted automatically after 30 to 365 days.
+      sources: [deleted-by-you, chat-retention-policy]
+    zdr:
+      value: approval
+      note: Mistral says it reviews each request, and that it covers Vibe CLI calls once pay-as-you-go is on.
+      sources: [zdr-review, zdr-cli]
+gotchas:
+  - text: Vibe and the API have separate training switches, so opting out of one doesn't cover the other.
+    sources: [separate-switches]
+  - text: Zero retention doesn't cover Vibe Work or Chat, whatever plan you're on.
+    sources: [zdr-not-chat]
+  - text: On business accounts, Mistral says your opt-out and zero retention don't carry over to its Labs or Preview models.
+    sources: [labs-models]
+  - text: Rating a reply and adding a comment lets Mistral train on that conversation, whichever plan you're on.
+    sources: [feedback]
+looked:
+  - https://mistral.ai/pricing
+  - https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  - https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+  - https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  - https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation
+  - https://help.mistral.ai/en/articles/347628-how-long-do-you-store-my-data
+  - https://help.mistral.ai/en/articles/347625-how-do-you-use-submitted-feedback
+  - https://help.mistral.ai/en/articles/455796-as-an-admin-on-team-plan-or-enterprise-do-i-have-company-wide-controls
+  - https://legal.mistral.ai/terms/privacy-policy
+  - https://docs.mistral.ai/admin/identity-access/roles-permissions
+  - https://docs.mistral.ai/admin/monitor-comply
+  - https://docs.mistral.ai/admin/monitor-comply/zero-data-retention
+  - https://docs.mistral.ai/admin/billing-usage/subscriptions
+  - https://docs.mistral.ai/admin/workspaces/workspaces-in-vibe
+  - https://docs.mistral.ai/vibe/code/web/security
+  - https://docs.mistral.ai/vibe/code/cli
+  - https://docs.mistral.ai/vibe/chat-legacy/memories
+sources:
+  consumer-terms:
+    url: https://legal.mistral.ai/terms/row-consumer-terms
+    title: Consumer Terms of Service (rest of the world)
+    quote: "We do not use Your Data to train our artificial intelligence models except (a) when you have not opted-out of training or (b) when you provide Feedback to us."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219091756/https://legal.mistral.ai/terms/row-consumer-terms
+  vibe-default:
+    url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+    title: "Mistral Help Center: Do you use my user data to train your Artificial Intelligence models?"
+    quote: "Input and output data are used by default to train our artificial intelligence models, unless you opt out of training at any time."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223093609/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  vibe-opt-out:
+    url: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+    title: "Mistral Help Center: Can I opt out of my input or output data being used for training?"
+    quote: "Vibe: users are not opted out by default and can opt out at any time in their settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223124826/https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+  vibe-kept:
+    url: https://legal.mistral.ai/terms/privacy-policy
+    title: Privacy Policy
+    quote: "we keep your Input and Output until you delete your account or until you delete the conversation from Vibe"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105230/https://legal.mistral.ai/terms/privacy-policy
+  api-30-days:
+    url: https://legal.mistral.ai/terms/privacy-policy
+    title: Privacy Policy
+    quote: "we keep your Input and Output for the period necessary to generate the Output and then for thirty (30) rolling days to monitor abuse"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105230/https://legal.mistral.ai/terms/privacy-policy
+  zdr-not-free:
+    url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+    title: "Mistral Help Center: Can I activate Zero Data Retention (ZDR)?"
+    quote: "ZDR is available only with pay-as-you-go. If you’re in Free mode, enable pay-as-you-go first."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217133401/https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  zdr-paid-plans:
+    url: https://docs.mistral.ai/admin/monitor-comply
+    title: "Mistral Docs: Monitor and comply"
+    quote: "Available on paid plans for supported stateless API calls."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209173229/https://docs.mistral.ai/admin/monitor-comply
+  zdr-review:
+    url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+    title: "Mistral Help Center: Can I activate Zero Data Retention (ZDR)?"
+    quote: "We will review your request and, at our discretion, approve or deny it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217133401/https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  zdr-cli:
+    url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+    title: "Mistral Help Center: Can I activate Zero Data Retention (ZDR)?"
+    quote: "If ZDR is enabled for your organization with pay-as-you-go, Vibe CLI API calls follow the same ZDR rules as the underlying API endpoint."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217133401/https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  team-opt-out:
+    url: https://docs.mistral.ai/vibe/chat-legacy/memories
+    title: "Mistral Docs: Memories"
+    quote: "Free, Pro, Max, and Team plans: prompts that include Memories may be used to train our models. You can opt out in your account settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105437/https://docs.mistral.ai/vibe/chat-legacy/memories
+  opt-out-steps:
+    url: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+    title: "Mistral Help Center: Can I opt out of my input or output data being used for training?"
+    quote: "You can opt out of training through the Admin panel by following the procedure below"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223124826/https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+  admin-role:
+    url: https://docs.mistral.ai/admin
+    title: "Mistral Docs: Admin overview"
+    quote: "You need an Organization admin or Workspace admin role to access Admin."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224105550/https://docs.mistral.ai/admin
+  deleted-by-you:
+    url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+    title: "Mistral Help Center: Can I activate Zero Data Retention (ZDR)?"
+    quote: "Conversations are removed from our systems upon manual deletion on your side, or when you delete your account"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217133401/https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  chat-retention-policy:
+    url: https://docs.mistral.ai/admin/workspaces/workspaces-in-vibe
+    title: "Mistral Docs: Workspaces in Vibe"
+    quote: "Use Chat Retention Policy to automatically delete Workspace chats and their artifacts after 30, 90, 180, or 365 days, or never."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261129103406/https://docs.mistral.ai/admin/workspaces/workspaces-in-vibe
+  enterprise-default:
+    url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+    title: "Mistral Help Center: Do you use my user data to train your Artificial Intelligence models?"
+    quote: "Enterprise customers are opted out of training by default. The opt-in toggle is managed at the admin level."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223093609/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  separate-switches:
+    url: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+    title: "Mistral Help Center: Can I opt out of my input or output data being used for training?"
+    quote: "Vibe and API opt-out toggles are separate. Opting out of one does not opt you out of the other"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223124826/https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+  zdr-not-chat:
+    url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+    title: "Mistral Help Center: Can I activate Zero Data Retention (ZDR)?"
+    quote: "ZDR is not available for Vibe Work or Chat, regardless of your subscription plan."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217133401/https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+  labs-models:
+    url: https://legal.mistral.ai/terms/commercial-terms-of-service
+    title: Commercial Terms of Service
+    quote: "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218121506/https://legal.mistral.ai/terms/commercial-terms-of-service
+  feedback:
+    url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+    title: "Mistral Help Center: Do you use my user data to train your Artificial Intelligence models?"
+    quote: "adding a comment authorize us to use your rating, your input and output in order to improve the behavior of our artificial intelligence models"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223093609/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models

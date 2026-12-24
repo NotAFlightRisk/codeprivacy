@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Claude Code
+vendor: Anthropic
+kind: assistant
+site: https://claude.com/product/claude-code
+domains: [anthropic.com, claude.com]
+plans:
+  - id: pro-max-ultra
+    label: Pro, Max and Ultra
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Anthropic's terms allow it unless you opt out, but its Privacy Center says only if you choose to, and new users are asked at sign-up.
+      sources: [consumer-terms]
+      conflict: { value: opt-in, sources: [privacy-center-training, sign-up-choice] }
+    optout:
+      value: you
+      note: Anthropic says you can opt out in your own account settings.
+      sources: [privacy-policy]
+    retention:
+      value: 5 years
+      note: Anthropic says 5 years while the training setting is on, and 30 days if it's off.
+      sources: [kept-5-years, kept-30-days-opted-out]
+    zdr:
+      value: never
+      note: Anthropic lists these plans, Claude Code included, among what its zero retention arrangement doesn't cover.
+      sources: [zdr-not-consumer, zdr-enterprise-only]
+  - id: team
+    label: Team
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Anthropic says it doesn't train on code sent under its commercial terms, unless your organisation chooses to share it.
+      sources: [commercial-terms, data-usage-commercial]
+    retention:
+      value: until-deleted
+      note: Anthropic's Privacy Center says it keeps coding sessions until you delete them, but its Claude Code docs say 30 days.
+      sources: [sessions-kept]
+      conflict: { value: 30 days, sources: [data-usage-30-days] }
+    zdr:
+      value: never
+      note: Anthropic says Team isn't eligible, and that Claude Code on Enterprise is the only exception.
+      sources: [zdr-not-team]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: paid
+    trains:
+      value: opt-in
+      note: Anthropic says it doesn't train on code sent under its commercial terms, unless your organisation chooses to share it.
+      sources: [commercial-terms, data-usage-commercial]
+    retention:
+      value: until-deleted
+      note: Anthropic's Privacy Center says it keeps coding sessions until you delete them, but its Claude Code docs say 30 days.
+      sources: [sessions-kept]
+      conflict: { value: 30 days, sources: [data-usage-30-days] }
+    zdr:
+      value: approval
+      note: Anthropic says it isn't part of the standard plan, and that customers need its approval.
+      sources: [zdr-by-approval, zdr-not-standard]
+  - id: api
+    label: Claude API
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Anthropic says it doesn't train on code sent under its commercial terms, unless your organisation chooses to share it.
+      sources: [commercial-terms, data-usage-commercial]
+    retention:
+      value: 30 days
+      note: Anthropic says it deletes API inputs and outputs from its backend within 30 days.
+      sources: [api-30-days]
+    zdr:
+      value: approval
+      note: Anthropic says some API customers can have it, with its approval, and that it covers Claude Code used with their keys.
+      sources: [zdr-by-approval, zdr-api-keys]
+gotchas:
+  - text: Fable, Mythos and Opus 5.6 need 30-day retention even if you have a zero retention deal, unless Anthropic says your organisation qualifies for an exception.
+    sources: [covered-models, covered-list]
+  - text: If a session's flagged for breaking Anthropic's usage policy, it may keep what you sent and got back for up to 2 years, even with zero retention on.
+    sources: [flagged-2-years]
+  - text: On Enterprise, turning on the Compliance API means Anthropic keeps transcripts of Claude Code sessions run on people's own machines, for 6 years by default.
+    sources: [compliance-6-years]
+  - text: Opting out on Pro, Max or Ultra has two exceptions. Anthropic says it still trains on sessions you send feedback about, and ones flagged for safety review.
+    sources: [opt-out-exceptions]
+  - text: Sessions you send with /feedback, /bug or /share are kept for 5 years.
+    sources: [feedback-5-years]
+looked:
+  - https://claude.com/pricing
+  - https://code.claude.com/docs/en/data-usage
+  - https://code.claude.com/docs/en/zero-data-retention
+  - https://code.claude.com/docs/en/legal-and-compliance
+  - https://www.anthropic.com/news/updates-to-our-consumer-terms
+  - https://privacy.claude.com/en/articles/10023580
+  - https://privacy.claude.com/en/articles/10023548
+  - https://privacy.claude.com/en/articles/12109829
+  - https://privacy.claude.com/en/articles/7996868
+  - https://privacy.claude.com/en/articles/7996866
+  - https://privacy.claude.com/en/articles/8956058
+  - https://privacy.claude.com/en/articles/10440198
+  - https://privacy.claude.com/en/articles/15425996
+  - https://support.claude.com/en/articles/15425695-covered-models
+  - https://support.claude.com/en/articles/11174108-about-the-development-partner-program
+  - https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
+sources:
+  consumer-terms:
+    url: https://www.anthropic.com/legal/consumer-terms
+    title: Consumer Terms of Service
+    quote: "including training our models, unless you opt out of training through your account settings"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224015058/https://www.anthropic.com/legal/consumer-terms
+  privacy-center-training:
+    url: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+    title: "Privacy Center: Is my data used for model training?"
+    quote: "You choose to allow us to use your chats and coding sessions to improve Claude"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223043201/https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+  sign-up-choice:
+    url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+    title: "Anthropic: Updates to Consumer Terms and Privacy Policy"
+    quote: "If you’re a new user, you can pick your setting for model training during the signup process."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222163417/https://www.anthropic.com/news/updates-to-our-consumer-terms
+  privacy-policy:
+    url: https://www.anthropic.com/legal/privacy
+    title: Privacy Policy
+    quote: "We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223105026/https://www.anthropic.com/legal/privacy
+  kept-5-years:
+    url: https://code.claude.com/docs/en/data-usage
+    title: "Claude Code Docs: Data usage"
+    quote: "Users who allow data use for model improvement: 5-year retention period to support model development and safety improvements"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
+  kept-30-days-opted-out:
+    url: https://code.claude.com/docs/en/data-usage
+    title: "Claude Code Docs: Data usage"
+    quote: "Users who don’t allow data use for model improvement: 30-day retention period"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
+  zdr-not-consumer:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "Claude consumer products: Claude Free, Pro, Max, and Ultra plans, including when customers on those plans use Claude’s web, desktop, or mobile apps or Claude Code."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  zdr-enterprise-only:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "That offering is available only to qualified accounts on Claude Enterprise and requires separate enablement by Anthropic."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  commercial-terms:
+    url: https://www.anthropic.com/legal/commercial-terms
+    title: Commercial Terms of Service
+    quote: "Anthropic may not train models on Customer Content from Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223043338/https://www.anthropic.com/legal/commercial-terms
+  data-usage-commercial:
+    url: https://code.claude.com/docs/en/data-usage
+    title: "Claude Code Docs: Data usage"
+    quote: "does not train generative models using code or prompts sent to Claude Code under commercial terms, unless the customer has chosen to provide their data to us for model improvement"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
+  sessions-kept:
+    url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+    title: "Privacy Center: How long do you store my organization's data?"
+    quote: "we retain your chats and coding sessions in the product to provide you with a consistent product experience. You control your conversations and can delete your chats anytime"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223043352/https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+  data-usage-30-days:
+    url: https://code.claude.com/docs/en/data-usage
+    title: "Claude Code Docs: Data usage"
+    quote: "Commercial users (Team, Enterprise, and API): Standard: 30-day retention period"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
+  zdr-not-team:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "Claude Teams and Claude Enterprise product interfaces: These interfaces are not ZDR-eligible. The one exception is Claude Code on Claude Enterprise, which has its own ZDR offering"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  zdr-by-approval:
+    url: https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to
+    title: "Privacy Center: I have a zero data retention agreement with Anthropic. What products does it apply to?"
+    quote: "Some Claude Platform (Claude API) and Claude Code for Enterprise customers, subject to Anthropic’s approval, may have arrangements under which Anthropic does not store their inputs or outputs"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222195115/https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to
+  zdr-not-standard:
+    url: https://code.claude.com/docs/en/zero-data-retention
+    title: "Claude Code Docs: Zero data retention"
+    quote: "ZDR is not included in the standard Claude for Enterprise plan and cannot be enabled from your admin settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218170458/https://code.claude.com/docs/en/zero-data-retention
+  api-30-days:
+    url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+    title: "Privacy Center: How long do you store my organization's data?"
+    quote: "For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223043352/https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+  zdr-api-keys:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "Legacy ZDR applies when Claude Code is used with API keys from a Commercial organization"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  covered-models:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  covered-list:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "The following models are designated Covered Models: Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 Claude Opus 5.6"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  flagged-2-years:
+    url: https://code.claude.com/docs/en/zero-data-retention
+    title: "Claude Code Docs: Zero data retention"
+    quote: "If a session is flagged for a policy violation, Anthropic may retain the associated inputs and outputs for up to 2 years"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218170458/https://code.claude.com/docs/en/zero-data-retention
+  compliance-6-years:
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    title: "Claude Platform Docs: API and data retention"
+    quote: "These transcripts come from sessions on users’ machines, in apps such as Cowork and Claude Code. They’re stored for 6 years by default."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050516/https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  opt-out-exceptions:
+    url: https://www.anthropic.com/legal/consumer-terms
+    title: Consumer Terms of Service
+    quote: "Even if you opt out, we will use Materials for model training when: (1) you provide Feedback to us regarding any Materials, or (2) your Materials are flagged"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224015058/https://www.anthropic.com/legal/consumer-terms
+  feedback-5-years:
+    url: https://code.claude.com/docs/en/data-usage
+    title: "Claude Code Docs: Data usage"
+    quote: "Transcripts shared via /feedback, or via /bug and /share, which report through the same path, are retained for 5 years."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
