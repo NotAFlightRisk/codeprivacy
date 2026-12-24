@@ -15,12 +15,15 @@ plans:
       sources: [saas-no-train, custom-model-option]
     retention:
       value: none
-      note: Tabnine says it never stores your code, and doesn't keep it any longer than the model needs to answer.
+      note: Tabnine says it never stores your code, though the FAQ for its command line tool says that code in prompts may be logged to improve the service.
       sources: [no-retain, saas-never-stores]
+      conflict:
+        value: as-needed
+        sources: [cli-logs]
     zdr:
       value: default
-      note: Tabnine says its no-retain policy holds whichever model you use, though it also says third-party models may have different privacy policies.
-      sources: [no-train-no-retain, third-party-models]
+      note: Tabnine says its no-retain policy holds whichever model you use, though its contract leaves third-party models to their owners' terms.
+      sources: [no-train-no-retain, third-party-terms]
   - id: enterprise-private
     label: Enterprise (private installation)
     type: enterprise
@@ -35,15 +38,15 @@ plans:
       sources: [private-too]
     zdr:
       value: default
-      note: Tabnine says a private installation never stores your code, and that no code is ever sent to its own servers.
-      sources: [private-too, no-code-sent]
+      note: Tabnine says a private installation never stores your code or sends it to its servers, though its contract leaves third-party models to their owners' terms.
+      sources: [no-code-sent, third-party-terms]
 gotchas:
   - text: Tricentis, a software testing company, bought Tabnine in July 2026.
     sources: [tricentis-buys]
   - text: If an admin connects your team's repositories, Tabnine says it deletes the copied code after indexing but keeps the index on its servers.
     sources: [rag-index]
-  - text: Even with a self-hosted server, Tabnine says usage data from its editor plugin gets streamed on to Tabnine.
-    sources: [client-telemetry]
+  - text: Tabnine's privacy page says that even with a self-hosted server, usage data from the editor plugin gets sent on to Tabnine, though its admin docs make that sound like something you turn on.
+    sources: [client-telemetry, telemetry-optional]
   - text: Tabnine's command line tool only gets critical updates until 31 December 2026, and will be dropped after that.
     sources: [cli-ends]
 looked:
@@ -55,10 +58,13 @@ looked:
   - https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
   - https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-private-installation
   - https://docs.tabnine.com/main/welcome/readme/architecture/deployment-options
+  - https://docs.tabnine.com/main/administering-tabnine/managing-your-team/reporting/monitoring-tabnine
+  - https://docs.tabnine.com/main/getting-started/tabnine-cli/troubleshooting/faq
   - https://trust.tabnine.com/
   - https://www.tricentis.com/news/tricentis-acquires-tabnine
   - https://be.tricentis.com/media-assets/pdf/legal-tabnine-terms-of-use.pdf
   - https://be.tricentis.com/media-assets/pdf/legal-tabnine-privacy-policy.pdf
+  - https://be.tricentis.com/media-assets/pdf/legal-Form-Tabnine-MSA-TD-Rev.20251107WF.pdf
 sources:
   saas-no-train:
     url: https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas
@@ -84,12 +90,6 @@ sources:
     quote: "Tabnine has a no-train-no-retain policy. This is in place regardless which model is being used."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261113002628/https://docs.tabnine.com/main/welcome/readme/privacy
-  third-party-models:
-    url: https://docs.tabnine.com/main/welcome/readme/ai-models
-    title: Tabnine docs, AI Models
-    quote: "The privacy policies and the protection offered by these third-party models may be different from the Tabnine models."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261122043546/https://docs.tabnine.com/main/welcome/readme/ai-models
   no-train:
     url: https://docs.tabnine.com/main/welcome/readme/privacy
     title: Tabnine docs, Privacy
@@ -139,3 +139,21 @@ sources:
     quote: "It will receive only critical updates through December 31, 2026. After that, we will fully deprecate it."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261119091716/https://docs.tabnine.com/main/getting-started/tabnine-cli
+  cli-logs:
+    url: https://docs.tabnine.com/main/getting-started/tabnine-cli/troubleshooting/faq
+    title: "Tabnine docs, Tabnine CLI FAQ"
+    quote: "Code in prompts may be processed and logged for service improvement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260720103628/https://docs.tabnine.com/main/getting-started/tabnine-cli/troubleshooting/faq
+  third-party-terms:
+    url: https://be.tricentis.com/media-assets/pdf/legal-Form-Tabnine-MSA-TD-Rev.20251107WF.pdf
+    title: "Tabnine Master Subscription Agreement"
+    quote: "Use of the Products or SaaS with a Third-Party Model is subject to the terms and conditions published by the owner of the Third-Party Model at the time of use"
+    read: 2026-12-24
+    by_hand: true
+  telemetry-optional:
+    url: https://docs.tabnine.com/main/administering-tabnine/managing-your-team/reporting/monitoring-tabnine
+    title: "Tabnine docs, Monitoring & Logs"
+    quote: "You can also enable Tabnine telemetry, which uses the principles shown in this document and reports the data to Tabnine’s servers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260610121500/https://docs.tabnine.com/main/administering-tabnine/managing-your-team/reporting/monitoring-tabnine
