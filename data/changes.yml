@@ -2,6 +2,15 @@
 # .github/CONTRIBUTING.md
 
 - date: 2026-12-24
+  tool: gemini-cli
+  kind: correction
+  title: Google keeps Gemini CLI prompts sent to the Gemini API for 55 days
+  summary: We had Gemini CLI down as only keeping things on your machine. It's Google's own tool though, and Google says that the Gemini API behind it keeps prompts and replies for 55 days to check for abuse.
+  url: https://ai.google.dev/gemini-api/docs/usage-policies
+  source: "Gemini API docs: Abuse monitoring"
+  quote: "Google retains the following data for fifty-five (55) days for the purposes of detecting and preventing violations of the Prohibited Use Policy"
+
+- date: 2026-12-24
   tool: jetbrains-ai
   kind: correction
   title: JetBrains AI Enterprise's contract doesn't promise zero retention
