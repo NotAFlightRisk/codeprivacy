@@ -120,6 +120,16 @@
   source: "OpenCode on GitHub: pull request 55718"
   quote: "V1 hotfix that discontinues session sharing."
 
+- date: 2026-10-14
+  tool: crush
+  kind: policy
+  title: Charm can train on what you send on a Hyper Shred plan
+  summary: Hyper is the model service from Charm, which makes Crush. Its privacy policy used to say that your prompts were never used to train AI models. Since 14 October, it says that it may keep what you send on a Shred plan and train on that. Prepaid credits and Business plans are still left out.
+  url: https://hyper.charm.land/legal/privacy-policy
+  source: "Hyper: Privacy Policy"
+  quote: "If you use a Service Plan without ZDR, we may retain your prompts and outputs and use them to train and improve Charm’s own AI models"
+  before: https://web.archive.org/web/20261012193412/https://hyper.charm.land/privacy
+
 - date: 2026-09-16
   tool: kiro
   kind: policy
