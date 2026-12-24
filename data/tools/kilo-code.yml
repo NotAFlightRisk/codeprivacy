@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Kilo Code
+vendor: Kilo
+kind: client
+site: https://kilo.ai/
+domains: [kilo.ai, github.com]
+route:
+  path:
+    value: both
+    note: Kilo says keys saved to your account or organisation go through its gateway, while a provider you connect in the app itself, such as OpenAI, can skip it.
+    sources: [gateway-key, openai-direct]
+  keeps:
+    value: some
+    note: Kilo says local sessions are saved on your machine, but that deleting your account removes prompts and history from its systems. Its older CLI policy says it doesn't store prompts.
+    sources: [account-deletion, local-sessions]
+    conflict:
+      value: nothing
+      sources: [cli-policy]
+  telemetry:
+    value: opt-out
+    note: Kilo says it's on by default in its CLI, desktop app and JetBrains plugin, and follows the editor's setting in VS Code. Its terms say it leaves out your code.
+    sources: [telemetry-default, usage-data]
+gotchas:
+  - text: Kilo says its free Auto model may send requests to providers that log prompts and use them to improve their services.
+    sources: [auto-free]
+  - text: Kilo says some gateway models come from providers that may train on your prompts. It shows them unless you turn on a setting to hide them.
+    sources: [hide-training, hide-default]
+  - text: Kilo's terms give it a permanent licence to use the code you upload to improve its products. Its EU page says it doesn't train models on your code, but that the terms still apply.
+    sources: [terms-licence, customer-data, no-training]
+  - text: Kilo says paid plans support no retention of prompts and outputs, but also that organisation sessions sync to its cloud unless an admin turns it off.
+    sources: [paid-no-retention, org-sync]
+  - text: If you link Claude billing, Kilo says requests still run in its own Anthropic organisation, so your data retention settings don't apply.
+    sources: [linked-billing]
+looked:
+  - https://kilo.ai/
+  - https://kilo.ai/pricing
+  - https://kilo.ai/terms
+  - https://kilo.ai/privacy
+  - https://kilo.ai/privacy/apps
+  - https://kilo.ai/security
+  - https://kilo.ai/security-and-compliance
+  - https://kilo.ai/enterprise
+  - https://kilo.ai/teams
+  - https://kilo.ai/gateway
+  - https://kilo.ai/inference
+  - https://kilo.ai/eu
+  - https://kilo.ai/llms.txt
+  - https://kilo.ai/docs/getting-started/byok
+  - https://kilo.ai/docs/getting-started/settings
+  - https://kilo.ai/docs/getting-started/settings/product-telemetry
+  - https://kilo.ai/docs/getting-started/using-kilo-for-free
+  - https://kilo.ai/docs/ai-providers/kilocode
+  - https://kilo.ai/docs/ai-providers/openai-chatgpt-plus-pro
+  - https://kilo.ai/docs/ai-providers/claude-linked-billing
+  - https://kilo.ai/docs/gateway
+  - https://kilo.ai/docs/gateway/models-and-providers
+  - https://kilo.ai/docs/gateway/usage-and-billing
+  - https://kilo.ai/docs/collaborate/sessions-sharing
+  - https://kilo.ai/docs/collaborate/enterprise/model-access-controls
+  - https://kilo.ai/docs/code-with-ai/agents/session-history
+  - https://kilo.ai/docs/code-with-ai/platforms/cloud-agent
+  - https://kilo.ai/docs/customize/context/codebase-indexing
+  - https://kilo.ai/docs/automate/code-reviews/overview
+  - https://kilo.ai/docs/desktop/settings/general
+  - https://kilo.ai/docs/contributing/architecture/cloud-security
+  - https://kilo.ai/docs/code-with-ai/agents/auto-model
+  - https://kilo.ai/docs/code-with-ai/features/message-feedback
+  - https://kilo.ai/docs/automate/agent-manager
+  - https://github.com/Kilo-Org/kilocode/blob/main/PRIVACY.md
+sources:
+  gateway-key:
+    url: https://kilo.ai/docs/getting-started/byok
+    title: "Kilo Docs: Bring Your Own Key (BYOK)"
+    quote: "BYOK keys saved on your Kilo account or organization are stored on Kilo and applied server-side by Kilo Gateway."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145510/https://kilo.ai/docs/getting-started/byok
+  openai-direct:
+    url: https://kilo.ai/docs/ai-providers/openai-chatgpt-plus-pro
+    title: "Kilo Docs: Using ChatGPT subscriptions with Kilo Code"
+    quote: "Use this option when you want the local OpenAI provider to use your subscription directly, without the Kilo Gateway."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205160441/https://kilo.ai/docs/ai-providers/openai-chatgpt-plus-pro
+  account-deletion:
+    url: https://kilo.ai/privacy
+    title: "Kilo Privacy Policy"
+    quote: "Once deletion is confirmed, your Kilo account, prompts, conversation history, and account metadata are removed from Kilo's systems."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217201947/https://kilo.ai/privacy
+  local-sessions:
+    url: https://kilo.ai/docs/collaborate/sessions-sharing
+    title: "Kilo Docs: Sessions & Sharing"
+    quote: "Kilo stores local session history and metadata in an SQLite database on the machine where Kilo runs."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205121301/https://kilo.ai/docs/collaborate/sessions-sharing
+  cli-policy:
+    url: https://github.com/Kilo-Org/kilocode/blob/main/PRIVACY.md
+    title: "Kilo CLI Privacy Policy"
+    quote: "your prompts and relevant project context are sent to your chosen AI model provider (e.g., OpenAI, Anthropic, OpenRouter) to generate responses. We do not store or process this data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261031051102/https://github.com/Kilo-Org/kilocode/blob/main/PRIVACY.md
+  telemetry-default:
+    url: https://kilo.ai/docs/getting-started/settings/product-telemetry
+    title: "Kilo Docs: Product telemetry and crash reports"
+    quote: "Product telemetry is enabled by default in the standalone CLI, Kilo Desktop, and JetBrains plugin."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145646/https://kilo.ai/docs/getting-started/settings/product-telemetry
+  usage-data:
+    url: https://kilo.ai/terms
+    title: "Kilo Terms of Service"
+    quote: "Usage Data will not include any Customer Data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261212212624/https://kilo.ai/terms
+  auto-free:
+    url: https://kilo.ai/docs/getting-started/using-kilo-for-free
+    title: "Kilo Docs: Using Kilo for Free"
+    quote: "Auto Free may route your requests to providers that log prompts and outputs and use them to improve their services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261120224406/https://kilo.ai/docs/getting-started/using-kilo-for-free
+  hide-training:
+    url: https://kilo.ai/docs/getting-started/settings
+    title: "Kilo Docs: Settings"
+    quote: "Enable Hide Prompt-Training Models under Models to remove Kilo Gateway models whose providers may use your prompts for training from model lists."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209171825/https://kilo.ai/docs/getting-started/settings
+  hide-default:
+    url: https://kilo.ai/docs/getting-started/settings
+    title: "Kilo Docs: Settings"
+    quote: "Models from other providers and models without explicit prompt-training metadata remain visible. The setting is disabled by default."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209171825/https://kilo.ai/docs/getting-started/settings
+  terms-licence:
+    url: https://kilo.ai/terms
+    title: "Kilo Terms of Service"
+    quote: "you grant Kilo a perpetual, irrevocable, fully-paid, royalty-free, worldwide, sublicensable, transferable right and license to use such Customer Data to provide and improve the Services and Kilo’s other products"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261212212624/https://kilo.ai/terms
+  customer-data:
+    url: https://kilo.ai/terms
+    title: "Kilo Terms of Service"
+    quote: "data, text, and any other works of authorship or other works, including source code (collectively, “Customer Data”) to the Services"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261212212624/https://kilo.ai/terms
+  no-training:
+    url: https://kilo.ai/eu
+    title: "Kilo: EU-First AI Coding for European Teams"
+    quote: "Kilo does not use your code or prompts to train models or retain them for its own purposes."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215074244/https://kilo.ai/eu
+  paid-no-retention:
+    url: https://kilo.ai/security-and-compliance
+    title: "Kilo Security and Compliance"
+    quote: "Paid plans support no data retention for AI prompts and outputs"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203045837/https://kilo.ai/security-and-compliance
+  org-sync:
+    url: https://kilo.ai/docs/collaborate/sessions-sharing
+    title: "Kilo Docs: Sessions & Sharing"
+    quote: "For organization accounts, local v2 sessions can also sync to Kilo Cloud. Local session sync is enabled by default; an organization owner or admin can turn it off"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145923/https://kilo.ai/docs/collaborate/sessions-sharing
+  linked-billing:
+    url: https://kilo.ai/docs/ai-providers/claude-linked-billing
+    title: "Kilo Docs: Using Claude linked billing and sign-in with Kilo Code"
+    quote: "Requests still run in Kilo's Anthropic organization, so your own organization's settings, such as data retention and encryption keys, do not apply."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145955/https://kilo.ai/docs/ai-providers/claude-linked-billing
