@@ -31,8 +31,11 @@ describe('how fresh a row is', () => {
 
   it("doesn't wait for a source that's checked by hand", () => {
     const found = { read: today, found: today };
-    const { fresh } = build({ one: {}, two: { by_hand: true } }, { one: found }).plans[0];
+    const before = { read: today, changed: today };
+    const { fresh } = build({ one: {}, two: { by_hand: true } }, { one: found, two: before })
+      .plans[0];
     expect(fresh.found).toBe(today);
+    expect(fresh.changed).toBeUndefined();
   });
 
   it('flags a changed source, until somebody reads it again', () => {

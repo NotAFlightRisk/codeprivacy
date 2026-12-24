@@ -10,8 +10,10 @@ const AROUND = 1500;
 const BARE = 500;
 const removed = [404, 410];
 const skipped = new Set(['script', 'style', 'noscript', 'template', 'svg']);
-// "Updated over a week ago" moves on its own
-const drifting = /updated (over |about )?(an? |\d+ )?(minute|hour|day|week|month|year)s? ago/g;
+// "Last updated 3 days ago" or on a date, which moves when the words around it don't
+const ago = /(over |about )?(an? |\d+ )?(minute|hour|day|week|month|year)s? ago/;
+const dated = /[a-z]+ \d{1,2}, \d{4}|\d{1,2} [a-z]+ \d{4}|\d{4}-\d\d-\d\d/;
+const drifting = new RegExp(`updated:? (on )?(${ago.source}|${dated.source})`, 'g');
 
 /** Lower case, straight quotes and no spaces or markdown, so only the words have to match */
 export const squash = (text: string) =>

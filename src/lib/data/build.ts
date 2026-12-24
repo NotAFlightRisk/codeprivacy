@@ -54,7 +54,8 @@ export function freshness(sources: Freshness[]): Freshness {
 
 function viewSource(id: string, source: Source, watch?: Watch): SourceView {
   // what the check saw before the last reading says nothing about this one
-  const { found, changed, failed } = watch?.read === source.read ? watch : ({} as Partial<Watch>);
+  const current = !source.by_hand && watch?.read === source.read;
+  const { found, changed, failed } = current ? watch : ({} as Partial<Watch>);
   const stamp = source.archive?.match(/\/web\/(\d{4})(\d\d)(\d\d)/);
   return {
     ...source,
