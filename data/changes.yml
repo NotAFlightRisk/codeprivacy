@@ -111,6 +111,16 @@
   source: "Kiro: Claude Fable 5.1 is now available in Kiro"
   quote: "You'll see a data retention notice indicating that AWS retains traffic for 30 days for abuse detection and that flagged traffic is subject to human review."
 
+- date: 2026-09-15
+  tool: replit
+  kind: policy
+  title: Replit can train on what Pro customers build, unless they opt out
+  summary: Pro used to share an agreement with Enterprise that ruled out training on your content. By mid-September it had its own, which allows training by default. Enterprise's still rules it out.
+  url: https://replit.com/pro-agreement
+  source: "Replit: Pro Agreement"
+  quote: "Replit may also use Customer Content to develop, train, and improve its models and AI Features."
+  before: https://web.archive.org/web/20260817201603/https://replit.com/commercial-agreement
+
 - date: 2026-09-13
   tool: amp
   kind: policy

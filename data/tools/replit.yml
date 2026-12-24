@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Replit
+vendor: Replit
+kind: assistant
+site: https://replit.com/
+domains: [replit.com]
+plans:
+  - id: starter
+    label: Starter
+    type: individual
+    price: free
+    closed: true
+    trains:
+      value: default-on
+      note: Replit says it uses your prompts, context and replies to help develop its models, and its privacy policy mentions improving its machine learning too.
+      sources: [policy-ml, content-used]
+    optout:
+      value: nobody
+      note: Replit has a setting to opt out, but says that it's for Pro users.
+      sources: [pro-control]
+    retention:
+      value: until-deleted
+      note: Replit says that deleting your account removes all of your content, and that it'll delete a free account's apps if you don't log in for a year.
+      sources: [account-deletion, inactive]
+    zdr: { value: no-offer }
+  - id: core
+    label: Core
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Replit says it uses your prompts, context and replies to help develop its models, and its privacy policy mentions improving its machine learning too.
+      sources: [policy-ml, content-used]
+    optout:
+      value: nobody
+      note: Replit has a setting to opt out, but says that it's for Pro users.
+      sources: [pro-control]
+    retention:
+      value: until-deleted
+      note: Replit says that deleting your account removes all of your content and purges your personal information.
+      sources: [account-deletion]
+    zdr: { value: no-offer }
+  - id: pro
+    label: Pro
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Replit's Pro agreement says it may use your content to train its models, unless you opt out in your settings.
+      sources: [pro-training, pro-optout]
+    optout:
+      value: you
+      note: Replit says that you can turn off Model Improvement in your settings, and that this only covers new content.
+      sources: [pro-optout, optout-new]
+    retention:
+      value: until-deleted
+      note: Replit says that deleting your account removes all of your content, and that you can ask for personal data to be deleted up to 90 days after you leave.
+      sources: [account-deletion, dpa-deletion]
+    zdr: { value: no-offer }
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Replit's agreement rules out training unless it says otherwise, but its Enterprise page says it depends on your agreement, and lists opt-outs as an option.
+      sources: [enterprise-training, enterprise-options]
+    retention:
+      value: until-deleted
+      note: Replit says that deleting your account removes all of your content, and that you can ask for personal data to be deleted up to 90 days after you leave.
+      sources: [account-deletion, dpa-deletion]
+    zdr:
+      value: no-offer
+      note: Replit only mentions zero retention for AI integrations, which add AI to the apps you build, and not for its own Agent.
+      sources: [enterprise-options, ai-integrations]
+gotchas:
+  - text: Pro used to share an agreement with Enterprise that ruled out training on your content. It got its own around September 2026, and that one allows it.
+    sources: [pro-training]
+  - text: Replit says it can look at the content of your private apps to fix problems, improve its service and keep it secure.
+    sources: [private-apps]
+  - text: On Enterprise, an account admin can pull the full text of everyone's prompts through the Compliance API.
+    sources: [compliance-prompts]
+looked:
+  - https://replit.com/pricing
+  - https://replit.com/terms-of-service
+  - https://replit.com/pro-agreement
+  - https://replit.com/enterprise-agreement
+  - https://replit.com/privacy-policy
+  - https://replit.com/dpa
+  - https://replit.com/subprocessors
+  - https://replit.com/security
+  - https://replit.com/enterprise
+  - https://docs.replit.com/legal-and-security-info/model-improvement
+  - https://docs.replit.com/legal-and-security-info/deleting-your-data
+  - https://docs.replit.com/legal-and-security-info/account-inactivity
+  - https://docs.replit.com/legal-and-security-info/security
+  - https://docs.replit.com/teams/information-security/overview
+  - https://docs.replit.com/teams/enterprise-privacy-settings
+  - https://docs.replit.com/teams/modes-and-model-providers
+  - https://docs.replit.com/teams/identity-and-access-management/compliance-api
+  - https://docs.replit.com/billing/plans/starter-plan
+  - https://docs.replit.com/features/integrations/replit-ai-integrations
+  - https://docs.replit.com/billing/plans/replit-core
+  - https://docs.replit.com/billing/plans/replit-pro
+  - https://docs.replit.com/billing/plans/replit-enterprise
+sources:
+  content-used:
+    url: https://docs.replit.com/legal-and-security-info/model-improvement
+    title: "Replit docs, Model improvement"
+    quote: "We use content you provide, including your prompts, instructions, context, and responses generated for you, to help develop and improve our models and AI features."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
+  pro-control:
+    url: https://docs.replit.com/legal-and-security-info/model-improvement
+    title: "Replit docs, Model improvement"
+    quote: "This control is available to Pro users. For Enterprise users, Replit does not use customer content to train its models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
+  optout-new:
+    url: https://docs.replit.com/legal-and-security-info/model-improvement
+    title: "Replit docs, Model improvement"
+    quote: "If you opt out of model improvement, new content associated with your account will not be used to develop or improve our models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
+  pro-training:
+    url: https://replit.com/pro-agreement
+    title: "Replit Pro Agreement"
+    quote: "Replit may also use Customer Content to develop, train, and improve its models and AI Features."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217195510/https://replit.com/pro-agreement
+  pro-optout:
+    url: https://replit.com/pro-agreement
+    title: "Replit Pro Agreement"
+    quote: "Customers can opt out of the use of Customer Content to develop, train, and improve models and AI Features through the settings page."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261217195510/https://replit.com/pro-agreement
+  enterprise-training:
+    url: https://replit.com/enterprise-agreement
+    title: "Replit Enterprise Agreement"
+    quote: "Replit will not use Customer Content to develop or improve Replit's products or services, train machine learning models, or create derivative works, except as expressly permitted in this Agreement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261112065533/https://replit.com/enterprise-agreement
+  enterprise-options:
+    url: https://replit.com/enterprise
+    title: "Replit Enterprise"
+    quote: "Enterprise options include model-training opt-outs and, where supported, zero-data-retention endpoints for AI integrations."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206210010/https://replit.com/enterprise
+  ai-integrations:
+    url: https://docs.replit.com/features/integrations/replit-ai-integrations
+    title: "Replit docs, Replit AI Integrations"
+    quote: "Zero Data Retention (ZDR) endpoints only: Only models with a Zero Data Retention policy are available"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261209061056/https://docs.replit.com/features/integrations/replit-ai-integrations
+  account-deletion:
+    url: https://docs.replit.com/legal-and-security-info/deleting-your-data
+    title: "Replit docs, Deleting your data"
+    quote: "Deleting your account removes all of your content from Replit (including Replit Apps, templates, posts), and results in your personal information being purged from our systems."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124231415/https://docs.replit.com/legal-and-security-info/deleting-your-data
+  dpa-deletion:
+    url: https://replit.com/dpa
+    title: "Replit Data Processing Agreement"
+    quote: "Customer may request return or deletion of Customer Personal Data up to ninety (90) days after termination of the Agreement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224032844/https://replit.com/dpa
+  inactive:
+    url: https://docs.replit.com/legal-and-security-info/account-inactivity
+    title: "Replit docs, Account Inactivity"
+    quote: "Replit will delete Replit Apps associated with inactive free accounts."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260812113346/https://docs.replit.com/legal-and-security-info/account-inactivity
+  private-apps:
+    url: https://replit.com/terms-of-service
+    title: "Replit Terms of Service"
+    quote: "Replit reserves the right to access the content of your private apps for the purpose of troubleshooting, improving our service, and ensuring the safety and security of the Service."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261219031922/https://replit.com/terms-of-service
+  compliance-prompts:
+    url: https://docs.replit.com/teams/identity-and-access-management/compliance-api
+    title: "Replit docs, Compliance API"
+    quote: "The Compliance API lets Enterprise account admins retrieve retained prompt content associated with project.message_sent audit events."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261022091718/https://docs.replit.com/teams/identity-and-access-management/compliance-api
+  policy-ml:
+    url: https://replit.com/privacy-policy
+    title: "Replit Privacy Policy"
+    quote: "we have a legitimate interest in using Personal Data for product development and internal analytics purposes, to improve the accuracy of our machine learning technologies such as code generation"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261220230451/https://replit.com/privacy-policy
