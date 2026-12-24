@@ -78,15 +78,15 @@ plans:
       sources: [zdr-by-approval, zdr-api-keys]
 gotchas:
   - text: Fable, Mythos and Opus 5.6 need 30-day retention even if you have a zero retention deal, unless Anthropic says your organisation qualifies for an exception.
-    sources: [covered-models, covered-list]
+    sources: [covered-models, covered-list, covered-terms]
   - text: If a session's flagged for breaking Anthropic's usage policy, it may keep what you sent and got back for up to 2 years, even with zero retention on.
     sources: [flagged-2-years]
   - text: On Enterprise, turning on the Compliance API means Anthropic keeps transcripts of Claude Code sessions run on people's own machines, for 6 years by default.
     sources: [compliance-6-years]
-  - text: Opting out on Pro, Max or Ultra has two exceptions. Anthropic says it still trains on sessions you send feedback about, and ones flagged for safety review.
-    sources: [opt-out-exceptions]
-  - text: Sessions you send with /feedback, /bug or /share are kept for 5 years.
-    sources: [feedback-5-years]
+  - text: Opting out on Pro, Max or Ultra has two exceptions. Anthropic says it still trains on sessions flagged for safety review, and ones you send feedback about, which it keeps for 5 years.
+    sources: [opt-out-exceptions, feedback-5-years]
+  - text: On Enterprise, a retention period set by your company doesn't cover Claude Code routines, or anything else that runs Claude Code in the cloud.
+    sources: [custom-retention-cloud]
 looked:
   - https://claude.com/pricing
   - https://code.claude.com/docs/en/data-usage
@@ -243,3 +243,15 @@ sources:
     quote: "Transcripts shared via /feedback, or via /bug and /share, which report through the same path, are retained for 5 years."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224002507/https://code.claude.com/docs/en/data-usage
+  covered-terms:
+    url: https://www.anthropic.com/legal/service-specific-terms
+    title: "Anthropic: Service Specific Terms"
+    quote: "For clarity, this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic that may otherwise apply to Customer’s use of the Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223043232/https://www.anthropic.com/legal/service-specific-terms
+  custom-retention-cloud:
+    url: https://privacy.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans
+    title: "Anthropic Privacy Center: Configure custom data retention controls for Enterprise plans"
+    quote: "They don't apply to standalone Claude Design, Claude Tag, Claude Managed Agents, Claude Code routines, or any other feature that runs Claude Code in the cloud."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224050618/https://privacy.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans
