@@ -23,8 +23,8 @@ route:
 gotchas:
   - text: Continue was bought by Cursor, and its code is read-only and no longer maintained.
     sources: [acquired, unmaintained]
-  - text: On older versions, Continue's docs say to turn off "Allow Anonymous Telemetry" in the settings to stop it contacting PostHog.
-    sources: [offline-guide]
+  - text: Continue's docs still tell you to turn off "Allow Anonymous Telemetry" to stop it contacting PostHog, though its last release took telemetry out.
+    sources: [offline-guide, telemetry-removed]
   - text: Continue logs development data on your computer, and a config can have it sent to a remote address as well.
     sources: [dev-data-remote]
 looked:
