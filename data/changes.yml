@@ -112,6 +112,15 @@
   quote: "Team admins manage content collection for service improvement in the Admin Panel."
   before: https://web.archive.org/web/20261101152952/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
 
+- date: 2026-11-20
+  tool: factory
+  kind: policy
+  title: Only Enterprise can stop Factory syncing your sessions now
+  summary: Droid's sessions sync to Factory's cloud by default, and they include the contents of the files it reads. You used to be able to turn that off, but the setting's now locked on every other plan.
+  url: https://docs.factory.com/changelog/release-notes
+  source: "Factory release notes: CLI v1.16.0"
+  quote: "Plans outside Enterprise can no longer turn session contents sync off, and the setting reads as locked"
+
 - date: 2026-11-09
   tool: opencode
   kind: policy
@@ -120,6 +129,16 @@
   url: https://opencode.ai/legal/privacy-policy
   source: "OpenCode: Privacy Policy"
   quote: "We delete a session and its sandbox 30 days after its last activity"
+
+- date: 2026-10-15
+  tool: factory
+  kind: policy
+  title: Factory's data agreement now rules out training on personal data
+  summary: In June it let Factory use personal data for its own purposes, with model training as one of them. That went in July, and since 15 October it says that Factory won't. It's only for paying customers though, and only covers personal data.
+  url: https://factory.com/data-processing-agreement
+  source: Factory Data Processing Agreement
+  quote: "Factory shall not Process Customer Personal Data for its own business purposes or on its own behalf as a Controller, including (without limitation) for marketing, machine learning or model training"
+  before: https://web.archive.org/web/20260608210301/https://factory.ai/data-processing-agreement
 
 - date: 2026-10-15
   tool: opencode
@@ -279,6 +298,16 @@
   url: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
   source: "GitHub Blog: Updates to GitHub Copilot interaction data usage policy"
   quote: "inputs, outputs, code snippets, and associated context—from Copilot Free, Pro, and Pro+ users will be used to train and improve our AI models unless they opt out"
+
+- date: 2026-04-01
+  tool: factory
+  kind: policy
+  title: Factory's privacy policy no longer rules out training on your code
+  summary: It used to say that Factory wouldn't train AI models on customer code without written consent. That's been gone since the 1 April version, and the policy doesn't mention training now. Factory's security page still says that your code isn't used as training data.
+  url: https://factory.com/privacy-policy
+  source: Factory Privacy Policy
+  quote: "Analyzing usage patterns, monitoring application performance, debugging issues, and improving core agent functionality and developer experience."
+  before: https://web.archive.org/web/20260316121330/https://factory.ai/privacy-policy
 
 - date: 2026-03-02
   tool: zed
