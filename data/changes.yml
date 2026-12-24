@@ -2,6 +2,15 @@
 # .github/CONTRIBUTING.md
 
 - date: 2026-12-24
+  tool: jetbrains-ai
+  kind: correction
+  title: JetBrains AI Enterprise's contract doesn't promise zero retention
+  summary: We went by JetBrains' support pages, which say nothing's kept once you've had your reply. Its contract says that prompts and replies may be stored for a limited period, so we show that first now, with the support pages next to it.
+  url: https://www.jetbrains.com/legal/docs/ides_cloud/license-special/
+  source: "JetBrains: IDE Services (Cloud) Special Terms"
+  quote: "to prevent the violation of applicable acceptable use policies and may also be stored and used for a limited period"
+
+- date: 2026-12-24
   tool: github-copilot
   kind: correction
   title: Most models in Copilot come with zero retention
