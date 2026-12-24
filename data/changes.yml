@@ -2,6 +2,15 @@
 # .github/CONTRIBUTING.md
 
 - date: 2026-12-24
+  tool: augment-code
+  kind: correction
+  title: Augment keeps your code until you delete it
+  summary: We had it down as having no set limit, since Augment doesn't give one. Its support pages say that you can delete your indexed code or your whole account from the settings.
+  url: https://support.augmentcode.com/en-US/augmentcode/article/uLixwyI0-how-do-i-delete-my-account-or-indexed-code
+  source: "Augment support: How do I delete my account or indexed code?"
+  quote: "You can delete your account data directly from your account settings."
+
+- date: 2026-12-24
   tool: gemini-cli
   kind: correction
   title: Google keeps Gemini CLI prompts sent to the Gemini API for 55 days
