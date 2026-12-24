@@ -81,20 +81,22 @@ plans:
       note: Cognition says it keeps data for as long as you're a customer, unless your agreement says otherwise.
       sources: [docs-enterprise-retention]
     zdr:
-      value: contract
-      note: Cognition's docs say federal deployments have it switched on, and its release notes mention enterprises with it, but neither says how you get it.
-      sources: [docs-federal-zdr, relnotes-zdr]
+      value: default
+      partial: true
+      note: Cognition's Enterprise page says it's enforced with its model providers, though an admin can allow models that keep your data for up to 30 days.
+      sources: [enterprise-zdr, desktop-anthropic-retention]
 gotchas:
   - text: Zero retention has exceptions. Cognition says it can still keep code its safety and abuse checks have flagged.
     sources: [tos-abuse]
-  - text: When you leave, the terms say Cognition may delete your data, not that it will.
-    sources: [tos-termination]
+  - text: When you leave Free, Pro, Max or Teams, the terms say that Cognition may delete your data, not that it will. Enterprise customers get a promise that what Cognition holds is gone within 90 days.
+    sources: [tos-termination, enterprise-deletion]
   - text: Cognition says feedback and "User Interaction Data" are kept for as long as it decides. That page doesn't say what counts as User Interaction Data.
     sources: [docs-interaction-data]
   - text: On Teams and Enterprise, an admin can allow some Anthropic and OpenAI models that need data kept for up to 30 days.
     sources: [desktop-anthropic-retention, desktop-openai-retention]
 looked:
   - https://devin.ai/pricing
+  - https://devin.ai/enterprise
   - https://devin.ai/desktop
   - https://cognition.com/legal/platform-terms-of-service
   - https://cognition.com/legal/platform-terms-of-service/june-2026
@@ -199,18 +201,6 @@ sources:
     quote: "Licensor will not use, or permit any third party to use, any Customer Data to train any artificial intelligence model without Customer's express prior written consent."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261219041313/https://cognition.com/legal/enterprise-terms-of-service
-  docs-federal-zdr:
-    url: https://docs.devin.ai/federal/compliance
-    title: "Devin Docs: Compliance and availability"
-    quote: "Zero Data Retention (ZDR) is enabled for all Devin Desktop and Devin CLI features in federal deployments."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261006053543/https://docs.devin.ai/federal/compliance
-  relnotes-zdr:
-    url: https://docs.devin.ai/release-notes/2026
-    title: "Devin Docs: 2026 release notes"
-    quote: "now available to all enterprises with the Ultra preview enabled, including those with zero data retention"
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261217064129/https://docs.devin.ai/release-notes/2026
   desktop-anthropic-retention:
     url: https://docs.devin.ai/desktop/controls
     title: "Devin Docs: Devin Desktop controls"
@@ -223,3 +213,15 @@ sources:
     quote: "OpenAI stores this data for up to 30 days and does not train on it."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261203043604/https://docs.devin.ai/desktop/controls
+  enterprise-zdr:
+    url: https://devin.ai/enterprise
+    title: "Devin: Enterprise"
+    quote: "zero data retention is enforced with model providers"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218151957/https://devin.ai/enterprise
+  enterprise-deletion:
+    url: https://cognition.com/legal/security
+    title: "Cognition Security"
+    quote: "Customer Data under Licensor's control is permanently deleted within ninety (90) days: (a) upon Customer's request at any time; and (b) following any termination or expiration of the Agreement."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261218173621/https://cognition.com/legal/security
