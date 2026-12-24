@@ -64,9 +64,9 @@ plans:
     type: team
     price: paid
     trains:
-      value: never
-      note: GitHub says it doesn't train on Business data, and its contract only allows it on the customer's documented instructions.
-      sources: [training-business, training-contract]
+      value: opt-in
+      note: GitHub's contract says it won't train on your data unless your company tells it to, and its docs say it doesn't.
+      sources: [training-contract, training-business]
     retention:
       value: account
       note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
@@ -81,9 +81,9 @@ plans:
     type: enterprise
     price: paid
     trains:
-      value: never
-      note: GitHub says it doesn't train on Enterprise data, and its contract only allows it on the customer's documented instructions.
-      sources: [training-business, training-contract]
+      value: opt-in
+      note: GitHub's contract says it won't train on your data unless your company tells it to, and its docs say it doesn't.
+      sources: [training-contract, training-business]
     retention:
       value: account
       note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
