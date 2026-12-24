@@ -1,0 +1,271 @@
+@import '@fontsource-variable/hanken-grotesk';
+
+:root {
+  color-scheme: light dark;
+
+  --surface: light-dark(#ffffff, #101213);
+  --surface-sunken: light-dark(#f1f3f4, #191c1e);
+  --surface-hover: light-dark(#e6e9eb, #252a2d);
+  --text: light-dark(#0f1214, #eef0f1);
+  --text-muted: light-dark(#565c62, #a4abb1);
+  --rule: var(--text);
+  --rule-faint: light-dark(#d2d7db, #33393d);
+
+  /* the answers: a muted red, a blue-grey and a plain grey, and never a green */
+  --trains: light-dark(#ab3a31, #b3473d);
+  --clear: light-dark(#4d647c, #55708b);
+  --choice: light-dark(#c3d2e1, #30485f);
+  --unknown: light-dark(#e4e7e9, #2a2e31);
+  --on-strong: #ffffff;
+  --changed: light-dark(#7d4a00, #f2bd62);
+  --changed-surface: light-dark(#ffefcc, #35290f);
+
+  --font: 'Hanken Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.75rem;
+  --text-display: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  --rule-thin: 1px;
+  --rule-heavy: 4px;
+  --page: 84rem;
+  --pad: clamp(1rem, 4vw, 3rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --quick: 180ms;
+
+  accent-color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--space-4);
+
+  /* clear of the table's header, which only sticks on a wide screen */
+  @media (min-width: 60rem) {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+blockquote {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* guillemets, as Swiss typography has it: anything inside a pair is the vendor's own words */
+blockquote {
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+
+  &::before {
+    content: '\00ab' / '';
+    margin-right: 0.15em;
+  }
+
+  &::after {
+    content: '\00bb' / '';
+    margin-left: 0.15em;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+::selection {
+  background: var(--text);
+  color: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+:where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:where(code, pre, time) {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.visually-hidden:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* links to other sites open in a new tab, marked with an arrow on the last word */
+a[target='_blank']::after {
+  content: '\00a0' / ' (opens in a new tab)';
+  padding-left: 0.85em;
+  background: linear-gradient(currentColor 0 0) right center / 0.75em 0.75em no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75'><path d='M4 12 12 4M5.5 4H12v6.5'/></svg>")
+    right center / 0.75em no-repeat;
+
+  /* high contrast mode paints over backgrounds, which would hide the arrow */
+  @media (forced-colors: active) {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
+}
+
+/* an answer's colour, for the block it sits on */
+[data-tone='trains'] {
+  --tone: var(--trains);
+  --on-tone: var(--on-strong);
+}
+[data-tone='clear'] {
+  --tone: var(--clear);
+  --on-tone: var(--on-strong);
+}
+[data-tone='choice'] {
+  --tone: var(--choice);
+}
+[data-tone='unknown'] {
+  --tone: var(--unknown);
+}
+
+/* a page's title, with its opening line beside it */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: end;
+  padding-block: var(--space-4) var(--space-6);
+
+  & h1 {
+    grid-column: 1 / span 8;
+  }
+
+  & p {
+    grid-column: 9 / -1;
+    max-width: 40ch;
+  }
+
+  @media (max-width: 60rem) {
+    & h1,
+    & p {
+      grid-column: 1 / -1;
+    }
+
+    & p {
+      max-width: 60ch;
+    }
+  }
+}
+
+/* a ruled part of a page, with its heading beside the content */
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--space-4) var(--space-7);
+  border-top: var(--rule-heavy) solid var(--rule);
+
+  & > h2 {
+    grid-column: 1 / span 3;
+  }
+
+  & > :not(h2) {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  @media (max-width: 60rem) {
+    & > h2,
+    & > :not(h2) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.prose {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 65ch;
+}

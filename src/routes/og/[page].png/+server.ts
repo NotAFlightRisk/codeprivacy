@@ -1,0 +1,15 @@
+import { error } from '@sveltejs/kit';
+import { data } from '#lib/server/data.ts';
+import { drawPage, pages } from '#lib/server/og.ts';
+
+export const prerender = true;
+
+// one per page, named as ogPage() in site.ts names them
+export const entries = () =>
+  [...Object.keys(pages), ...data().tools.map(({ id }) => id)].map((page) => ({ page }));
+
+export const GET = async ({ params }) => {
+  const image = await drawPage(params.page);
+  if (!image) error(404, 'No image for that page');
+  return new Response(image, { headers: { 'Content-Type': 'image/png' } });
+};
