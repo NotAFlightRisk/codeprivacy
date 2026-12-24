@@ -1,0 +1,32 @@
+# Controls GitHub's auto-generated release notes, grouped by the label each PR's title gets.
+# Docs: https://docs.github.com/repositories/releasing-projects-on-github/automatically-generated-release-notes
+
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+      - invalid
+      - question
+  categories:
+    - title: 💥 Breaking changes
+      labels:
+        - breaking-change
+    - title: 📋 Data
+      labels:
+        - data
+    - title: ✨ New features
+      labels:
+        - enhancement
+    - title: 🐛 Bug fixes
+      labels:
+        - bug
+    - title: 📚 Documentation
+      labels:
+        - documentation
+    - title: 📦 Dependencies
+      labels:
+        - dependencies
+    - title: 🧹 Other changes
+      labels:
+        - '*'
