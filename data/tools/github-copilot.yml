@@ -58,7 +58,11 @@ plans:
       value: account
       note: GitHub says cloud sandbox chats stay for the life of the account, Actions-based ones for 28 days, with no figure given for the editor.
       sources: [retention-cloud, retention-privacy]
-    zdr: { value: no-offer }
+    zdr:
+      value: default
+      partial: true
+      note: GitHub says it has zero retention deals with OpenAI, xAI and Anthropic, but not for three of the Claude models. Google caches prompts for up to 24 hours.
+      sources: [zdr-openai, zdr-claude]
   - id: business
     label: Business
     type: team
@@ -69,15 +73,15 @@ plans:
       sources: [training-contract, training-business]
     retention:
       value: account
-      note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
-      sources: [retention-cloud, retention-ide]
+      note: GitHub says prompts from the editor, app and CLI aren't kept by default, but anywhere else, like github.com, they're kept for the life of the account.
+      sources: [retention-elsewhere, retention-ide]
     zdr:
-      value: approval
+      value: default
       partial: true
-      note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
-      sources: [zdr-approval]
+      note: GitHub says it has zero retention deals with OpenAI, xAI and Anthropic, though three Claude models need approval first. Google caches prompts for up to 24 hours.
+      sources: [zdr-openai, zdr-claude]
   - id: enterprise
-    label: Enterprise
+    label: Enterprise and Copilot access
     type: enterprise
     price: paid
     trains:
@@ -86,13 +90,13 @@ plans:
       sources: [training-contract, training-business]
     retention:
       value: account
-      note: GitHub says prompts from the editor and CLI aren't kept by default, but chats in a cloud sandbox stay for the life of the account.
-      sources: [retention-cloud, retention-ide]
+      note: GitHub says prompts from the editor, app and CLI aren't kept by default, but anywhere else, like github.com, they're kept for the life of the account.
+      sources: [retention-elsewhere, retention-ide]
     zdr:
-      value: approval
+      value: default
       partial: true
-      note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
-      sources: [zdr-approval]
+      note: GitHub says it has zero retention deals with OpenAI, xAI and Anthropic, though three Claude models need approval first. Google caches prompts for up to 24 hours.
+      sources: [zdr-openai, zdr-claude]
 gotchas:
   - text: Opting out only counts from that day on, and it doesn't cover the code in your public repos.
     sources: [optout-forward, optout-scope]
@@ -100,8 +104,10 @@ gotchas:
     sources: [private-repos, paid-orgs]
   - text: Copilot CLI and app sessions sync to your GitHub account by default, unless you're on Business or Enterprise, where an admin has to allow it.
     sources: [sync-default]
-  - text: Anthropic keeps prompts and replies by default on Claude Fable 5.1, Fable 5.2 and Opus 5.6. GitHub says the zero retention exemption for Fable only runs to the end of 2026.
-    sources: [anthropic-retention, zdr-exemption]
+  - text: Anthropic keeps prompts and replies by default on Claude Fable 5.1, Fable 5.2 and Opus 5.6. Some Business and Enterprise customers can be approved for zero retention, but GitHub says that's only until the end of 2026 for Fable.
+    sources: [anthropic-retention, zdr-approval, zdr-exemption]
+  - text: If you're on an individual plan and haven't opted out, GitHub says that people there and at Microsoft who work on AI models may see the prompts and code it collects for training.
+    sources: [staff-access]
 looked:
   - https://github.com/features/copilot
   - https://github.com/features/copilot/plans
@@ -238,3 +244,27 @@ sources:
     quote: "By default, locally-run sessions created with Copilot CLI or the GitHub Copilot app are synced to your GitHub account."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261221181802/https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
+  zdr-openai:
+    url: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+    title: "GitHub Docs: Hosting of models for GitHub Copilot"
+    quote: "GitHub maintains a zero data retention agreement with OpenAI."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104637/https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  zdr-claude:
+    url: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+    title: "GitHub Docs: Hosting of models for GitHub Copilot"
+    quote: "Other Claude models, except for Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6, continue to operate under ZDR."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224104637/https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  retention-elsewhere:
+    url: https://copilot.github.trust.page/faq
+    title: "GitHub Copilot Trust Center: FAQ"
+    quote: "Inputs and Outputs: Retained for the life of the account."
+    read: 2026-12-24
+    by_hand: true
+  staff-access:
+    url: https://github.com/orgs/community/discussions/188488
+    title: "GitHub Community: FAQ on Copilot data use for model training"
+    quote: "GitHub and Microsoft personnel working on AI model development may access interaction data collected for training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261021132148/https://github.com/orgs/community/discussions/188488
