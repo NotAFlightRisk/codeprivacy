@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Crush
+vendor: Charm
+kind: client
+site: https://crush.charm.land/
+domains: [charm.land, github.com]
+route:
+  path:
+    value: both
+    note: Crush's agent runs on your own machine and uses your provider's key, unless you pick Hyper, the model service from Charm, its maker.
+    sources: [agent-local, hyper-provider]
+  keeps:
+    value: some
+    note: Crush says that sessions are stored on your disk, but Charm may keep what you send through Hyper's Shred plans.
+    sources: [sessions-disk, shred-training]
+  telemetry:
+    value: opt-out
+    note: Crush says that its usage data never includes prompts or replies, and that you can opt out at any time.
+    sources: [metrics, metrics-optout]
+gotchas:
+  - text: On Hyper's personal plans, called Shred, Charm may keep what you send and train its own models on it. It says it won't train on what you send with prepaid credits or on a Business plan, though its policy lets it keep that for around 30 days to debug or check for abuse.
+    sources: [shred-training, prepaid-zdr, temporary]
+  - text: Outside the US, Charm says that it only trains on what you send on a Shred plan if you've agreed to it. Your plan won't renew if you withdraw that.
+    sources: [outside-us, no-renew]
+  - text: Closing your Hyper account doesn't delete what's already been collected for training.
+    sources: [not-deleted]
+  - text: If you use Hyper, Charm may link Crush's usage data to your account.
+    sources: [metrics-hyper]
+  - text: Crush swaps out anything that looks like a password or an API key before the model sees it, but says that it can miss some.
+    sources: [redaction, redaction-miss]
+looked:
+  - https://crush.charm.land/
+  - https://crush.charm.land/getting-started/
+  - https://crush.charm.land/providers/
+  - https://crush.charm.land/configuration/options/
+  - https://crush.charm.land/advanced/logging/
+  - https://crush.charm.land/advanced/metrics/
+  - https://crush.charm.land/advanced/secret-redaction/
+  - https://crush.charm.land/server/
+  - https://github.com/charmbracelet/crush
+  - https://hyper.charm.land/
+  - https://hyper.charm.land/faq
+  - https://hyper.charm.land/legal/privacy-policy
+  - https://hyper.charm.land/legal/terms-of-service
+sources:
+  hyper-provider:
+    url: https://crush.charm.land/getting-started/
+    title: "Crush Docs: Getting Started"
+    quote: "Hyper, from Charm, is the official model provider for Crush."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143444/https://crush.charm.land/getting-started/
+  shred-training:
+    url: https://hyper.charm.land/legal/privacy-policy
+    title: "Hyper Privacy Policy"
+    quote: "If you use a Service Plan without ZDR, we may retain your prompts and outputs and use them to train and improve Charm’s own AI models"
+    read: 2026-12-24
+    by_hand: true
+  prepaid-zdr:
+    url: https://hyper.charm.land/faq
+    title: "Hyper FAQ"
+    quote: "Prepaid Hypercredits (including automatic top-ups) always use Zero Data Retention. Business plans are also ZDR. In both of those cases, we'll never store prompts or train on your data."
+    read: 2026-12-24
+    by_hand: true
+  outside-us:
+    url: https://hyper.charm.land/legal/privacy-policy
+    title: "Hyper Privacy Policy"
+    quote: "If you are located outside the United States, we do so only with your consent, which you can withdraw at any time on your account page."
+    read: 2026-12-24
+    by_hand: true
+  no-renew:
+    url: https://hyper.charm.land/legal/privacy-policy
+    title: "Hyper Privacy Policy"
+    quote: "at the end of that billing period, your Service Plan will not renew as a Service Plan without ZDR unless you consent again"
+    read: 2026-12-24
+    by_hand: true
+  not-deleted:
+    url: https://hyper.charm.land/legal/privacy-policy
+    title: "Hyper Privacy Policy"
+    quote: "Content Data collected for Model Training under a Service Plan without ZDR has had account identifiers removed before use and is not deleted when you close your account"
+    read: 2026-12-24
+    by_hand: true
+  metrics:
+    url: https://crush.charm.land/advanced/metrics/
+    title: "Crush Docs: Metrics"
+    quote: "The metrics include solely usage metadata; prompts and responses are NEVER collected."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143551/https://crush.charm.land/advanced/metrics/
+  metrics-optout:
+    url: https://crush.charm.land/advanced/metrics/
+    title: "Crush Docs: Metrics"
+    quote: "you can opt out of metrics collection at any time by setting the following in your environment"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143551/https://crush.charm.land/advanced/metrics/
+  metrics-hyper:
+    url: https://crush.charm.land/advanced/metrics/
+    title: "Crush Docs: Metrics"
+    quote: "your Crush usage metrics may be associated with your Hyper account to help us improve the service and diagnose issues"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143551/https://crush.charm.land/advanced/metrics/
+  redaction:
+    url: https://crush.charm.land/advanced/secret-redaction/
+    title: "Crush Docs: Secret Redaction"
+    quote: "When a tool reads or prints something that looks like a secret, Crush swaps it for a placeholder before the model sees it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143623/https://crush.charm.land/advanced/secret-redaction/
+  redaction-miss:
+    url: https://crush.charm.land/advanced/secret-redaction/
+    title: "Crush Docs: Secret Redaction"
+    quote: "Detection is a set of patterns, so it can miss a secret in an unusual format or hide a value that isn't one."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143623/https://crush.charm.land/advanced/secret-redaction/
+  agent-local:
+    url: https://crush.charm.land/server/
+    title: "Crush Docs: Client/Server Mode"
+    quote: "The TUI, the agent, your LSPs and MCP servers, and the session database all live in that one process"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143902/https://crush.charm.land/server/
+  sessions-disk:
+    url: https://crush.charm.land/server/
+    title: "Crush Docs: Client/Server Mode"
+    quote: "Sessions are stored on disk, so none of them are lost."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224143902/https://crush.charm.land/server/
+  temporary:
+    url: https://hyper.charm.land/legal/privacy-policy
+    title: "Hyper Privacy Policy"
+    quote: "Temporary retention may occur for debugging, abuse prevention, or legal compliance. Such data is deleted as soon as reasonably practicable, typically within 30 days."
+    read: 2026-12-24
+    by_hand: true
