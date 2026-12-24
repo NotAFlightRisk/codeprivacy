@@ -18,8 +18,8 @@ route:
     note: Aider says it only collects analytics if you agree, and that they never include your code, chats or keys.
     sources: [analytics-opt-in, never-collects]
 gotchas:
-  - text: Each request also carries a map of your repo, with a list of its files, not just the ones you've added to the chat.
-    sources: [repo-map]
+  - text: Each request also carries a map of your repo, with a list of its files and some key lines of code from them, not just the ones you've added to the chat.
+    sources: [repo-map, repo-map-code]
   - text: Aider's OpenRouter guide tells you to allow providers that may train on your inputs if you want to use every model.
     sources: [openrouter-train]
   - text: When Aider asks whether it can collect anonymous analytics, the prompt's default answer is yes.
@@ -74,5 +74,11 @@ sources:
     url: https://aider.chat/docs/repomap.html
     title: "Aider Docs: Repository map"
     quote: "Aider sends a repo map to the LLM along with each change request from the user. The repo map contains a list of the files in the repo"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261001183036/https://aider.chat/docs/repomap.html
+  repo-map-code:
+    url: https://aider.chat/docs/repomap.html
+    title: "Aider Docs: Repository map"
+    quote: "It shows how each of these symbols are defined, by including the critical lines of code for each definition."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261001183036/https://aider.chat/docs/repomap.html
