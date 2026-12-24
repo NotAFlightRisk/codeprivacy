@@ -92,13 +92,22 @@
           <td class="read" data-label="Read">
             <time datetime={fresh.read}>{formatDate(fresh.read)}</time>
           </td>
-          <td class="found" data-label={fresh.found ? 'Checked' : undefined}>
+          <td class="found">
             {#if fresh.changed}
-              <strong>Source changed on {formatDate(fresh.changed)}, not re-read yet</strong>
+              <strong>
+                Source changed on <time datetime={fresh.changed}>{formatDate(fresh.changed)}</time>,
+                not re-read yet
+              </strong>
             {:else if fresh.unwatched}
-              <strong>Not watched since {formatDate(fresh.unwatched)}</strong>
+              <strong>
+                Not watched since <time datetime={fresh.unwatched}>
+                  {formatDate(fresh.unwatched)}
+                </time>
+              </strong>
             {:else if fresh.found}
-              <time datetime={fresh.found}>{formatDate(fresh.found)}</time>
+              <span data-label="Checked">
+                <time datetime={fresh.found}>{formatDate(fresh.found)}</time>
+              </span>
             {:else}
               {fresh.by_hand ? 'By hand' : 'Not checked yet'}
             {/if}
