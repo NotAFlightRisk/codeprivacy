@@ -3,7 +3,7 @@ name: Antigravity
 vendor: Google
 kind: assistant
 site: https://antigravity.google/
-domains: [antigravity.google, cloud.google.com, workspaceupdates.googleblog.com]
+domains: [antigravity.google, cloud.google.com, workspaceupdates.googleblog.com, knowledge.workspace.google.com]
 plans:
   - id: individual
     label: Individual
@@ -45,6 +45,20 @@ plans:
       value: no-offer
       note: The terms only bring up zero retention to say some third-party models can't have it.
       sources: [terms-no-zdr]
+  - id: starter-quota
+    label: Starter Quota (work accounts)
+    type: team
+    price: free
+    trains:
+      value: opt-in
+      note: Google says it doesn't train its models on Workspace content without permission, though Antigravity's own terms only rule it out by default for Team plans.
+      sources: [workspace-no-training, workspace-telemetry-off]
+    retention:
+      value: until-deleted
+      note: Antigravity's terms say your data is stored, and used until you ask for it to be deleted.
+      sources: [terms-store, terms-until-deletion]
+    zdr:
+      value: no-offer
   - id: gemini-team
     label: Gemini Team (Standard and Premium)
     type: team
@@ -65,7 +79,7 @@ plans:
     price: paid
     trains:
       value: opt-in
-      note: Google's docs say prepaid credit use doesn't train AI models by default, and that training telemetry is turned off on its servers.
+      note: Google's docs say prepaid credit use doesn't train AI models by default, though Antigravity's own terms only rule that out for Team plans.
       sources: [docs-credits, docs-server-off]
     retention:
       value: until-deleted
@@ -111,6 +125,7 @@ looked:
   - https://antigravity.google/docs/remote-agents/
   - https://antigravity.google/docs/teams/
   - https://antigravity.google/docs/workspace/
+  - https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity
   - https://antigravity.google/docs/enterprise/
   - https://antigravity.google/docs/business/
   - https://antigravity.google/docs/business/security/
@@ -263,3 +278,15 @@ sources:
     quote: "these logs adhere to ZDR standards for customers with Cloud Master Agreements, as they are stored inside the customer's environment and exempt from human review"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224022359/https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring
+  workspace-no-training:
+    url: https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html
+    title: "Google Workspace Updates: Google Antigravity usage for Google Workspace accounts"
+    quote: "Your Workspace content is not used to train foundational Gemini models without explicit permission."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221170157/https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html
+  workspace-telemetry-off:
+    url: https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity
+    title: "Google Workspace help: Set up Google Antigravity"
+    quote: "Antigravity usage and diagnostic data collection is turned off by default for work accounts."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223101204/https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity
