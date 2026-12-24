@@ -19,8 +19,8 @@ plans:
       sources: [thread-deletion, thread-contents]
     zdr:
       value: no-offer
-      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
-      sources: [mdr-not-zero]
+      note: Amp's docs only promise "Minimal Data Retention", not zero, and only on its own connections to the providers. Its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero, mdr-scope]
       conflict:
         value: default
         sources: [pricing-zdr-all]
@@ -38,8 +38,8 @@ plans:
       sources: [thread-deletion, thread-contents]
     zdr:
       value: no-offer
-      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
-      sources: [mdr-not-zero]
+      note: Amp's docs only promise "Minimal Data Retention", not zero, and only on its own connections to the providers. Its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero, mdr-scope]
       conflict:
         value: default
         sources: [pricing-zdr-all]
@@ -57,8 +57,8 @@ plans:
       sources: [thread-deletion, thread-contents]
     zdr:
       value: no-offer
-      note: Amp's docs give every user "Minimal Data Retention", not zero, but its pricing page says a "zero and minimal" policy covers everyone.
-      sources: [mdr-not-zero]
+      note: Amp's docs only promise "Minimal Data Retention", not zero, and only on its own connections to the providers. Its pricing page says a "zero and minimal" policy covers everyone.
+      sources: [mdr-not-zero, mdr-scope]
       conflict:
         value: default
         sources: [pricing-zdr-all]
@@ -72,22 +72,22 @@ plans:
       sources: [terms-enterprise-never, enterprise-never]
     retention:
       value: until-deleted
-      note: Amp says Enterprise threads stay until they're deleted, either by hand or by the workspace's own data retention setting.
-      sources: [enterprise-deletion, stores-threads]
+      note: Amp says Enterprise threads stay until they're deleted, and that it can delete them automatically at a set age, such as 30 days, if your workspace asks.
+      sources: [enterprise-deletion, thread-age]
     zdr:
       value: self-serve
       partial: true
-      note: Amp's terms let an admin limit the workspace to zero retention models, but that covers the model providers, and Amp still stores your threads.
-      sources: [terms-zdr-setting, stores-threads]
+      note: Amp's terms apply zero retention to models it lists as eligible, and to the whole workspace only if it offers a setting for that and an admin turns it on.
+      sources: [terms-zdr-eligible, terms-zdr-setting]
 gotchas:
-  - text: If you connect your own Claude, ChatGPT or Grok subscription, that provider's training setting applies, not Amp's.
-    sources: [personal-subs]
+  - text: If you connect your own Claude, ChatGPT or Grok subscription, that provider's training and retention settings apply, not Amp's. With your own API key, its retention terms do.
+    sources: [personal-subs, own-account]
   - text: On a connected Google AI Ultra plan, Amp says Google may log your prompts, improve its products with them and have people review them.
     sources: [google-ultra]
   - text: Amp's minimal data retention still lets some model providers keep data for up to 30 days.
     sources: [mdr-30-days]
-  - text: Joining a workspace with your existing account shows your personal threads to everyone in it, unless you've made them private.
-    sources: [existing-threads]
+  - text: In a workspace, everyone can see your threads by default, and its admins can see the ones you've made private too.
+    sources: [threads-shared, admins-private]
   - text: On Enterprise, threads you create belong to the company that owns the workspace, not to you.
     sources: [enterprise-owns]
 looked:
@@ -95,6 +95,7 @@ looked:
   - https://ampcode.com/security
   - https://ampcode.com/terms
   - https://ampcode.com/privacy-policy
+  - https://ampcode.com/docs/collaborate/workspaces
   - https://ampcode.com/docs/enterprise/minimal-data-retention
   - https://ampcode.com/docs/enterprise/allowed-models
   - https://ampcode.com/news/amp-free
@@ -130,12 +131,6 @@ sources:
     quote: "will not use, and will not permit any third party acting on Amp’s behalf to use, User Content to train AI models, and training cannot be enabled for Enterprise workspaces"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
-  stores-threads:
-    url: https://ampcode.com/security
-    title: Amp Security Reference
-    quote: "By default, Amp stores thread content in Google Cloud."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261224105843/https://ampcode.com/security
   thread-contents:
     url: https://ampcode.com/security
     title: Amp Security Reference
@@ -190,15 +185,45 @@ sources:
     quote: "If you use Gemini through Google AI Ultra, Google may log your prompts, use them to improve its products and have people review them."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224105843/https://ampcode.com/security
-  existing-threads:
-    url: https://ampcode.com/security
-    title: Amp Security Reference
-    quote: "existing personal threads will be visible in the workspace to all workspace members unless: (a) the user makes those threads “private”"
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
   enterprise-owns:
     url: https://ampcode.com/security
     title: Amp Security Reference
     quote: "Threads created within an Enterprise workspace are owned by the enterprise that owns the workspace, not the individual user who created the thread."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261221131136/https://ampcode.com/security
+  mdr-scope:
+    url: https://ampcode.com/docs/enterprise/minimal-data-retention
+    title: "Amp docs, Minimal Data Retention"
+    quote: "available to all Amp users when Amp sends requests through model provider connections managed by Amp and using Amp credits"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261203214455/https://ampcode.com/docs/enterprise/minimal-data-retention
+  thread-age:
+    url: https://ampcode.com/docs/collaborate/workspaces
+    title: "Amp docs, Workspaces"
+    quote: "An Enterprise workspace can ask the Amp team to delete its threads automatically once they reach a set age, such as 30 days."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205082404/https://ampcode.com/docs/collaborate/workspaces
+  terms-zdr-eligible:
+    url: https://ampcode.com/terms
+    title: "Amp License Terms"
+    quote: "Amp applies Zero Data Retention for models and features that Amp's then-current data retention documentation identifies as eligible for Zero Data Retention, and otherwise applies Minimal Data Retention"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
+  own-account:
+    url: https://ampcode.com/terms
+    title: "Amp License Terms"
+    quote: "Model inference through a Customer-managed provider account, API key, or endpoint, or through a Customer-provided subscription, is governed by the retention terms and settings of the applicable provider account"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202231001/https://ampcode.com/terms
+  threads-shared:
+    url: https://ampcode.com/docs/collaborate/workspaces
+    title: "Amp docs, Workspaces"
+    quote: "Threads are visible to the whole workspace by default"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205082404/https://ampcode.com/docs/collaborate/workspaces
+  admins-private:
+    url: https://ampcode.com/docs/collaborate/workspaces
+    title: "Amp docs, Workspaces"
+    quote: "Admins can also see members' private threads."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205082404/https://ampcode.com/docs/collaborate/workspaces
