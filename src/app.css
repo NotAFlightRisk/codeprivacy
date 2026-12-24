@@ -160,6 +160,10 @@ a {
   font-size: 0.9em;
 }
 
+:where(time) {
+  white-space: nowrap;
+}
+
 .visually-hidden:not(:focus) {
   position: absolute;
   width: 1px;

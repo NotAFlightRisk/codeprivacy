@@ -19,9 +19,14 @@
       <span>Checked <time datetime={source.found}>{formatDate(source.found)}</time></span>
     {/if}
     {#if source.changed}
-      <strong>Changed on {formatDate(source.changed)}, not re-read yet</strong>
+      <strong>
+        Changed on <time datetime={source.changed}>{formatDate(source.changed)}</time>, not re-read
+        yet
+      </strong>
     {:else if source.unwatched}
-      <strong>Not watched since {formatDate(source.unwatched)}</strong>
+      <strong>
+        Not watched since <time datetime={source.unwatched}>{formatDate(source.unwatched)}</time>
+      </strong>
     {/if}
   </figcaption>
 </figure>
