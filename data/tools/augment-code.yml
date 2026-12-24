@@ -11,12 +11,15 @@ plans:
     price: paid
     trains:
       value: never
-      note: Augment's terms promise that your code and what it writes for you are never used to train any AI model.
+      note: Augment's terms promise your code and what it writes for you are never used to train any AI model, though one of its guides says "without explicit permission".
       sources: [pro-never-trains, pricing-no-training]
+      conflict:
+        value: opt-in
+        sources: [guide-permission]
     retention:
-      value: as-needed
-      note: Augment says Cosmos conversations are saved indefinitely and don't expire, and that it stores your indexed code too, without saying for how long.
-      sources: [sessions-indefinite, stores-code]
+      value: until-deleted
+      note: Augment says Cosmos conversations are saved indefinitely, and that you can delete your indexed code or your whole account in its settings.
+      sources: [sessions-indefinite, delete-code]
     zdr:
       value: no-offer
       note: Augment's terms, privacy policy and security page don't mention zero retention, and its marketing pages disagree about whether it has it.
@@ -30,12 +33,15 @@ plans:
     price: quote
     trains:
       value: never
-      note: Augment's terms promise that your code and what it writes for you are never used to train any AI model.
+      note: Augment's terms promise your code and what it writes for you are never used to train any AI model, though one of its guides says "without explicit permission".
       sources: [ent-never-trains, pricing-no-training]
+      conflict:
+        value: opt-in
+        sources: [guide-permission]
     retention:
-      value: as-needed
-      note: Augment says Cosmos conversations are saved indefinitely and don't expire, and that it stores your indexed code too, without saying for how long.
-      sources: [sessions-indefinite, stores-code]
+      value: until-deleted
+      note: Augment says Cosmos conversations are saved indefinitely, and that you can delete your indexed code or your whole account in its settings.
+      sources: [sessions-indefinite, delete-code]
     zdr:
       value: no-offer
       note: Augment's terms, privacy policy and security page don't mention zero retention, and its marketing pages disagree about whether it has it.
@@ -72,6 +78,8 @@ looked:
   - https://docs.augmentcode.com/setup-augment/workspace-indexing
   - https://docs.augmentcode.com/models/available-models
   - https://docs.augmentcode.com/cosmos/guides/admin-checklist
+  - https://support.augmentcode.com/en-US/augmentcode/article/uLixwyI0-how-do-i-delete-my-account-or-indexed-code
+  - https://www.augmentcode.com/tools/best-antigravity-alternatives
 sources:
   pro-never-trains:
     url: https://www.augmentcode.com/legal/professional-terms-of-service
@@ -101,12 +109,6 @@ sources:
     url: https://docs.augmentcode.com/setup-augment/workspace-indexing
     title: Augment docs, Index your workspace
     quote: "your codebase will be automatically uploaded to Augment's secure cloud. You can control what files get indexed using .gitignore and .augmentignore files."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20260711171810/https://docs.augmentcode.com/setup-augment/workspace-indexing
-  stores-code:
-    url: https://docs.augmentcode.com/setup-augment/workspace-indexing
-    title: Augment docs, Index your workspace
-    quote: "Augment stores your code securely and privately to enable our powerful context engine."
     read: 2026-12-24
     archive: https://web.archive.org/web/20260711171810/https://docs.augmentcode.com/setup-augment/workspace-indexing
   guide-no-zdr:
@@ -157,3 +159,15 @@ sources:
     quote: "deletions are recorded as tombstones rather than erasures"
     read: 2026-12-24
     archive: https://web.archive.org/web/20260516091430/https://docs.augmentcode.com/cosmos/understanding-files
+  guide-permission:
+    url: https://www.augmentcode.com/tools/best-antigravity-alternatives
+    title: "Augment Code guides, Antigravity alternatives"
+    quote: "Paid plans do not train on customer data without explicit permission."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260711170958/https://www.augmentcode.com/tools/best-antigravity-alternatives
+  delete-code:
+    url: https://support.augmentcode.com/en-US/augmentcode/article/uLixwyI0-how-do-i-delete-my-account-or-indexed-code
+    title: "Augment support, How do I delete my account or indexed code?"
+    quote: "How to delete your Augment account and remove your indexed code from your account settings."
+    read: 2026-12-24
+    by_hand: true
