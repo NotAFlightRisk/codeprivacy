@@ -1,0 +1,432 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Warp
+vendor: Warp
+kind: assistant
+site: https://www.warp.dev/
+domains: [warp.dev]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Warp's terms and privacy policy let it train on your data. Its Mac page says it never trains on your terminal data.
+      sources: [terms-training, policy-training]
+      conflict:
+        value: never
+        sources: [mac-never-trains, faq-never-trains]
+    optout:
+      value: you
+      note: Warp's privacy policy says you can control this in Settings, and its docs say turning off Help improve Warp stops the collection. Its terms don't mention it.
+      sources: [policy-control, docs-toggle]
+    retention:
+      value: until-deleted
+      note: Warp's terms say cancelling doesn't delete your data, but its trust centre says it does. On Free, your oldest synced conversations go once you hit the limit.
+      sources: [terms-deletion, free-limit]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals cover supported models on every plan, but it still stores conversations. Its pricing page says full zero retention means turning off Help Improve Warp.
+      sources: [docs-zdr, docs-storage]
+      conflict:
+        value: self-serve
+        sources: [pricing-zdr-individual]
+  - id: build-and-max
+    label: Build and Max
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Warp's terms and privacy policy let it train on your data. Its Mac page says it never trains on your terminal data.
+      sources: [terms-training, policy-training]
+      conflict:
+        value: never
+        sources: [mac-never-trains, faq-never-trains]
+    optout:
+      value: you
+      note: Warp's privacy policy says you can control this in Settings, and its docs say turning off Help improve Warp stops the collection. Its terms don't mention it.
+      sources: [policy-control, docs-toggle]
+    retention:
+      value: until-deleted
+      note: Warp's terms say cancelling doesn't delete your data, but its trust centre says it does. Conversations sync to its cloud by default, and you can turn that off.
+      sources: [terms-deletion, sync-default]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals cover supported models on every plan, but it still stores conversations. Its pricing page says full zero retention means turning off Help Improve Warp.
+      sources: [docs-zdr, docs-storage]
+      conflict:
+        value: self-serve
+        sources: [pricing-zdr-individual]
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Warp's terms allow training and don't leave Business out, and its docs say it may. Its FAQ says the optional data sharing is off by default on Business.
+      sources: [terms-training, docs-training]
+      conflict:
+        value: opt-in
+        sources: [faq-off-by-default]
+    optout:
+      value: admin
+      note: Warp's docs say team admins manage this collection in the Admin Panel. Its terms don't mention a way out.
+      sources: [admin-collection]
+    retention:
+      value: until-deleted
+      note: Warp's terms say cancelling doesn't delete your data, but its trust centre says it does. Conversations sync to its cloud by default, and you can turn that off.
+      sources: [terms-deletion, sync-default]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals cover supported models on every plan, but it still stores conversations. Its pricing page says admins can enforce it for all members.
+      sources: [docs-zdr, docs-storage]
+      conflict:
+        value: self-serve
+        sources: [pricing-zdr-admins]
+  - id: factories-start
+    label: Factories Start
+    type: team
+    price: free
+    trains:
+      value: default-on
+      note: Warp's terms let it train on your data, and its docs say it may. Its FAQ says your data's never used for training on any plan.
+      sources: [terms-training, docs-training]
+      conflict:
+        value: never
+        sources: [faq-never-trains]
+    optout:
+      value: you
+      note: Warp's docs say turning off Help improve Warp covers requests that run as you, but not factory runs that use a service account.
+      sources: [docs-toggle, toggle-service-account]
+    retention:
+      value: until-deleted
+      note: Warp says it stores run transcripts, attachments and artifacts. Its terms say cancelling doesn't delete your data, but its trust centre says it does.
+      sources: [factory-storage, terms-deletion]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals with model providers cover supported models on every plan, but it still stores your transcripts, attachments and artifacts.
+      sources: [factory-zdr, factory-storage]
+  - id: factories-scale
+    label: Factories Scale
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Warp's terms let it train on your data, and its docs say it may. Its FAQ says your data's never used for training on any plan.
+      sources: [terms-training, docs-training]
+      conflict:
+        value: never
+        sources: [faq-never-trains]
+    optout:
+      value: admin
+      note: Warp's docs say admins manage this collection in the team's shared settings, and that Scale has data controls Start doesn't.
+      sources: [factory-admins, scale-controls]
+    retention:
+      value: until-deleted
+      note: Warp says it stores run transcripts, attachments and artifacts. Its terms say cancelling doesn't delete your data, but its trust centre says it does.
+      sources: [factory-storage, terms-deletion]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals with model providers cover supported models on every plan, but it still stores your transcripts, attachments and artifacts.
+      sources: [factory-zdr, factory-storage]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: default-on
+      note: Warp's public terms allow training and don't leave Enterprise out. Its Enterprise page says the optional data that helps improve Warp is off by default.
+      sources: [terms-training, docs-training]
+      conflict:
+        value: opt-in
+        sources: [enterprise-off]
+    optout:
+      value: admin
+      note: Warp's docs say an admin can turn this collection off for everyone, or leave the choice to each team. Its terms don't mention a way out.
+      sources: [enterprise-choice]
+    retention:
+      value: until-deleted
+      note: Warp says it stores agent runs unless an admin sets up your own storage. Its terms say cancelling doesn't delete your data, but its trust centre says it does.
+      sources: [enterprise-own-storage, terms-deletion]
+      conflict:
+        value: account
+        sources: [trust-deleted]
+    zdr:
+      value: default
+      partial: true
+      note: Warp says its zero retention deals cover supported models on every plan, and the models left out are off by default here. Its pricing page says admins can enforce it.
+      sources: [docs-zdr, model-enterprise-off]
+      conflict:
+        value: self-serve
+        sources: [pricing-zdr-admins]
+gotchas:
+  - text: Zero retention leaves out Claude Fable 5, 5.1 and 5.2 and Claude Opus 5.6. Warp says Anthropic requires that data to be kept, and turning off Help improve Warp doesn't change that.
+    sources: [model-retention, model-toggle]
+  - text: If you use your own API key, your prompts still go through Warp's servers, and its zero retention deals don't cover them.
+    sources: [byok-relay, byok-zdr]
+  - text: Warp says it keeps the telemetry it collects indefinitely. Unless you turn that off, it can include your AI interactions and console inputs.
+    sources: [telemetry-indefinite, telemetry-content]
+  - text: Turning off Help improve Warp doesn't stop Warp storing cloud agent runs, or collecting from factory runs that use a service account.
+    sources: [cloud-runs-stored, toggle-service-account]
+  - text: Warp can mask keys and passwords before your prompts go to a model, but its docs say that's off by default.
+    sources: [secret-redaction]
+looked:
+  - https://www.warp.dev/pricing
+  - https://www.warp.dev/legal/terms-of-service
+  - https://www.warp.dev/legal/privacy-policy
+  - https://www.warp.dev/legal/security
+  - https://www.warp.dev/enterprise
+  - https://www.warp.dev/faq
+  - https://www.warp.dev/mac-terminal
+  - https://trust.warp.dev/
+  - https://trust.warp.dev/controls
+  - https://trust.warp.dev/faq
+  - https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  - https://docs.warp.dev/agents/getting-started/faqs/
+  - https://docs.warp.dev/agents/local-agents/cloud-conversations/
+  - https://docs.warp.dev/terminal/settings/all-settings/
+  - https://docs.warp.dev/factories/zero-data-retention/
+  - https://docs.warp.dev/factories/teams-and-admin-controls/
+  - https://docs.warp.dev/agents/inference/model-choice/
+  - https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+  - https://docs.warp.dev/enterprise/team-management/admin-panel/
+  - https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
+  - https://docs.warp.dev/knowledge-and-collaboration/admin-panel/
+  - https://docs.warp.dev/support-and-community/privacy-and-security/network-log/
+  - https://docs.warp.dev/factories/security/
+  - https://docs.warp.dev/factories/self-hosting/data-storage/
+  - https://docs.warp.dev/agents/inference/chatgpt-subscription/
+  - https://docs.warp.dev/enterprise/security-and-compliance/trust-center/
+  - https://docs.warp.dev/enterprise/getting-started/faq/
+  - https://docs.warp.dev/enterprise/support-and-resources/feedback-and-feature-requests/
+  - https://docs.warp.dev/platform/architecture/
+  - https://docs.warp.dev/support-and-community/plans-and-billing/plans-and-funding/
+  - https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/
+  - https://docs.warp.dev/support-and-community/plans-and-billing/factory-billing/
+  - https://www.warp.dev/legal/data-processing-addendum
+  - https://www.warp.dev/legal/subprocessors
+sources:
+  terms-training:
+    url: https://www.warp.dev/legal/terms-of-service
+    title: Warp Terms of Service
+    quote: "license to use, reproduce, modify and perform the Licensee Data as reasonably required to operate, provide, improve (including training) the Services"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194040/https://www.warp.dev/legal/terms-of-service
+  terms-deletion:
+    url: https://www.warp.dev/legal/terms-of-service
+    title: Warp Terms of Service
+    quote: "Terminating this Agreement, canceling your account or otherwise unsubscribing does not delete Licensee Data. Licensee may delete Licensee Data: (1) at any time at https://app.warp.dev/data_management"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222194040/https://www.warp.dev/legal/terms-of-service
+  policy-training:
+    url: https://www.warp.dev/legal/privacy-policy
+    title: Warp Privacy Policy
+    quote: "improve existing products and features of the Service, including by training, fine-tuning and improving the performance of models that support our AI features"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222072942/https://www.warp.dev/legal/privacy-policy
+  policy-control:
+    url: https://www.warp.dev/legal/privacy-policy
+    title: Warp Privacy Policy
+    quote: "You can control our collection of these inputs and outputs at any time in your settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222072942/https://www.warp.dev/legal/privacy-policy
+  docs-training:
+    url: https://docs.warp.dev/agents/getting-started/faqs/
+    title: Warp docs, FAQs
+    quote: "Warp may use collected data to train and improve models that support its AI features, as described in the Privacy Notice."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207075718/https://docs.warp.dev/agents/getting-started/faqs/
+  docs-toggle:
+    url: https://docs.warp.dev/agents/getting-started/faqs/
+    title: Warp docs, FAQs
+    quote: "Turning off the Help improve Warp toggle stops analytics and eligible content collection for service improvement, subject to organization-enforced settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207075718/https://docs.warp.dev/agents/getting-started/faqs/
+  mac-never-trains:
+    url: https://www.warp.dev/mac-terminal
+    title: Warp for Mac
+    quote: "Warp never trains models on your terminal data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20260516192626/https://www.warp.dev/mac-terminal
+  faq-never-trains:
+    url: https://www.warp.dev/faq
+    title: Warp FAQ
+    quote: "Regardless of which Warp plan you are on, your data is never used for training, even on the Free plan."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206180241/https://www.warp.dev/faq
+  faq-off-by-default:
+    url: https://www.warp.dev/faq
+    title: Warp FAQ
+    quote: "On Enterprise and Business plans, this optional interaction data is disabled by default."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206180241/https://www.warp.dev/faq
+  enterprise-off:
+    url: https://www.warp.dev/enterprise
+    title: Warp Enterprise
+    quote: "the optional interaction data that helps improve Warp is off by default"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261128043814/https://www.warp.dev/enterprise
+  free-limit:
+    url: https://docs.warp.dev/agents/local-agents/cloud-conversations/
+    title: Warp docs, Cloud conversations
+    quote: "On Free, Warp removes the oldest cloud-synced copies when you reach your limit to make room for new ones."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123211735/https://docs.warp.dev/agents/local-agents/cloud-conversations/
+  sync-default:
+    url: https://docs.warp.dev/terminal/settings/all-settings/
+    title: Warp docs, All settings
+    quote: "Whether personal Terminal conversations sync to the cloud. Does not disable storage of factory or other cloud agent runs. See product storage. Type: boolean. Default: true."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144354/https://docs.warp.dev/terminal/settings/all-settings/
+  enterprise-own-storage:
+    url: https://docs.warp.dev/agents/local-agents/cloud-conversations/
+    title: Warp docs, Cloud conversations
+    quote: "By default, run data is stored by Warp. Enterprise admins can instead configure self-hosted agent data storage."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123211735/https://docs.warp.dev/agents/local-agents/cloud-conversations/
+  factory-storage:
+    url: https://docs.warp.dev/factories/zero-data-retention/
+    title: Warp docs, Zero Data Retention for factories
+    quote: "Warp stores transcripts, prompt attachments, and uploaded artifacts so you can revisit runs, even with analytics turned off. Destroying a sandbox doesn’t delete these records."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144516/https://docs.warp.dev/factories/zero-data-retention/
+  docs-zdr:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "Warp’s ZDR agreements apply to supported models on every plan when Warp supplies the provider account."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  docs-storage:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "Product features store data independently of provider ZDR and analytics preferences"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  factory-zdr:
+    url: https://docs.warp.dev/factories/zero-data-retention/
+    title: Warp docs, Zero Data Retention for factories
+    quote: "Warp’s provider ZDR policy applies to supported models on every plan when Warp supplies the provider account."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144516/https://docs.warp.dev/factories/zero-data-retention/
+  pricing-zdr-individual:
+    url: https://www.warp.dev/pricing
+    title: Warp pricing
+    quote: "Any user can enable full ZDR for their own account by disabling Help Improve Warp in Settings > Privacy."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223113121/https://www.warp.dev/pricing
+  pricing-zdr-admins:
+    url: https://www.warp.dev/pricing
+    title: Warp pricing
+    quote: "On the Business and Enterprise plans, admins can enforce ZDR for all members by default via the admin panel, ensuring team-wide compliance without relying on individual settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223113121/https://www.warp.dev/pricing
+  admin-collection:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "Team admins manage content collection for service improvement in the Admin Panel."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  enterprise-choice:
+    url: https://docs.warp.dev/enterprise/team-management/admin-panel/
+    title: Warp docs, Enterprise Admin Panel
+    quote: "Select Disabled to enforce collection off, or Respect Team Setting to delegate the choice."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144755/https://docs.warp.dev/enterprise/team-management/admin-panel/
+  factory-admins:
+    url: https://docs.warp.dev/factories/zero-data-retention/
+    title: Warp docs, Zero Data Retention for factories
+    quote: "Team admins manage content collection for service improvement through the factory team’s shared settings, subject to plan and workspace restrictions."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144516/https://docs.warp.dev/factories/zero-data-retention/
+  scale-controls:
+    url: https://docs.warp.dev/factories/teams-and-admin-controls/
+    title: Warp docs, Teams and admin controls
+    quote: "Scale includes shared data controls that Start does not include."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144841/https://docs.warp.dev/factories/teams-and-admin-controls/
+  toggle-service-account:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "It does not disable content collection for factory runs executing as a service account or change run-data storage."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  model-retention:
+    url: https://docs.warp.dev/agents/inference/model-choice/
+    title: Warp docs, Model choice
+    quote: "Anthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206050322/https://docs.warp.dev/agents/inference/model-choice/
+  model-toggle:
+    url: https://docs.warp.dev/agents/inference/model-choice/
+    title: Warp docs, Model choice
+    quote: "Turning off the Help improve Warp toggle doesn’t remove these retention requirements."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206050322/https://docs.warp.dev/agents/inference/model-choice/
+  model-enterprise-off:
+    url: https://docs.warp.dev/agents/inference/model-choice/
+    title: Warp docs, Model choice
+    quote: "For Enterprise teams, these models are disabled by default and a workspace admin must enable them in the Admin Panel."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206050322/https://docs.warp.dev/agents/inference/model-choice/
+  byok-relay:
+    url: https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+    title: Warp docs, Bring Your Own API Key
+    quote: "BYOK prompts and responses pass through Warp’s servers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131135/https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+  byok-zdr:
+    url: https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+    title: Warp docs, Bring Your Own API Key
+    quote: "Warp’s provider ZDR policy applies to supported models accessed through Warp’s provider accounts, but not to requests made through your own key."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131135/https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+  telemetry-indefinite:
+    url: https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
+    title: Warp docs, Security overview
+    quote: "When collected, Warp retains telemetry data indefinitely for analytics and debugging"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261120163013/https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
+  telemetry-content:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "AI interactions and console inputs that power our AI features."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  cloud-runs-stored:
+    url: https://docs.warp.dev/agents/local-agents/cloud-conversations/
+    title: Warp docs, Cloud conversations
+    quote: "Conversations from cloud agents, including factory agents, are stored even if you turn off personal conversation sync or analytics."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261123211735/https://docs.warp.dev/agents/local-agents/cloud-conversations/
+  trust-deleted:
+    url: https://trust.warp.dev/controls
+    title: Warp Trust Center, Controls
+    quote: "The company purges or removes customer data containing confidential information from the application environment, in accordance with best practices, when customers leave the service."
+    read: 2026-12-24
+    by_hand: true
+  secret-redaction:
+    url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+    title: Warp docs, Privacy
+    quote: "Configurable Secret Redaction is disabled by default and masks content that matches your patterns before AI requests are sent."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221131222/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
