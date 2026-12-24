@@ -6,7 +6,7 @@ site: https://kiro.dev/
 domains: [kiro.dev]
 plans:
   - id: free
-    label: Free
+    label: Free and Students
     type: individual
     price: free
     trains:
@@ -71,15 +71,17 @@ gotchas:
     sources: [individual-signin]
   - text: Kiro Web has its own opt-out switch, separate from the ones in the IDE and CLI.
     sources: [optout-web]
-  - text: On the Free plan, opting out doesn't stop Kiro storing your inputs to check for abuse.
-    sources: [abuse-optout]
-  - text: All traffic to Claude Fable 5.1 and 5.2, which only enterprise admins can switch on, is kept for up to 30 days to check for abuse.
-    sources: [fable-30]
+  - text: On the Free plan, opting out doesn't stop Kiro storing your inputs to check for abuse, and it says that it may use them to improve the tools that do the checking.
+    sources: [abuse-optout, abuse-classifiers]
+  - text: All traffic to Claude Fable 5.1 and 5.2, which only enterprise admins can switch on, is kept for up to 30 days to check for abuse, and AWS staff may read what gets flagged.
+    sources: [fable-30, fable-review]
   - text: On the enterprise plans, an admin can log every chat and inline suggestion to the company's own storage.
     sources: [prompt-logging]
 looked:
   - https://kiro.dev/pricing/
   - https://kiro.dev/faq/
+  - https://kiro.dev/students/
+  - https://kiro.dev/students/terms/
   - https://kiro.dev/docs/privacy-and-security/
   - https://kiro.dev/docs/privacy-and-security/data-protection/
   - https://kiro.dev/docs/privacy-and-security/compliance-validation/
@@ -169,3 +171,15 @@ sources:
     quote: "Sessions expire 90 days after their last activity."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261105041748/https://kiro.dev/docs/web/using-the-agent/
+  abuse-classifiers:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs, Data protection"
+    quote: "we may use your inputs to develop and improve classifier tools designed to detect abuse"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
+  fable-review:
+    url: https://kiro.dev/docs/privacy-and-security/data-protection/
+    title: "Kiro docs, Data protection"
+    quote: "Classifier-flagged traffic will be subject to potential human review performed by AWS"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205172253/https://kiro.dev/docs/privacy-and-security/data-protection/
