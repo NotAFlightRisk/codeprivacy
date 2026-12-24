@@ -1,0 +1,1577 @@
+{
+  "checked": "2026-12-24",
+  "sources": {
+    "aider/direct-connect": {
+      "read": "2026-12-24",
+      "hash": "104c5c3c79dde0f3",
+      "found": "2026-12-24"
+    },
+    "aider/never-collects": {
+      "read": "2026-12-24",
+      "hash": "59e1d305957b0be9",
+      "found": "2026-12-24"
+    },
+    "aider/chat-history": {
+      "read": "2026-12-24",
+      "hash": "3bc1daf030b5f119",
+      "found": "2026-12-24"
+    },
+    "aider/analytics-opt-in": {
+      "read": "2026-12-24",
+      "hash": "59e1d305957b0be9",
+      "found": "2026-12-24"
+    },
+    "aider/openrouter-train": {
+      "read": "2026-12-24",
+      "hash": "e7e7fb3d069371f1",
+      "found": "2026-12-24"
+    },
+    "aider/default-yes": {
+      "read": "2026-12-24",
+      "hash": "28d7411c9953e9e8",
+      "found": "2026-12-24"
+    },
+    "aider/repo-map": {
+      "read": "2026-12-24",
+      "hash": "d75bcda70b022a83",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/training-terms": {
+      "read": "2026-12-24",
+      "hash": "ad2c20d59a7540d9",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/training-faq": {
+      "read": "2026-12-24",
+      "hash": "fcace2bf52a2c216",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/training-pro-faq": {
+      "read": "2026-12-24",
+      "hash": "fcace2bf52a2c216",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/training-pro-docs": {
+      "read": "2026-12-24",
+      "hash": "144db02f7f0499a1",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/optout-docs": {
+      "read": "2026-12-24",
+      "hash": "8ae3c858ad74090d",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/optout-terms": {
+      "read": "2026-12-24",
+      "hash": "35107b3695b1a34f",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/optout-depends": {
+      "read": "2026-12-24",
+      "hash": "8ae3c858ad74090d",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/retention-faq": {
+      "read": "2026-12-24",
+      "hash": "545ae952f1808be8",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/storage-docs": {
+      "read": "2026-12-24",
+      "hash": "4b81c236edb8b4ec",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/retention-console": {
+      "read": "2026-12-24",
+      "hash": "ff58cb8bc8c4e290",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/telemetry-faq": {
+      "read": "2026-12-24",
+      "hash": "a4d40c4a96b886dd",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/telemetry-no-code": {
+      "read": "2026-12-24",
+      "hash": "edb7f3c0cae80fd6",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/end-of-support": {
+      "read": "2026-12-24",
+      "hash": "2cbbf2e0a5d305a8",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/signups-closed": {
+      "read": "2026-12-24",
+      "hash": "9dd87b803f724d95",
+      "found": "2026-12-24"
+    },
+    "amazon-q-developer/transform-30": {
+      "read": "2026-12-24",
+      "hash": "41bf8dd039b26e70",
+      "found": "2026-12-24"
+    },
+    "amp/terms-training": {
+      "read": "2026-12-24",
+      "hash": "1c4760a9426eb8c2",
+      "found": "2026-12-24"
+    },
+    "amp/security-training": {
+      "read": "2026-12-24",
+      "hash": "bebe5853eec97a99",
+      "found": "2026-12-24"
+    },
+    "amp/workspace-approval": {
+      "read": "2026-12-24",
+      "hash": "bebe5853eec97a99",
+      "found": "2026-12-24"
+    },
+    "amp/enterprise-never": {
+      "read": "2026-12-24",
+      "hash": "bebe5853eec97a99",
+      "found": "2026-12-24"
+    },
+    "amp/terms-enterprise-never": {
+      "read": "2026-12-24",
+      "hash": "70c191b21c84a07d",
+      "found": "2026-12-24"
+    },
+    "amp/stores-threads": {
+      "read": "2026-12-24",
+      "hash": "5f312610b850b29d",
+      "found": "2026-12-24"
+    },
+    "amp/thread-contents": {
+      "read": "2026-12-24",
+      "hash": "1f39982eacc8d2ed",
+      "found": "2026-12-24"
+    },
+    "amp/thread-deletion": {
+      "read": "2026-12-24",
+      "hash": "1f39982eacc8d2ed",
+      "found": "2026-12-24"
+    },
+    "amp/enterprise-deletion": {
+      "read": "2026-12-24",
+      "hash": "1f39982eacc8d2ed",
+      "found": "2026-12-24"
+    },
+    "amp/mdr-not-zero": {
+      "read": "2026-12-24",
+      "hash": "9b45d494ad7d54fb",
+      "found": "2026-12-24"
+    },
+    "amp/terms-zdr-setting": {
+      "read": "2026-12-24",
+      "hash": "8a5150f36c12ca56",
+      "found": "2026-12-24"
+    },
+    "amp/pricing-zdr-all": {
+      "read": "2026-12-24",
+      "hash": "78c68208dbf21915",
+      "found": "2026-12-24"
+    },
+    "amp/mdr-30-days": {
+      "read": "2026-12-24",
+      "hash": "9b45d494ad7d54fb",
+      "found": "2026-12-24"
+    },
+    "amp/personal-subs": {
+      "read": "2026-12-24",
+      "hash": "685d9d804faa044b",
+      "found": "2026-12-24"
+    },
+    "amp/google-ultra": {
+      "read": "2026-12-24",
+      "hash": "685d9d804faa044b",
+      "found": "2026-12-24"
+    },
+    "amp/existing-threads": {
+      "read": "2026-12-24",
+      "hash": "1f39982eacc8d2ed",
+      "found": "2026-12-24"
+    },
+    "amp/enterprise-owns": {
+      "read": "2026-12-24",
+      "hash": "1f39982eacc8d2ed",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-training": {
+      "read": "2026-12-24",
+      "hash": "5cfcfb91bd90b909",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-optout": {
+      "read": "2026-12-24",
+      "hash": "53fc5f9e249256e5",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-team": {
+      "read": "2026-12-24",
+      "hash": "e89fe7092397f9de",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-telemetry-off": {
+      "read": "2026-12-24",
+      "hash": "7c0319e8b9a3169e",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-store": {
+      "read": "2026-12-24",
+      "hash": "7e3998da627d80c1",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-until-deletion": {
+      "read": "2026-12-24",
+      "hash": "f42b0b9240cf1aa1",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-email": {
+      "read": "2026-12-24",
+      "hash": "09c98e1758e4d72b",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-reviewers": {
+      "read": "2026-12-24",
+      "hash": "a7401b4b4cad52b6",
+      "found": "2026-12-24"
+    },
+    "antigravity/terms-no-zdr": {
+      "read": "2026-12-24",
+      "hash": "5720624ddc85dcb1",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-telemetry": {
+      "read": "2026-12-24",
+      "hash": "273f6feba81f0e29",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-switch": {
+      "read": "2026-12-24",
+      "hash": "273f6feba81f0e29",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-team": {
+      "read": "2026-12-24",
+      "hash": "c24bc3bbdccb4b46",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-credits": {
+      "read": "2026-12-24",
+      "hash": "82d392f515ff6cbb",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-server-off": {
+      "read": "2026-12-24",
+      "hash": "79118dcbfdc9e461",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-enterprise-training": {
+      "read": "2026-12-24",
+      "hash": "f1b113ad2367b18d",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-openai": {
+      "read": "2026-12-24",
+      "hash": "5bc2b10dde24522c",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-frontier-logs": {
+      "read": "2026-12-24",
+      "hash": "366ddb919ad0d362",
+      "found": "2026-12-24"
+    },
+    "antigravity/cloud-terms-training": {
+      "read": "2026-12-24",
+      "hash": "fcbb150442139d81",
+      "found": "2026-12-24"
+    },
+    "antigravity/cloud-terms-frontier": {
+      "read": "2026-12-24",
+      "hash": "f656f97bf5ed4c98",
+      "found": "2026-12-24"
+    },
+    "antigravity/cloud-terms-credits": {
+      "read": "2026-12-24",
+      "hash": "ae8bde46866083c7",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-master-exempt": {
+      "read": "2026-12-24",
+      "hash": "fe7038cd6a432a99",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-flagged": {
+      "read": "2026-12-24",
+      "hash": "fe7038cd6a432a99",
+      "found": "2026-12-24"
+    },
+    "antigravity/docs-frontier-zdr": {
+      "read": "2026-12-24",
+      "hash": "366ddb919ad0d362",
+      "found": "2026-12-24"
+    },
+    "augment-code/pro-never-trains": {
+      "read": "2026-12-24",
+      "hash": "17a2a5084afd957d",
+      "found": "2026-12-24"
+    },
+    "augment-code/ent-never-trains": {
+      "read": "2026-12-24",
+      "hash": "63659a4f9b821f57",
+      "found": "2026-12-24"
+    },
+    "augment-code/pricing-no-training": {
+      "read": "2026-12-24",
+      "hash": "6760a60d91d8a65e",
+      "found": "2026-12-24"
+    },
+    "augment-code/sessions-indefinite": {
+      "read": "2026-12-24",
+      "hash": "85bd96820d6f7df3",
+      "found": "2026-12-24"
+    },
+    "augment-code/codebase-uploaded": {
+      "read": "2026-12-24",
+      "hash": "ba66769c86be1723",
+      "found": "2026-12-24"
+    },
+    "augment-code/stores-code": {
+      "read": "2026-12-24",
+      "hash": "1ce1b497e94825b3",
+      "found": "2026-12-24"
+    },
+    "augment-code/guide-no-zdr": {
+      "read": "2026-12-24",
+      "hash": "a2e3c71bc5f081eb",
+      "found": "2026-12-24"
+    },
+    "augment-code/product-zdr": {
+      "read": "2026-12-24",
+      "hash": "706c38ffaf9a9f84",
+      "found": "2026-12-24"
+    },
+    "augment-code/harness-buys": {
+      "read": "2026-12-24",
+      "hash": "71fc4394eb92258b",
+      "found": "2026-12-24"
+    },
+    "augment-code/terms-company": {
+      "read": "2026-12-24",
+      "hash": "17a2a5084afd957d",
+      "found": "2026-12-24"
+    },
+    "augment-code/community-trains": {
+      "read": "2026-12-24",
+      "hash": "2255fe268531b8bc",
+      "found": "2026-12-24"
+    },
+    "augment-code/community-sells": {
+      "read": "2026-12-24",
+      "hash": "07cc104b54d55bae",
+      "found": "2026-12-24"
+    },
+    "augment-code/fable-retention": {
+      "read": "2026-12-24",
+      "hash": "e8d63b212148948f",
+      "found": "2026-12-24"
+    },
+    "augment-code/file-tombstones": {
+      "read": "2026-12-24",
+      "hash": "3fd1acb893515e09",
+      "found": "2026-12-24"
+    },
+    "claude-code/consumer-terms": {
+      "read": "2026-12-24",
+      "hash": "356b5f23c641f5ff",
+      "found": "2026-12-24"
+    },
+    "claude-code/privacy-center-training": {
+      "read": "2026-12-24",
+      "hash": "fc980359d530c5db",
+      "found": "2026-12-24"
+    },
+    "claude-code/sign-up-choice": {
+      "read": "2026-12-24",
+      "hash": "d2f712f702acc2c3",
+      "found": "2026-12-24"
+    },
+    "claude-code/privacy-policy": {
+      "read": "2026-12-24",
+      "hash": "ad2984e727d3c348",
+      "found": "2026-12-24"
+    },
+    "claude-code/kept-5-years": {
+      "read": "2026-12-24",
+      "hash": "a78e9c5bd27d1bb2",
+      "found": "2026-12-24"
+    },
+    "claude-code/kept-30-days-opted-out": {
+      "read": "2026-12-24",
+      "hash": "a78e9c5bd27d1bb2",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-not-consumer": {
+      "read": "2026-12-24",
+      "hash": "6443f00491472e06",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-enterprise-only": {
+      "read": "2026-12-24",
+      "hash": "6443f00491472e06",
+      "found": "2026-12-24"
+    },
+    "claude-code/commercial-terms": {
+      "read": "2026-12-24",
+      "hash": "db31cd04024d6a29",
+      "found": "2026-12-24"
+    },
+    "claude-code/data-usage-commercial": {
+      "read": "2026-12-24",
+      "hash": "354b0a6a69eb1edc",
+      "found": "2026-12-24"
+    },
+    "claude-code/sessions-kept": {
+      "read": "2026-12-24",
+      "hash": "414b94748600f1a5",
+      "found": "2026-12-24"
+    },
+    "claude-code/data-usage-30-days": {
+      "read": "2026-12-24",
+      "hash": "a78e9c5bd27d1bb2",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-not-team": {
+      "read": "2026-12-24",
+      "hash": "6443f00491472e06",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-by-approval": {
+      "read": "2026-12-24",
+      "hash": "2f30db433b3094b4",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-not-standard": {
+      "read": "2026-12-24",
+      "hash": "9272a280cf0ee291",
+      "found": "2026-12-24"
+    },
+    "claude-code/api-30-days": {
+      "read": "2026-12-24",
+      "hash": "414b94748600f1a5",
+      "found": "2026-12-24"
+    },
+    "claude-code/zdr-api-keys": {
+      "read": "2026-12-24",
+      "hash": "2af1664eb3ea681f",
+      "found": "2026-12-24"
+    },
+    "claude-code/covered-models": {
+      "read": "2026-12-24",
+      "hash": "00d3f11c23af59b4",
+      "found": "2026-12-24"
+    },
+    "claude-code/covered-list": {
+      "read": "2026-12-24",
+      "hash": "00d3f11c23af59b4",
+      "found": "2026-12-24"
+    },
+    "claude-code/flagged-2-years": {
+      "read": "2026-12-24",
+      "hash": "2e5570efa95137b6",
+      "found": "2026-12-24"
+    },
+    "claude-code/compliance-6-years": {
+      "read": "2026-12-24",
+      "hash": "ccc3a9cef906afff",
+      "found": "2026-12-24"
+    },
+    "claude-code/opt-out-exceptions": {
+      "read": "2026-12-24",
+      "hash": "356b5f23c641f5ff",
+      "found": "2026-12-24"
+    },
+    "claude-code/feedback-5-years": {
+      "read": "2026-12-24",
+      "hash": "6a4fdf9fd97303b2",
+      "found": "2026-12-24"
+    },
+    "cline/own-key": {
+      "read": "2026-12-24",
+      "hash": "b27df444666c20a9",
+      "found": "2026-12-24"
+    },
+    "cline/cline-key": {
+      "read": "2026-12-24",
+      "hash": "b27df444666c20a9",
+      "found": "2026-12-24"
+    },
+    "cline/task-history": {
+      "read": "2026-12-24",
+      "hash": "bee78d3ae570a523",
+      "found": "2026-12-24"
+    },
+    "cline/telemetry-default": {
+      "read": "2026-12-24",
+      "hash": "3100a809f10d2bc6",
+      "found": "2026-12-24"
+    },
+    "cline/telemetry-content": {
+      "read": "2026-12-24",
+      "hash": "14cc51f4208d097a",
+      "found": "2026-12-24"
+    },
+    "cline/telemetry-prompts": {
+      "read": "2026-12-24",
+      "hash": "14cc51f4208d097a",
+      "found": "2026-12-24"
+    },
+    "cline/tos-improve": {
+      "read": "2026-12-24",
+      "hash": "ca74b8804d9fb05d",
+      "found": "2026-12-24"
+    },
+    "cline/tos-seat": {
+      "read": "2026-12-24",
+      "hash": "ca74b8804d9fb05d",
+      "found": "2026-12-24"
+    },
+    "cline/free-models": {
+      "read": "2026-12-24",
+      "hash": "d96e350101df49d5",
+      "found": "2026-12-24"
+    },
+    "cline/clineignore": {
+      "read": "2026-12-24",
+      "hash": "540e5307a425e0bb",
+      "found": "2026-12-24"
+    },
+    "cline/joining-replit": {
+      "read": "2026-12-24",
+      "hash": "941a6007ddd13fbe",
+      "found": "2026-12-24"
+    },
+    "continue/data-folder": {
+      "read": "2026-12-24",
+      "hash": "8c7b1e267c24ffd5",
+      "found": "2026-12-24"
+    },
+    "continue/dev-data": {
+      "read": "2026-12-24",
+      "hash": "354b491948f2e9b5",
+      "found": "2026-12-24"
+    },
+    "continue/telemetry-removed": {
+      "read": "2026-12-24",
+      "hash": "d65c1fdf596c8d5c",
+      "found": "2026-12-24"
+    },
+    "continue/privacy-telemetry": {
+      "read": "2026-12-24",
+      "hash": "3145534a070572cc",
+      "found": "2026-12-24"
+    },
+    "continue/offline-guide": {
+      "read": "2026-12-24",
+      "hash": "b1b1e4ca4be2f069",
+      "found": "2026-12-24"
+    },
+    "continue/acquired": {
+      "read": "2026-12-24",
+      "hash": "f9442742239df0bf",
+      "found": "2026-12-24"
+    },
+    "continue/unmaintained": {
+      "read": "2026-12-24",
+      "hash": "31ac148122bf345a",
+      "found": "2026-12-24"
+    },
+    "continue/dev-data-remote": {
+      "read": "2026-12-24",
+      "hash": "c2b4e5b584310ba1",
+      "found": "2026-12-24"
+    },
+    "continue/direct-llm": {
+      "read": "2026-12-24",
+      "hash": "963de2be11c783e6",
+      "found": "2026-12-24"
+    },
+    "continue/no-hosted": {
+      "read": "2026-12-24",
+      "hash": "282169dc56ee9381",
+      "found": "2026-12-24"
+    },
+    "cursor/xsub-training": {
+      "read": "2026-12-24",
+      "hash": "ee90a335e8de6908",
+      "found": "2026-12-24"
+    },
+    "cursor/xsub-even-if": {
+      "read": "2026-12-24",
+      "hash": "fc20f11d9385a7fe",
+      "found": "2026-12-24"
+    },
+    "cursor/xsub-deletion": {
+      "read": "2026-12-24",
+      "hash": "188e3032d85cee3a",
+      "found": "2026-12-24"
+    },
+    "cursor/bundled-legacy": {
+      "read": "2026-12-24",
+      "hash": "aeef9c3c851e4450",
+      "found": "2026-12-24"
+    },
+    "cursor/business-training": {
+      "read": "2026-12-24",
+      "hash": "b0e78558c762f3e5",
+      "found": "2026-12-24"
+    },
+    "cursor/business-settings": {
+      "read": "2026-12-24",
+      "hash": "6fe135aea94de806",
+      "found": "2026-12-24"
+    },
+    "cursor/business-retention": {
+      "read": "2026-12-24",
+      "hash": "6d0866e07b0ab62e",
+      "found": "2026-12-24"
+    },
+    "cursor/privacy-agreed": {
+      "read": "2026-12-24",
+      "hash": "3bab697f20d07023",
+      "found": "2026-12-24"
+    },
+    "cursor/privacy-retention": {
+      "read": "2026-12-24",
+      "hash": "7a88dd0434224fd8",
+      "found": "2026-12-24"
+    },
+    "cursor/cursor-tos-training": {
+      "read": "2026-12-24",
+      "hash": "e683c4ec683d3266",
+      "found": "2026-12-24"
+    },
+    "cursor/msa-training": {
+      "read": "2026-12-24",
+      "hash": "ea6a81b841ffd39b",
+      "found": "2026-12-24"
+    },
+    "cursor/msa-deletion": {
+      "read": "2026-12-24",
+      "hash": "e6fe97e57648ba25",
+      "found": "2026-12-24"
+    },
+    "cursor/datause-on": {
+      "read": "2026-12-24",
+      "hash": "6870faddf75e334f",
+      "found": "2026-12-24"
+    },
+    "cursor/datause-zdr": {
+      "read": "2026-12-24",
+      "hash": "6870faddf75e334f",
+      "found": "2026-12-24"
+    },
+    "cursor/datause-abuse": {
+      "read": "2026-12-24",
+      "hash": "6870faddf75e334f",
+      "found": "2026-12-24"
+    },
+    "cursor/datause-own-key": {
+      "read": "2026-12-24",
+      "hash": "6870faddf75e334f",
+      "found": "2026-12-24"
+    },
+    "cursor/security-anyone": {
+      "read": "2026-12-24",
+      "hash": "b7b12dd830825b3f",
+      "found": "2026-12-24"
+    },
+    "cursor/docs-teams-default": {
+      "read": "2026-12-24",
+      "hash": "72053b81451d9c95",
+      "found": "2026-12-24"
+    },
+    "cursor/docs-own-key-zdr": {
+      "read": "2026-12-24",
+      "hash": "e47655d5f7cf2e9c",
+      "found": "2026-12-24"
+    },
+    "cursor/docs-enterprise-default": {
+      "read": "2026-12-24",
+      "hash": "78ffb6829e5a3cc3",
+      "found": "2026-12-24"
+    },
+    "cursor/docs-zdr-models": {
+      "read": "2026-12-24",
+      "hash": "654580f19c54f56c",
+      "found": "2026-12-24"
+    },
+    "cursor/cloud-history": {
+      "read": "2026-12-24",
+      "hash": "b9887b22869cf1aa",
+      "found": "2026-12-24"
+    },
+    "cursor/cloud-cap": {
+      "read": "2026-12-24",
+      "hash": "385c71de6ed94883",
+      "found": "2026-12-24"
+    },
+    "cursor/cloud-privacy-mode": {
+      "read": "2026-12-24",
+      "hash": "50011e9b708c53f3",
+      "found": "2026-12-24"
+    },
+    "cursor/terminal-privacy": {
+      "read": "2026-12-24",
+      "hash": "354165dc521ef81f",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/core-gemini-api": {
+      "read": "2026-12-24",
+      "hash": "3d29c4c546d4e6aa",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/tos-vertex": {
+      "read": "2026-12-24",
+      "hash": "9224b0347fde772d",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/tos-services": {
+      "read": "2026-12-24",
+      "hash": "e92c334f2e32c1f1",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/sessions-location": {
+      "read": "2026-12-24",
+      "hash": "8b88dc091c6673aa",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/usage-optout": {
+      "read": "2026-12-24",
+      "hash": "465f6dff1a85e501",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/usage-no-content": {
+      "read": "2026-12-24",
+      "hash": "465f6dff1a85e501",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/otel-prompts": {
+      "read": "2026-12-24",
+      "hash": "ded67335b280d2cf",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/api-unpaid": {
+      "read": "2026-12-24",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/api-region": {
+      "read": "2026-12-24",
+      "found": "2026-12-24"
+    },
+    "gemini-cli/login-gone": {
+      "read": "2026-12-24",
+      "hash": "6e41389576153967",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/terms-training": {
+      "read": "2026-12-24",
+      "hash": "fcbb150442139d81",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/terms-flagged": {
+      "read": "2026-12-24",
+      "hash": "a8d6aa064032942d",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/docs-never-train": {
+      "read": "2026-12-24",
+      "hash": "75c2ab6e90cef9d0",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/docs-stateless": {
+      "read": "2026-12-24",
+      "hash": "cbedf581625eb1e4",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/docs-not-stored": {
+      "read": "2026-12-24",
+      "hash": "a92114c84f9dddf5",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/customisation-storage": {
+      "read": "2026-12-24",
+      "hash": "d0e0ee88361b9833",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/logging": {
+      "read": "2026-12-24",
+      "hash": "76ea7690845c8925",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/tester-programme": {
+      "read": "2026-12-24",
+      "hash": "43325e5ffb7eb757",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/sunset-annual": {
+      "read": "2026-12-24",
+      "hash": "9d5bd142b773c868",
+      "found": "2026-12-24"
+    },
+    "gemini-code-assist/sunset-monthly": {
+      "read": "2026-12-24",
+      "hash": "9d5bd142b773c868",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-blog": {
+      "read": "2026-12-24",
+      "hash": "3eade383cb1c5f94",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-paid": {
+      "read": "2026-12-24",
+      "hash": "eb9d6ee6251ed22d",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-terms": {
+      "read": "2026-12-24",
+      "hash": "a88b11d1d73ad541",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-students": {
+      "read": "2026-12-24",
+      "hash": "2b95c1be332bee4a",
+      "found": "2026-12-24"
+    },
+    "github-copilot/paid-orgs": {
+      "read": "2026-12-24",
+      "hash": "34a5894ab87e6bbe",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-business": {
+      "read": "2026-12-24",
+      "hash": "eb9d6ee6251ed22d",
+      "found": "2026-12-24"
+    },
+    "github-copilot/training-contract": {
+      "read": "2026-12-24",
+      "hash": "dd87d274664233b9",
+      "found": "2026-12-24"
+    },
+    "github-copilot/optout-docs": {
+      "read": "2026-12-24",
+      "hash": "eb9d6ee6251ed22d",
+      "found": "2026-12-24"
+    },
+    "github-copilot/optout-terms": {
+      "read": "2026-12-24",
+      "hash": "a88b11d1d73ad541",
+      "found": "2026-12-24"
+    },
+    "github-copilot/optout-forward": {
+      "read": "2026-12-24",
+      "hash": "a88b11d1d73ad541",
+      "found": "2026-12-24"
+    },
+    "github-copilot/optout-scope": {
+      "read": "2026-12-24",
+      "hash": "a88b11d1d73ad541",
+      "found": "2026-12-24"
+    },
+    "github-copilot/private-repos": {
+      "read": "2026-12-24",
+      "hash": "220e75d996a505ab",
+      "found": "2026-12-24"
+    },
+    "github-copilot/retention-cloud": {
+      "read": "2026-12-24",
+      "hash": "492dacb54d4040b7",
+      "found": "2026-12-24"
+    },
+    "github-copilot/retention-privacy": {
+      "read": "2026-12-24",
+      "hash": "83813fd8e7496605",
+      "found": "2026-12-24"
+    },
+    "github-copilot/privacy-scope": {
+      "read": "2026-12-24",
+      "hash": "1c234b94afbb847a",
+      "found": "2026-12-24"
+    },
+    "github-copilot/zdr-approval": {
+      "read": "2026-12-24",
+      "hash": "c147faab8e354641",
+      "found": "2026-12-24"
+    },
+    "github-copilot/anthropic-retention": {
+      "read": "2026-12-24",
+      "hash": "c147faab8e354641",
+      "found": "2026-12-24"
+    },
+    "github-copilot/zdr-exemption": {
+      "read": "2026-12-24",
+      "hash": "296208d1f089c0ab",
+      "found": "2026-12-24"
+    },
+    "github-copilot/sync-default": {
+      "read": "2026-12-24",
+      "hash": "decc799003000fbe",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/nc-license": {
+      "read": "2026-12-24",
+      "hash": "4a6ed9502964cd74",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/detailed-trains": {
+      "read": "2026-12-24",
+      "hash": "6f71ab3a28635e05",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/docs-opt-in": {
+      "read": "2026-12-24",
+      "hash": "34e5f30ba6fd8563",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/nc-opt-out": {
+      "read": "2026-12-24",
+      "hash": "75e5cefae9da2d17",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/one-year": {
+      "read": "2026-12-24",
+      "hash": "6f71ab3a28635e05",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/full-text": {
+      "read": "2026-12-24",
+      "hash": "6f71ab3a28635e05",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/commercial-consent": {
+      "read": "2026-12-24",
+      "hash": "6f71ab3a28635e05",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/all-but-nc": {
+      "read": "2026-12-24",
+      "hash": "1b15510e0d16d06e",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/limited-period": {
+      "read": "2026-12-24",
+      "hash": "ad2cbd7b780abdfe",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/not-stored": {
+      "read": "2026-12-24",
+      "hash": "87be1609a758baaf",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/org-admin": {
+      "read": "2026-12-24",
+      "hash": "e3c241fc05b79bcf",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/ide-services-override": {
+      "read": "2026-12-24",
+      "hash": "98a991110f92a8cd",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/enterprise-feature": {
+      "read": "2026-12-24",
+      "hash": "c33e6ed4f1817468",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/each-device": {
+      "read": "2026-12-24",
+      "hash": "4881fef057fbac79",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/all-products": {
+      "read": "2026-12-24",
+      "hash": "6f71ab3a28635e05",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/previous-data": {
+      "read": "2026-12-24",
+      "hash": "c5b2e3653d216533",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/own-subscription": {
+      "read": "2026-12-24",
+      "hash": "64151ccf82a5bab6",
+      "found": "2026-12-24"
+    },
+    "jetbrains-ai/cloud-task-history": {
+      "read": "2026-12-24",
+      "hash": "0983f5b595ac667c",
+      "found": "2026-12-24"
+    },
+    "kiro/training-docs": {
+      "read": "2026-12-24",
+      "hash": "8e73f9eef4066244",
+      "found": "2026-12-24"
+    },
+    "kiro/training-purpose": {
+      "read": "2026-12-24",
+      "hash": "ddb6d06adf03dfef",
+      "found": "2026-12-24"
+    },
+    "kiro/training-enterprise": {
+      "read": "2026-12-24",
+      "hash": "ddb6d06adf03dfef",
+      "found": "2026-12-24"
+    },
+    "kiro/enterprise-user": {
+      "read": "2026-12-24",
+      "hash": "bdc1beeca743aab5",
+      "found": "2026-12-24"
+    },
+    "kiro/individual-signin": {
+      "read": "2026-12-24",
+      "hash": "ddb6d06adf03dfef",
+      "found": "2026-12-24"
+    },
+    "kiro/optout-docs": {
+      "read": "2026-12-24",
+      "hash": "8e73f9eef4066244",
+      "found": "2026-12-24"
+    },
+    "kiro/optout-web": {
+      "read": "2026-12-24",
+      "found": "2026-12-24"
+    },
+    "kiro/abuse-free": {
+      "read": "2026-12-24",
+      "hash": "5fc53cd7411f3578",
+      "found": "2026-12-24"
+    },
+    "kiro/abuse-optout": {
+      "read": "2026-12-24",
+      "hash": "8e73f9eef4066244",
+      "found": "2026-12-24"
+    },
+    "kiro/fable-30": {
+      "read": "2026-12-24",
+      "hash": "5fc53cd7411f3578",
+      "found": "2026-12-24"
+    },
+    "kiro/prompt-logging": {
+      "read": "2026-12-24",
+      "hash": "223a8a449164274c",
+      "found": "2026-12-24"
+    },
+    "kiro/storage-enterprise": {
+      "read": "2026-12-24",
+      "hash": "ffa91e0adef54e5b",
+      "found": "2026-12-24"
+    },
+    "kiro/web-sessions": {
+      "read": "2026-12-24",
+      "hash": "332be2727b21f233",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/consumer-terms": {
+      "read": "2026-12-24",
+      "hash": "862ad09657794197",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/vibe-default": {
+      "read": "2026-12-24",
+      "hash": "c0a1d091c789593b",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/vibe-opt-out": {
+      "read": "2026-12-24",
+      "hash": "d0653f0b509d9bcd",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/vibe-kept": {
+      "read": "2026-12-24",
+      "hash": "22b3c4a314b80dff",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/api-30-days": {
+      "read": "2026-12-24",
+      "hash": "22b3c4a314b80dff",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/zdr-not-free": {
+      "read": "2026-12-24",
+      "hash": "a130cf6078fe1bc1",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/zdr-paid-plans": {
+      "read": "2026-12-24",
+      "hash": "8904e4d1ede76f52",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/zdr-review": {
+      "read": "2026-12-24",
+      "hash": "b6b5711c44c7a641",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/zdr-cli": {
+      "read": "2026-12-24",
+      "hash": "52ef9ffa245b2b65",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/team-opt-out": {
+      "read": "2026-12-24",
+      "hash": "94a769ceae92d932",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/opt-out-steps": {
+      "read": "2026-12-24",
+      "hash": "d0653f0b509d9bcd",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/admin-role": {
+      "read": "2026-12-24",
+      "hash": "aa0d4587d47a97bc",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/deleted-by-you": {
+      "read": "2026-12-24",
+      "hash": "7d0e6fe6e4aebe7b",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/chat-retention-policy": {
+      "read": "2026-12-24",
+      "hash": "c5be5454d9f3ed43",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/enterprise-default": {
+      "read": "2026-12-24",
+      "hash": "522a1668a0c8821e",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/separate-switches": {
+      "read": "2026-12-24",
+      "hash": "16ddbcf5d37cbca1",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/zdr-not-chat": {
+      "read": "2026-12-24",
+      "hash": "7d0e6fe6e4aebe7b",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/labs-models": {
+      "read": "2026-12-24",
+      "hash": "f4134c08da6d4468",
+      "found": "2026-12-24"
+    },
+    "mistral-vibe/feedback": {
+      "read": "2026-12-24",
+      "hash": "9398877e589c0546",
+      "found": "2026-12-24"
+    },
+    "openai-codex/on-by-default": {
+      "read": "2026-12-24",
+      "hash": "cd21ddb910ccfdca",
+      "found": "2026-12-24"
+    },
+    "openai-codex/codex-setting": {
+      "read": "2026-12-24",
+      "hash": "852281d599f1e340",
+      "found": "2026-12-24"
+    },
+    "openai-codex/terms-of-use": {
+      "read": "2026-12-24",
+      "hash": "075e95be33b471c7",
+      "found": "2026-12-24"
+    },
+    "openai-codex/go-consumer-plan": {
+      "read": "2026-12-24",
+      "hash": "6898a72633f2d7f3",
+      "found": "2026-12-24"
+    },
+    "openai-codex/codex-chats": {
+      "read": "2026-12-24",
+      "hash": "cff221850a213d08",
+      "found": "2026-12-24"
+    },
+    "openai-codex/services-agreement": {
+      "read": "2026-12-24",
+      "hash": "bfa4cbe1efbf60c1",
+      "found": "2026-12-24"
+    },
+    "openai-codex/business-opt-in": {
+      "read": "2026-12-24",
+      "hash": "6ef71fe80ce4c13f",
+      "found": "2026-12-24"
+    },
+    "openai-codex/business-indefinite": {
+      "read": "2026-12-24",
+      "hash": "f9bebe1242c55a6f",
+      "found": "2026-12-24"
+    },
+    "openai-codex/business-retention": {
+      "read": "2026-12-24",
+      "hash": "c9374cfc88920756",
+      "found": "2026-12-24"
+    },
+    "openai-codex/zdr-api-only": {
+      "read": "2026-12-24",
+      "hash": "bdb1d07ad0c66e77",
+      "found": "2026-12-24"
+    },
+    "openai-codex/enterprise-opt-in": {
+      "read": "2026-12-24",
+      "hash": "6ef71fe80ce4c13f",
+      "found": "2026-12-24"
+    },
+    "openai-codex/enterprise-retention": {
+      "read": "2026-12-24",
+      "hash": "c3a69395ece99c37",
+      "found": "2026-12-24"
+    },
+    "openai-codex/codex-follows-workspace": {
+      "read": "2026-12-24",
+      "hash": "640e00afee629610",
+      "found": "2026-12-24"
+    },
+    "openai-codex/api-training": {
+      "read": "2026-12-24",
+      "hash": "cdea96859140fca9",
+      "found": "2026-12-24"
+    },
+    "openai-codex/api-30-days": {
+      "read": "2026-12-24",
+      "hash": "4602bc3ee7945e8f",
+      "found": "2026-12-24"
+    },
+    "openai-codex/codex-follows-api-org": {
+      "read": "2026-12-24",
+      "hash": "640e00afee629610",
+      "found": "2026-12-24"
+    },
+    "openai-codex/zdr-approval": {
+      "read": "2026-12-24",
+      "hash": "a178795436da4a99",
+      "found": "2026-12-24"
+    },
+    "openai-codex/feedback": {
+      "read": "2026-12-24",
+      "hash": "6ef71fe80ce4c13f",
+      "found": "2026-12-24"
+    },
+    "openai-codex/deleted-chats": {
+      "read": "2026-12-24",
+      "hash": "7b8e67b11e458e0d",
+      "found": "2026-12-24"
+    },
+    "openai-codex/safety-classifiers": {
+      "read": "2026-12-24",
+      "hash": "1b6b73db873fad5b",
+      "found": "2026-12-24"
+    },
+    "openai-codex/zdr-models": {
+      "read": "2026-12-24",
+      "hash": "6bcd5eeb043235f5",
+      "found": "2026-12-24"
+    },
+    "openai-codex/daybreak": {
+      "read": "2026-12-24",
+      "hash": "f6c3239bf28a89bb",
+      "found": "2026-12-24"
+    },
+    "opencode/direct-policy": {
+      "read": "2026-12-24",
+      "hash": "931bab0ea6b6dc81",
+      "found": "2026-12-24"
+    },
+    "opencode/console-gateway": {
+      "read": "2026-12-24",
+      "hash": "4656f8e1bc2a9e4c",
+      "found": "2026-12-24"
+    },
+    "opencode/terms-not-retained": {
+      "read": "2026-12-24",
+      "hash": "5e39e938c3ea4ab0",
+      "found": "2026-12-24"
+    },
+    "opencode/local-sessions": {
+      "read": "2026-12-24",
+      "hash": "e42fb4c84aa903e4",
+      "found": "2026-12-24"
+    },
+    "opencode/crash-report": {
+      "read": "2026-12-24",
+      "hash": "931bab0ea6b6dc81",
+      "found": "2026-12-24"
+    },
+    "opencode/crash-content": {
+      "read": "2026-12-24",
+      "hash": "931bab0ea6b6dc81",
+      "found": "2026-12-24"
+    },
+    "opencode/free-training": {
+      "read": "2026-12-24",
+      "hash": "a25488851d93fefd",
+      "found": "2026-12-24"
+    },
+    "opencode/unpaid-accounts": {
+      "read": "2026-12-24",
+      "hash": "5e39e938c3ea4ab0",
+      "found": "2026-12-24"
+    },
+    "opencode/google-plan": {
+      "read": "2026-12-24",
+      "hash": "931bab0ea6b6dc81",
+      "found": "2026-12-24"
+    },
+    "opencode/hosted-agents": {
+      "read": "2026-12-24",
+      "hash": "0b95fa0afb9e33c1",
+      "found": "2026-12-24"
+    },
+    "opencode/share-ended": {
+      "read": "2026-12-24",
+      "hash": "b1368e6cc8b3b631",
+      "found": "2026-12-24"
+    },
+    "opencode/product-faq": {
+      "read": "2026-12-24",
+      "hash": "35cdbcbe3af9fb59",
+      "found": "2026-12-24"
+    },
+    "tabnine/saas-no-train": {
+      "read": "2026-12-24",
+      "hash": "f9762a2f349aa843",
+      "found": "2026-12-24"
+    },
+    "tabnine/saas-never-stores": {
+      "read": "2026-12-24",
+      "hash": "f9762a2f349aa843",
+      "found": "2026-12-24"
+    },
+    "tabnine/no-retain": {
+      "read": "2026-12-24",
+      "hash": "68982f698d8c6f2a",
+      "found": "2026-12-24"
+    },
+    "tabnine/no-train-no-retain": {
+      "read": "2026-12-24",
+      "hash": "ae64c05765677b81",
+      "found": "2026-12-24"
+    },
+    "tabnine/third-party-models": {
+      "read": "2026-12-24",
+      "hash": "06c21291a87608e8",
+      "found": "2026-12-24"
+    },
+    "tabnine/no-train": {
+      "read": "2026-12-24",
+      "hash": "3ad928d967eef486",
+      "found": "2026-12-24"
+    },
+    "tabnine/custom-model-option": {
+      "read": "2026-12-24",
+      "hash": "6099c2c1739f7087",
+      "found": "2026-12-24"
+    },
+    "tabnine/private-too": {
+      "read": "2026-12-24",
+      "hash": "68982f698d8c6f2a",
+      "found": "2026-12-24"
+    },
+    "tabnine/no-code-sent": {
+      "read": "2026-12-24",
+      "hash": "fe0bbf58cc1ab5e4",
+      "found": "2026-12-24"
+    },
+    "tabnine/rag-index": {
+      "read": "2026-12-24",
+      "hash": "a9b0eae359d9b7b8",
+      "found": "2026-12-24"
+    },
+    "tabnine/client-telemetry": {
+      "read": "2026-12-24",
+      "hash": "468440f5ee0de091",
+      "found": "2026-12-24"
+    },
+    "tabnine/cli-ends": {
+      "read": "2026-12-24",
+      "hash": "1756eadec57c04c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-training": {
+      "read": "2026-12-24",
+      "hash": "16dcd0683537c0f4",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-paid-optout": {
+      "read": "2026-12-24",
+      "hash": "16dcd0683537c0f4",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-zdr": {
+      "read": "2026-12-24",
+      "hash": "16dcd0683537c0f4",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-teams-optout": {
+      "read": "2026-12-24",
+      "hash": "16dcd0683537c0f4",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-abuse": {
+      "read": "2026-12-24",
+      "hash": "16dcd0683537c0f4",
+      "found": "2026-12-24"
+    },
+    "windsurf/tos-termination": {
+      "read": "2026-12-24",
+      "hash": "898c8a2101e00f94",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-default": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-optout": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-zdr": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-teams-optout": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-enterprise-training": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-retention": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-interaction-data": {
+      "read": "2026-12-24",
+      "hash": "7383df88bd4165c3",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-enterprise-retention": {
+      "read": "2026-12-24",
+      "hash": "f2d81243034b79f3",
+      "found": "2026-12-24"
+    },
+    "windsurf/msa-training": {
+      "read": "2026-12-24",
+      "hash": "8b93d08c0addeea8",
+      "found": "2026-12-24"
+    },
+    "windsurf/docs-federal-zdr": {
+      "read": "2026-12-24",
+      "hash": "0868f0882a8fa975",
+      "found": "2026-12-24"
+    },
+    "windsurf/relnotes-zdr": {
+      "read": "2026-12-24",
+      "hash": "46926d24f631ef1b",
+      "found": "2026-12-24"
+    },
+    "windsurf/desktop-anthropic-retention": {
+      "read": "2026-12-24",
+      "hash": "5aa9182f674be5a6",
+      "found": "2026-12-24"
+    },
+    "windsurf/desktop-openai-retention": {
+      "read": "2026-12-24",
+      "hash": "5aa9182f674be5a6",
+      "found": "2026-12-24"
+    },
+    "zed/free-pro-opt-in": {
+      "read": "2026-12-24",
+      "hash": "66ba8202315f1d53",
+      "found": "2026-12-24"
+    },
+    "zed/terms-training": {
+      "read": "2026-12-24",
+      "hash": "bf8803110cddef42",
+      "found": "2026-12-24"
+    },
+    "zed/not-retained": {
+      "read": "2026-12-24",
+      "hash": "e737f607468ed74c",
+      "found": "2026-12-24"
+    },
+    "zed/no-retain-default": {
+      "read": "2026-12-24",
+      "hash": "ccb4fae9ac925c27",
+      "found": "2026-12-24"
+    },
+    "zed/provider-own-terms": {
+      "read": "2026-12-24",
+      "hash": "02a56f49697ab1d7",
+      "found": "2026-12-24"
+    },
+    "zed/own-keys": {
+      "read": "2026-12-24",
+      "hash": "bfbe311500592e72",
+      "found": "2026-12-24"
+    },
+    "zed/hosted-needs-plan": {
+      "read": "2026-12-24",
+      "hash": "b477bf7b731d90cb",
+      "found": "2026-12-24"
+    },
+    "zed/provider-zdr": {
+      "read": "2026-12-24",
+      "hash": "ccb4fae9ac925c27",
+      "found": "2026-12-24"
+    },
+    "zed/covered-models": {
+      "read": "2026-12-24",
+      "hash": "3fc543637e3fd1a8",
+      "found": "2026-12-24"
+    },
+    "zed/covered-no-opt-out": {
+      "read": "2026-12-24",
+      "hash": "3fc543637e3fd1a8",
+      "found": "2026-12-24"
+    },
+    "zed/own-key-no-help": {
+      "read": "2026-12-24",
+      "hash": "3fc543637e3fd1a8",
+      "found": "2026-12-24"
+    },
+    "zed/student-luna": {
+      "read": "2026-12-24",
+      "hash": "941c2152fcca7455",
+      "found": "2026-12-24"
+    },
+    "zed/business-off": {
+      "read": "2026-12-24",
+      "hash": "ca40966527b9e9b3",
+      "found": "2026-12-24"
+    },
+    "zed/business-members": {
+      "read": "2026-12-24",
+      "hash": "5af345e31acdd178",
+      "found": "2026-12-24"
+    },
+    "zed/rating-sends-thread": {
+      "read": "2026-12-24",
+      "hash": "782fcbe0057c93a4",
+      "found": "2026-12-24"
+    },
+    "zed/public-dataset": {
+      "read": "2026-12-24",
+      "hash": "87389f000cc034b8",
+      "found": "2026-12-24"
+    }
+  }
+}
