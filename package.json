@@ -1,0 +1,54 @@
+{
+  "name": "codeprivacy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What AI coding tools do with your code, plan by plan, in the vendors' own words",
+  "homepage": "https://codeprivacy.peng.ly",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotAFlightRisk/codeprivacy.git"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "validate": "node scripts/validate.ts",
+    "build": "npm run validate && vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:sources": "node scripts/source-check.ts",
+    "archive": "node scripts/archive.ts"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "@sentry/browser": "^11.27.0",
+    "@sentry/vite-plugin": "^11.27.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "htmlparser2": "^12.0.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "satori": "^0.67.1",
+    "svelte": "^5.61.1",
+    "svelte-check": "^4.8.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
