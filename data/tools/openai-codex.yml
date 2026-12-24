@@ -95,8 +95,8 @@ plans:
     price: paid
     trains:
       value: opt-in
-      note: OpenAI says it doesn't train on API data, unless you explicitly opt in to sharing it.
-      sources: [services-agreement, api-training]
+      note: OpenAI's agreement says it won't unless you agree, but its help centre says it may train safety classifiers on some customers' API content without that.
+      sources: [services-agreement, safety-classifiers]
     retention:
       value: 30 days
       note: OpenAI says it may keep API inputs and outputs for up to 30 days, and that Codex follows your API organisation's settings.
@@ -110,12 +110,12 @@ gotchas:
     sources: [feedback]
   - text: If you had training on, OpenAI says deleting a chat doesn't remove a copy it's already separated from your account.
     sources: [deleted-chats]
-  - text: For some API customers its sales team doesn't manage, OpenAI says it may use API content to train safety classifiers.
-    sources: [safety-classifiers]
+  - text: OpenAI says it may train safety classifiers on API content from some customers, if they've no special retention deal and aren't managed by its sales team. That's separate from training its main models, and doesn't need you to opt in.
+    sources: [safety-classifiers, classifiers-no-opt-in, api-training]
   - text: Zero retention on the API can be cut back. OpenAI says it can make models ineligible for it for specific customers, with written notice first.
     sources: [zdr-models]
-  - text: Daybreak Blue, OpenAI's trusted-access mode for security work, has its own training switch, and that's on by default too.
-    sources: [daybreak]
+  - text: Daybreak Blue, OpenAI's trusted-access mode for security work, has its own training switch, and that's on by default too. Even with it off, anything that its safety checks flag may be used to improve its safeguards.
+    sources: [daybreak, daybreak-flagged]
 looked:
   - https://chatgpt.com/pricing/
   - https://chatgpt.com/codex/pricing/
@@ -271,5 +271,17 @@ sources:
     url: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
     title: "OpenAI Help Center: Data controls in ChatGPT"
     quote: "Daybreak Blue has a separate model improvement setting, similar to the one in ChatGPT. It is on by default, and you can turn it off"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222162354/https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+  classifiers-no-opt-in:
+    url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+    title: "OpenAI Help Center: How your data is used to improve model performance"
+    quote: "This use is separate from foundation model training and does not require an opt-in to model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223010356/https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+  daybreak-flagged:
+    url: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+    title: "OpenAI Help Center: Data controls in ChatGPT"
+    quote: "we may use interactions flagged by our safety classifiers to improve system- and model-level safeguards, including when the setting is off"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261222162354/https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
