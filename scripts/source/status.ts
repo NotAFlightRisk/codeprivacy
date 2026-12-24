@@ -23,7 +23,8 @@ export function next(
   const { changed = today, what: _, ...rest } = kept;
   if (!sight.found) return { ...rest, changed, what: 'gone' };
   const hash = rest.hash ?? sight.hash;
-  const moved = sight.hash && sight.hash !== hash;
+  // no hash now means the quote's only left in the page's code, not in what you can read
+  const moved = sight.hash !== hash;
   return {
     ...rest,
     ...(hash && { hash }),

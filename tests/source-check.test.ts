@@ -31,7 +31,9 @@ describe('locate', () => {
     const before = hash(page(quote));
     expect(hash(page(quote, 'Something new.'))).toBe(before);
     expect(hash(page(`${quote}, unless you're on Free`))).not.toBe(before);
-    expect(hash(page(`Updated 3 days ago ${quote}`))).toBe(before);
+    expect(hash(page(`Updated: 3 days ago ${quote}`))).toBe(before);
+    const stamped = (day: number) => hash(page(`Last updated December ${day}, 2026. ${quote}`));
+    expect(stamped(18)).toBe(stamped(23));
   });
 });
 
@@ -74,6 +76,18 @@ describe('next', () => {
       found: '2026-12-03',
       changed: '2026-12-03',
       what: 'around'
+    });
+  });
+
+  it("spots a quote that's only left in the page's code", () => {
+    expect(next(seen, { found: true }, read, '2026-12-03')).toMatchObject({ what: 'around' });
+  });
+
+  it('clears itself once the page goes back to how it was', () => {
+    const gone = next(seen, { found: false }, read, '2026-12-03');
+    expect(next(gone, { found: true, hash: 'a' }, read, '2026-12-04')).toEqual({
+      ...seen,
+      found: '2026-12-04'
     });
   });
 

@@ -68,6 +68,6 @@ export function syncIssues(flagged: Flagged[]) {
         'close',
         String(number),
         '--comment',
-        'This source has been read again, so closing.'
+        "The site isn't flagging this one any more, so closing."
       );
 }
