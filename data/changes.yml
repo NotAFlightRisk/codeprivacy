@@ -1,6 +1,15 @@
 # When a vendor changed what it says about your code, newest first. How to add one is in
 # .github/CONTRIBUTING.md
 
+- date: 2026-12-24
+  tool: windsurf
+  kind: correction
+  title: Devin Enterprise has zero retention with its model providers by default
+  summary: We had it down as something you'd get in a contract, going by mentions in the docs. Cognition's Enterprise page says that it's enforced, though an admin can allow models that keep data for up to 30 days.
+  url: https://devin.ai/enterprise
+  source: "Devin: Enterprise"
+  quote: "zero data retention is enforced with model providers"
+
 - date: 2026-12-23
   tool: openai-codex
   kind: policy
