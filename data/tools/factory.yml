@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Factory
+vendor: Factory
+kind: assistant
+site: https://factory.com/
+domains: [factory.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: not-stated
+      note: Factory's terms for individual plans don't mention training. Its security page says your code isn't used as training data, without saying which plans that covers.
+      sources: [individual-terms-aggregated]
+      conflict:
+        value: never
+        sources: [security-no-training]
+    optout: { value: not-stated }
+    retention:
+      value: as-needed
+      note: Factory's privacy policy sets no time limit, and only says it keeps personal information for as long as necessary.
+      sources: [privacy-retention]
+    zdr:
+      value: no-offer
+      note: Factory only lists zero retention for Business and Enterprise. On Free you bring your own model, so that provider's terms decide what it keeps.
+      sources: [plans-zdr-business, own-endpoint]
+  - id: pro-plus-max
+    label: Pro, Plus and Max
+    type: individual
+    price: paid
+    trains:
+      value: not-stated
+      note: Factory's data agreement rules out training, but only on personal data, and its terms don't mention it. Its security page says your code isn't used as training data.
+      sources: [dpa-no-training, individual-terms-aggregated]
+      conflict:
+        value: never
+        sources: [security-no-training]
+    optout: { value: not-stated }
+    retention:
+      value: account
+      note: Factory's data agreement covers personal data while you're a paying customer and for 60 days after, but its privacy policy only says as long as necessary.
+      sources: [dpa-retention, privacy-retention]
+    zdr:
+      value: no-offer
+      note: Factory only lists zero retention for Business and Enterprise. Its docs say its provider contracts support it, without saying which plans get that.
+      sources: [plans-zdr-business, provider-contracts]
+  - id: teams
+    label: Teams
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Factory's Product Terms say it won't use your data to train AI models without your prior consent.
+      sources: [product-terms-training, dpa-no-training]
+    retention:
+      value: account
+      note: Factory's data agreement covers personal data while you're a customer and for 60 days after, and counts your source code and prompts only where they're personal data.
+      sources: [dpa-retention, dpa-covers-code]
+    zdr:
+      value: no-offer
+      note: Factory's plan table lists zero retention for Business and Enterprise, and has a dash there for Teams.
+      sources: [plans-zdr-business]
+  - id: business
+    label: Business
+    type: team
+    price: quote
+    trains:
+      value: opt-in
+      note: Factory's Product Terms say it won't use your data to train AI models without your prior consent.
+      sources: [product-terms-training, dpa-no-training]
+    retention:
+      value: account
+      note: Factory's data agreement covers personal data while you're a customer and for 60 days after, though its privacy policy says your organisation's admins decide retention rules.
+      sources: [dpa-retention, privacy-admin-rules]
+    zdr:
+      value: contract
+      partial: true
+      note: Factory lists it for Business, and its docs only describe it for model providers. They say your prompts still reach Factory's cloud separately, in the synced session transcript.
+      sources: [pricing-zdr, provider-contracts]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Factory's Product Terms rule out training AI models on your data without your prior consent, and its docs say it isn't used for that.
+      sources: [product-terms-training, docs-enterprise-training]
+    retention:
+      value: admin-set
+      note: Factory says an admin can have cloud sessions deleted after anywhere from 14 to 365 days, but not how long they stay if nobody does.
+      sources: [privacy-enterprise-retention, retention-days]
+    zdr:
+      value: contract
+      partial: true
+      note: Factory lists it for Enterprise, and its docs only describe it for model providers. Your sessions still sync to Factory's cloud unless an admin turns that off.
+      sources: [plans-zdr-enterprise, provider-contracts]
+gotchas:
+  - text: Factory says your sessions sync to its cloud by default, including the contents of files Droid reads, even if you use your own model.
+    sources: [sync-default, sync-own-model]
+  - text: Since November 2026, Factory's release notes say that only Enterprise can turn session sync off, which keeps sessions on your own machines. Its docs still say you can tag a new session local-only to skip it.
+    sources: [changelog-sync-locked, sync-off-local, local-only-tag]
+  - text: The terms for individual plans don't mention training. They do let Factory use aggregated, de-identified data from your use to improve its products.
+    sources: [individual-terms-aggregated]
+  - text: Archiving a session only hides it, and turning sync off doesn't delete what Factory already has.
+    sources: [archive-keeps, sync-off-keeps]
+  - text: Factory says Anthropic's Fable models come with 30 days' data retention, and that an organisation's admin has to opt in to it.
+    sources: [anthropic-30-days, anthropic-opt-in]
+looked:
+  - https://factory.com/pricing
+  - https://factory.com/legal/terms
+  - https://factory.com/legal/terms-individual
+  - https://factory.com/privacy-policy
+  - https://factory.com/data-processing-agreement
+  - https://factory.com/legal/security-addendum
+  - https://factory.com/security
+  - https://factory.com/privacy-choices
+  - https://factory.com/deployment/factory-managed
+  - https://factory.com/news/factory-signals
+  - https://trust.factory.com/
+  - https://trust.factory.com/faq
+  - https://trust.factory.com/subprocessors
+  - https://trust.factory.com/controls
+  - https://trust.factory.com/updates
+  - https://docs.factory.com/pricing/individuals
+  - https://docs.factory.com/pricing/organizations
+  - https://docs.factory.com/enterprise/privacy-and-data-flows
+  - https://docs.factory.com/enterprise/droid-session-data
+  - https://docs.factory.com/enterprise/security
+  - https://docs.factory.com/enterprise/telemetry
+  - https://docs.factory.com/enterprise/compliance-audit-and-monitoring
+  - https://docs.factory.com/enterprise/hierarchical-settings-and-org-control
+  - https://docs.factory.com/enterprise/network-and-deployment
+  - https://docs.factory.com/factory-app/settings
+  - https://docs.factory.com/droid-cli/settings
+  - https://docs.factory.com/droid-cli/cli-reference
+  - https://docs.factory.com/agent-effectiveness/overview
+  - https://docs.factory.com/model-independence/byok
+  - https://docs.factory.com/model-independence/anthropic-linked-billing
+  - https://docs.factory.com/models
+  - https://docs.factory.com/changelog/release-notes
+sources:
+  security-no-training:
+    url: https://factory.com/security
+    title: Factory Security
+    quote: "we build products that protect your IP at all costs, and that means not using your code as training data"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261204122111/https://factory.com/security
+  own-endpoint:
+    url: https://docs.factory.com/enterprise/privacy-and-data-flows
+    title: "Factory docs: Data Flows & Privacy"
+    quote: "the privacy guarantees for that request are entirely determined by those systems and your agreements with them"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  privacy-retention:
+    url: https://factory.com/privacy-policy
+    title: Factory Privacy Policy
+    quote: "We retain your personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, provide our Services, resolve disputes, and comply with legal obligations."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202184628/https://factory.com/privacy-policy
+  privacy-admin-rules:
+    url: https://factory.com/privacy-policy
+    title: Factory Privacy Policy
+    quote: "Your organization’s administrators determine workspace settings, access controls, feature enablement, and retention rules."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202184628/https://factory.com/privacy-policy
+  privacy-enterprise-retention:
+    url: https://factory.com/privacy-policy
+    title: Factory Privacy Policy
+    quote: "For enterprise organizations, session retention and storage policies are configurable by workspace administrators."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202184628/https://factory.com/privacy-policy
+  plans-zdr-business:
+    url: https://docs.factory.com/pricing/organizations
+    title: "Factory docs: Organization Plans, Business column"
+    quote: "ZDR, audit logging and activity trails"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222100339/https://docs.factory.com/pricing/organizations
+  plans-zdr-enterprise:
+    url: https://docs.factory.com/pricing/organizations
+    title: "Factory docs: Organization Plans, Enterprise column"
+    quote: "ZDR, audit logging, data residency"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222100339/https://docs.factory.com/pricing/organizations
+  pricing-zdr:
+    url: https://factory.com/pricing
+    title: Factory Pricing, Business
+    quote: "Zero Data Retention (ZDR)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224122146/https://factory.com/pricing
+  dpa-no-training:
+    url: https://factory.com/data-processing-agreement
+    title: Factory Data Processing Agreement
+    quote: "Factory shall not Process Customer Personal Data for its own business purposes or on its own behalf as a Controller, including (without limitation) for marketing, machine learning or model training"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202085352/https://factory.com/data-processing-agreement
+  dpa-retention:
+    url: https://factory.com/data-processing-agreement
+    title: Factory Data Processing Agreement
+    quote: "For the duration of the Agreement plus sixty (60) days following termination or expiration, after which Customer Personal Data will be returned or deleted"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202085352/https://factory.com/data-processing-agreement
+  dpa-covers-code:
+    url: https://factory.com/data-processing-agreement
+    title: Factory Data Processing Agreement
+    quote: "To the extent constituting Personal Data: Customer Data, application source code, code snippets, files, documents, prompts, inputs, and queries submitted to or processed by the Services"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261202085352/https://factory.com/data-processing-agreement
+  product-terms-training:
+    url: https://factory.com/legal/terms
+    title: Factory SaaS Product Terms
+    quote: "in no event shall Factory use any Customer Data to develop or train AI models without Customer’s prior consent"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261104180724/https://factory.com/legal/terms
+  individual-terms-aggregated:
+    url: https://factory.com/legal/terms-individual
+    title: Factory Terms and Conditions (Individual Plans)
+    quote: "freely use, retain and make available Aggregated De-Identified Data for Factory’s business purposes (including without limitation, for purposes of improving, testing, operating, promoting and marketing Factory’s products and services)"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261205123622/https://factory.com/legal/terms-individual
+  docs-enterprise-training:
+    url: https://docs.factory.com/agent-effectiveness/overview
+    title: "Factory docs: Agent Effectiveness"
+    quote: "Under Factory's enterprise agreements, customer data isn't used to train models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261116061256/https://docs.factory.com/agent-effectiveness/overview
+  provider-contracts:
+    url: https://docs.factory.com/enterprise/privacy-and-data-flows
+    title: "Factory docs: Data Flows & Privacy"
+    quote: "using contracts that support zero data retention and enterprise privacy controls"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  retention-days:
+    url: https://docs.factory.com/enterprise/hierarchical-settings-and-org-control
+    title: "Factory docs: Enterprise Controls & Managed Settings"
+    quote: "Number of days cloud sessions are retained. Between 14 and 365."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261116061247/https://docs.factory.com/enterprise/hierarchical-settings-and-org-control
+  sync-off-local:
+    url: https://docs.factory.com/enterprise/hierarchical-settings-and-org-control
+    title: "Factory docs: Enterprise Controls & Managed Settings"
+    quote: "With Session Contents Sync off, session contents stay on the computer that ran the session"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261116061247/https://docs.factory.com/enterprise/hierarchical-settings-and-org-control
+  sync-default:
+    url: https://docs.factory.com/enterprise/privacy-and-data-flows
+    title: "Factory docs: Data Flows & Privacy"
+    quote: "the session transcript, including tool results such as file contents, synced to Factory cloud unless cloud session sync is off"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  sync-own-model:
+    url: https://docs.factory.com/enterprise/privacy-and-data-flows
+    title: "Factory docs: Data Flows & Privacy"
+    quote: "Your own endpoint does not change the other flows: while cloud session sync is on, the transcript still syncs to Factory"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  local-only-tag:
+    url: https://docs.factory.com/enterprise/privacy-and-data-flows
+    title: "Factory docs: Data Flows & Privacy"
+    quote: "To keep a new session out of Factory's cloud session history, tag it local-only when you create it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  changelog-sync-locked:
+    url: https://docs.factory.com/changelog/release-notes
+    title: Factory release notes, CLI v1.16.0 (20 November 2026)
+    quote: "Plans outside Enterprise can no longer turn session contents sync off, and the setting reads as locked"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221181225/https://docs.factory.com/changelog/release-notes
+  archive-keeps:
+    url: https://docs.factory.com/droid-cli/cli-reference
+    title: "Factory docs: Droid CLI Reference"
+    quote: "Archiving hides a session from your session lists without deleting any data."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261221181231/https://docs.factory.com/droid-cli/cli-reference
+  sync-off-keeps:
+    url: https://docs.factory.com/enterprise/droid-session-data
+    title: "Factory docs: What leaves the machine during a Droid turn"
+    quote: "Turning off sync does not delete a transcript already synced to Factory."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224144747/https://docs.factory.com/enterprise/droid-session-data
+  anthropic-30-days:
+    url: https://docs.factory.com/models
+    title: "Factory docs: Available Models"
+    quote: "Anthropic requires all Mythos-class models comply with 30 day data retention for trust and safety"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215203547/https://docs.factory.com/models
+  anthropic-opt-in:
+    url: https://docs.factory.com/models
+    title: "Factory docs: Available Models"
+    quote: "Organization admins opt in to the Anthropic Data Retention Policy in model access settings."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215203547/https://docs.factory.com/models
