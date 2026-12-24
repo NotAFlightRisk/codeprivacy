@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: GitLab Duo
+vendor: GitLab
+kind: assistant
+site: https://about.gitlab.com/gitlab-duo-agent-platform/
+domains: [gitlab.com]
+plans:
+  - id: free
+    label: Free with GitLab Credits
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: GitLab's privacy statement says it won't train language models on your AI inputs without your instruction or consent, and its docs say it doesn't train any.
+      sources: [privacy-training, docs-training]
+    retention:
+      value: until-deleted
+      note: GitLab says it keeps chat and agent history until you delete it, and that on GitLab.com it also keeps it for anti-abuse purposes.
+      sources: [history, chat-delete]
+    zdr:
+      value: no-offer
+      note: GitLab only claims this for models hosted by Fireworks AI, and says that some Anthropic and OpenAI models come with limited retention by the vendor.
+      sources: [zdr-fireworks, vendor-retention]
+  - id: premium
+    label: Premium
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: GitLab's privacy statement says it won't train language models on your AI inputs without your instruction or consent, and its docs say it doesn't train any.
+      sources: [privacy-training, docs-training]
+    retention:
+      value: until-deleted
+      note: GitLab says it keeps chat and agent history until you delete it, and that on GitLab.com it also keeps it for anti-abuse purposes.
+      sources: [history, chat-delete]
+    zdr:
+      value: no-offer
+      note: GitLab only claims this for models hosted by Fireworks AI, and says that some Anthropic and OpenAI models come with limited retention by the vendor.
+      sources: [zdr-fireworks, vendor-retention]
+  - id: ultimate
+    label: Ultimate
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: GitLab's privacy statement says it won't train language models on your AI inputs without your instruction or consent, and its docs say it doesn't train any.
+      sources: [privacy-training, docs-training]
+    retention:
+      value: until-deleted
+      note: GitLab says it keeps chat and agent history until you delete it, and that on GitLab.com it also keeps it for anti-abuse purposes.
+      sources: [history, chat-delete]
+    zdr:
+      value: no-offer
+      note: GitLab only claims this for models hosted by Fireworks AI, and says that some Anthropic and OpenAI models come with limited retention by the vendor.
+      sources: [zdr-fireworks, vendor-retention]
+  - id: duo-pro
+    label: Duo Pro add-on
+    type: team
+    price: paid
+    closed: true
+    trains:
+      value: opt-in
+      note: GitLab's privacy statement says it won't train language models on your AI inputs without your instruction or consent, and its docs say it doesn't train any.
+      sources: [privacy-training, docs-training]
+    retention:
+      value: until-deleted
+      note: The older Duo Chat deletes conversations after 30 days without use, but Agent Platform history stays until you delete it.
+      sources: [chat-expiry, chat-delete]
+    zdr:
+      value: no-offer
+      note: GitLab only claims this for models hosted by Fireworks AI, and says that some Anthropic and OpenAI models come with limited retention by the vendor.
+      sources: [zdr-fireworks, vendor-retention]
+  - id: duo-enterprise
+    label: Duo Enterprise add-on
+    type: enterprise
+    price: quote
+    closed: true
+    trains:
+      value: opt-in
+      note: GitLab's privacy statement says it won't train language models on your AI inputs without your instruction or consent, and its docs say it doesn't train any.
+      sources: [privacy-training, docs-training]
+    retention:
+      value: until-deleted
+      note: The older Duo Chat deletes conversations after 30 days without use, but Agent Platform history stays until you delete it.
+      sources: [chat-expiry, chat-delete]
+    zdr:
+      value: no-offer
+      note: GitLab only claims this for models hosted by Fireworks AI, and says that some Anthropic and OpenAI models come with limited retention by the vendor.
+      sources: [zdr-fireworks, vendor-retention]
+gotchas:
+  - text: An Agentic Chat is archived 30 days after you create it. You can't read its messages after that, but it stays in your history until you delete it.
+    sources: [archived, archived-hidden]
+  - text: GitLab's agreement lets it use your content to develop and improve its software, and its privacy statement says that it may collect de-identified prompts to improve its products.
+    sources: [agreement-licence, privacy-prompts]
+  - text: GitLab says that it may also collect your prompts and replies to debug Duo and enforce its terms. On top of that, an admin can choose to log everyone's with GitLab, which it says isn't for training.
+    sources: [privacy-debug, usage-logged, usage-not-training]
+  - text: Some models come with limited retention by their vendor. GitLab's list marks every Claude Fable and Mythos version that way, plus GPT-5.5 and every newer GPT.
+    sources: [marked-models]
+  - text: If you host the models and AI gateway yourself, which takes GitLab Self-Managed, GitLab says that your prompts and code don't leave your network.
+    sources: [self-hosted]
+looked:
+  - https://about.gitlab.com/pricing/
+  - https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  - https://docs.gitlab.com/subscriptions/subscription-add-ons/
+  - https://docs.gitlab.com/subscriptions/gitlab_credits/
+  - https://docs.gitlab.com/user/duo_agent_platform/
+  - https://docs.gitlab.com/user/duo_agent_platform/model_selection/
+  - https://docs.gitlab.com/user/gitlab_duo_chat/
+  - https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/
+  - https://docs.gitlab.com/administration/gitlab_duo/configure/
+  - https://docs.gitlab.com/administration/gitlab_duo_self_hosted/
+  - https://about.gitlab.com/ai-transparency-center/
+  - https://about.gitlab.com/privacy/
+  - https://about.gitlab.com/privacy/subprocessors/
+  - https://handbook.gitlab.com/handbook/legal/subscription-agreement/
+  - https://handbook.gitlab.com/handbook/legal/ai-functionality-terms/
+  - https://handbook.gitlab.com/handbook/legal/testing-agreement/
+sources:
+  privacy-training:
+    url: https://about.gitlab.com/privacy/
+    title: "GitLab Privacy Statement"
+    quote: "we will not use your AI-inputs to train any language models without your instruction or prior consent"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223020949/https://about.gitlab.com/privacy/
+  docs-training:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "GitLab does not train generative AI models. All GitLab AI model sub-processors are restricted from using model input and output to train models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  history:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "GitLab Duo Chat and GitLab Duo Agent Platform retain chat and workflow history to help you return quickly to previously discussed topics."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  chat-delete:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "You can delete chats in the GitLab Duo Chat interface. On GitLab.com, GitLab retains chat and workflow history for anti-abuse purposes."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  chat-expiry:
+    url: https://docs.gitlab.com/user/gitlab_duo_chat/
+    title: "GitLab Docs: GitLab Duo Non-Agentic Chat"
+    quote: "By default, individual conversations expire and are automatically deleted after 30 days of inactivity."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261210125343/https://docs.gitlab.com/user/gitlab_duo_chat/
+  zdr-fireworks:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "For GitLab Duo requests, GitLab has a zero data retention policy with Fireworks AI."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  vendor-retention:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "Certain Anthropic and OpenAI models, including when hosted on Amazon Bedrock and Gemini Enterprise Agent Platform, are subject to limited vendor-side data retention."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  archived:
+    url: https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/
+    title: "GitLab Docs: GitLab Duo Agentic Chat"
+    quote: "GitLab archives Agentic Chat conversations 30 days after you create them, even if you used them more recently."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223135454/https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/
+  archived-hidden:
+    url: https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/
+    title: "GitLab Docs: GitLab Duo Agentic Chat"
+    quote: "You cannot view its messages. You can delete it in your chat history."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223135454/https://docs.gitlab.com/user/gitlab_duo_chat/agentic_chat/
+  agreement-licence:
+    url: https://handbook.gitlab.com/handbook/legal/subscription-agreement/
+    title: "GitLab Subscription Agreement, section 8.4"
+    quote: "subject to a limited license to GitLab necessary for GitLab’s provision of the Software and its development and improvement"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261107133654/https://handbook.gitlab.com/handbook/legal/subscription-agreement/
+  privacy-debug:
+    url: https://about.gitlab.com/privacy/
+    title: "GitLab Privacy Statement"
+    quote: "GitLab may collect AI prompts and output to debug and troubleshoot the services and enforce our Website Terms of Use."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223020949/https://about.gitlab.com/privacy/
+  privacy-prompts:
+    url: https://about.gitlab.com/privacy/
+    title: "GitLab Privacy Statement"
+    quote: "We may also collect first-party usage data and de-identified prompts related to Duo features for the purposes of identifying and developing product improvements"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223020949/https://about.gitlab.com/privacy/
+  usage-logged:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "After you turn on data collection, AI interactions from all projects and subgroups in your namespace are logged with GitLab."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  usage-not-training:
+    url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+    title: "GitLab Docs: GitLab Duo data usage"
+    quote: "This data is used exclusively for service improvement and debugging, and not for training AI models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222135055/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  marked-models:
+    url: https://docs.gitlab.com/user/duo_agent_platform/model_selection/
+    title: "GitLab Docs: Agent Platform AI models"
+    quote: "This model is subject to limited vendor-side data retention."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223214224/https://docs.gitlab.com/user/duo_agent_platform/model_selection/
+  self-hosted:
+    url: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/
+    title: "GitLab Docs: Self-hosted models"
+    quote: "Inference data, including code inputs, model prompts, and model responses, does not leave the customer network."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261223021110/https://docs.gitlab.com/administration/gitlab_duo_self_hosted/

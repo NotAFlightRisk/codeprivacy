@@ -149,6 +149,16 @@
   source: "Google for Developers: Gemini Code Assist consumer accounts"
   quote: "As part of the deprecation, you can no longer use the Login with Google option to access the IDE extensions or Gemini CLI."
 
+- date: 2026-06-10
+  tool: gitlab-duo
+  kind: policy
+  title: GitLab stops promising zero retention with most of its model hosts
+  summary: Its docs used to say that Anthropic, Google, AWS and Fireworks AI kept nothing you sent to Duo. Anthropic came off that list in May, and since June it's only Fireworks AI.
+  url: https://docs.gitlab.com/user/gitlab_duo/data_usage/
+  source: "GitLab Docs: GitLab Duo data usage"
+  quote: "For GitLab Duo requests, GitLab has a zero data retention policy with Fireworks AI."
+  before: https://web.archive.org/web/20260423025950/https://docs.gitlab.com/user/gitlab_duo/data_usage/
+
 - date: 2026-06-09
   tool: claude-code
   kind: policy
