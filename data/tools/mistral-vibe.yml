@@ -89,8 +89,10 @@ gotchas:
     sources: [zdr-not-chat]
   - text: On business accounts, Mistral says your opt-out and zero retention don't carry over to its Labs or Preview models.
     sources: [labs-models]
-  - text: Rating a reply and adding a comment lets Mistral train on that conversation, whichever plan you're on.
-    sources: [feedback]
+  - text: A thumbs up or down counts as feedback, and Mistral says that it may train on what you sent and what came back, even if you've opted out.
+    sources: [feedback-terms, feedback-rating, consumer-terms]
+  - text: After you delete a conversation, Mistral says that it may still keep some of the data for a while, such as to enforce its usage policy.
+    sources: [after-deletion, deletion-reasons]
 looked:
   - https://mistral.ai/pricing
   - https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
@@ -218,9 +220,27 @@ sources:
     quote: "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261218121506/https://legal.mistral.ai/terms/commercial-terms-of-service
-  feedback:
-    url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
-    title: "Mistral Help Center: Do you use my user data to train your Artificial Intelligence models?"
-    quote: "adding a comment authorize us to use your rating, your input and output in order to improve the behavior of our artificial intelligence models"
+  feedback-terms:
+    url: https://legal.mistral.ai/terms/row-consumer-terms
+    title: "Consumer Terms of Service (rest of the world)"
+    quote: "Mistral AI may use your Feedback, along with the associated Input and Output data, for the purpose of training our artificial intelligence models"
     read: 2026-12-24
-    archive: https://web.archive.org/web/20261223093609/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+    archive: https://web.archive.org/web/20261224105233/https://legal.mistral.ai/terms/row-consumer-terms
+  feedback-rating:
+    url: https://help.mistral.ai/en/articles/347625-how-do-you-use-submitted-feedback
+    title: "Mistral Help Center: How do you use submitted feedback?"
+    quote: "When you send us feedback, we will use your rating (\"thumbs up\" or \"thumbs down\") and the related input and output."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206031724/https://help.mistral.ai/en/articles/347625-how-do-you-use-submitted-feedback
+  after-deletion:
+    url: https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation
+    title: "Mistral Help Center: Can I delete a chat conversation?"
+    quote: "Even after your manual deletion on your end, we may retain different types of data in our backend systems for different amounts of time"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208092501/https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation
+  deletion-reasons:
+    url: https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation
+    title: "Mistral Help Center: Can I delete a chat conversation?"
+    quote: "we may retain your input and output data to enforce our Usage Policy, address Terms of Service or policy violations, or as required by law"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261208092501/https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation
