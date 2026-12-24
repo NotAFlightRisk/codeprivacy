@@ -318,6 +318,16 @@
   source: "Zed: We Overhauled Our Terms of Service and Privacy Policy"
   quote: "will not retain or use Customer Data for the purpose of improving or training the Service or any AI Provider products, except to the extent Customer explicitly opts-in"
 
+- date: 2026-01-29
+  tool: kilo-code
+  kind: policy
+  title: Kilo's terms stop asking before it uses your code to improve its products
+  summary: They used to say that code you uploaded was only used for your replies and then deleted, unless you opted in to more. Now uploading it gives Kilo a permanent licence to improve its products with it, and there's no opt-in.
+  url: https://kilo.ai/terms
+  source: Kilo Terms of Service
+  quote: "you grant Kilo a perpetual, irrevocable, fully-paid, royalty-free, worldwide, sublicensable, transferable right and license to use such Customer Data to provide and improve the Services and Kilo’s other products"
+  before: https://web.archive.org/web/20260117071727/https://kilo.ai/terms
+
 - date: 2025-12-18
   tool: jetbrains-ai
   kind: policy
