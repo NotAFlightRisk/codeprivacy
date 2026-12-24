@@ -29,8 +29,8 @@ gotchas:
     sources: [google-plan]
   - text: Agents hosted by OpenCode Console, such as in Slack or GitHub, are different. It stores those sessions until 30 days after the last activity.
     sources: [hosted-agents]
-  - text: Session sharing has gone. OpenCode pulled the /share feature in October 2026.
-    sources: [share-ended]
+  - text: OpenCode's paid Go plans block paid models that train on your requests until an owner or admin allows them, but they come with a free one that does, Iceman Contributor. Some models keep requests for up to 55 days.
+    sources: [go-default, go-iceman, go-gemini]
 looked:
   - https://opencode.ai/
   - https://opencode.ai/legal/privacy-policy
@@ -38,6 +38,8 @@ looked:
   - https://opencode.ai/product
   - https://opencode.ai/docs/cli/
   - https://opencode.ai/docs/config/
+  - https://opencode.ai/console/go
+  - https://opencode.ai/docs/console/go/
   - https://opencode.ai/docs/console/models/
   - https://opencode.ai/docs/console/providers/
   - https://opencode.ai/docs/network/
@@ -104,15 +106,27 @@ sources:
     quote: "We delete a session and its sandbox 30 days after its last activity"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261215222910/https://opencode.ai/legal/privacy-policy
-  share-ended:
-    url: https://github.com/anomalyco/opencode/pull/55718
-    title: "OpenCode on GitHub: pull request 55718"
-    quote: "V1 hotfix that discontinues session sharing."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261026043414/https://github.com/anomalyco/opencode/pull/55718
   product-faq:
     url: https://opencode.ai/product
     title: "OpenCode: Product"
     quote: "Your data and information is only stored when you use our free models."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224001009/https://opencode.ai/product
+  go-default:
+    url: https://opencode.ai/docs/console/go/
+    title: "OpenCode Docs: Go"
+    quote: "By default, paid endpoints that train on request data are blocked"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/
+  go-iceman:
+    url: https://opencode.ai/docs/console/go/
+    title: "OpenCode Docs: Go"
+    quote: "Free for a limited time in exchange for permission to use your prompts and completions to improve the model."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/
+  go-gemini:
+    url: https://opencode.ai/docs/console/go/
+    title: "OpenCode Docs: Go"
+    quote: "Requests are retained for up to 55 days for abuse monitoring"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/
