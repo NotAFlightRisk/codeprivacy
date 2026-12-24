@@ -1,0 +1,45 @@
+name: 📋 Correction
+description: An answer, a quote or a date is wrong
+title: '[Correction]: '
+labels: ['data']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! We'll answer within a week. If you're happy editing YAML, "edit the data" at the bottom of the tool's page is quicker.
+
+  - type: input
+    id: where
+    attributes:
+      label: Tool and plan
+      placeholder: Cursor, Teams
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what should it say?
+      placeholder: It says code is kept for 30 days, but their docs now say 7.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Where does the vendor say so?
+      description: A page on the vendor's own site. We can't use press or reviews.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: from
+    attributes:
+      label: Do you work for the vendor?
+      description: It's fine if you do. We just say so in the change log.
+      options:
+        - 'No'
+        - 'Yes'
+    validations:
+      required: true

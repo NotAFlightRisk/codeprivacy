@@ -1,0 +1,29 @@
+name: 🆕 Suggest a tool
+description: An AI coding tool we should cover
+title: '[Tool]: '
+labels: ['new-tool']
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool
+      placeholder: Example Code
+    validations:
+      required: true
+
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: pages
+    attributes:
+      label: Where does it say what it does with your code?
+      description: Links to its terms, privacy policy or docs. Leave it blank if you haven't found any.
+      placeholder: https://example.com/privacy
+    validations:
+      required: false

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this data, please cite it as below.
+type: dataset
+title: 'CodePrivacy: what AI coding tools do with your code'
+abstract: >-
+  What AI coding tools say about training on your code, how long they keep it
+  and who can opt out, plan by plan, with a dated quote for every answer.
+authors:
+  - name: NotAFlightRisk
+url: https://codeprivacy.peng.ly
+repository-code: https://github.com/NotAFlightRisk/codeprivacy
+license: CC-BY-4.0
+keywords:
+  - ai-coding-tools
+  - data-retention
+  - privacy-policy
+  - llm-training
+  - open-data
