@@ -13,61 +13,59 @@ type Issue = { number: number; title: string; body: string };
 const LABEL = 'source-check';
 
 const gh = (...args: string[]) => execFileSync('gh', args, { encoding: 'utf8' });
-const marker = (key: string) => `<!-- ${key} -->`;
 
-export function describe({ key, tool, source, watch }: Flagged) {
-  const file = `data/tools/${key.split('/')[0]}.yml`;
-  const gone = watch.what === 'gone';
+const idsOf = ({ key }: Flagged) => key.split('/');
+const pageOf = (item: Flagged) => `${idsOf(item)[0]} ${item.source.url.split('#')[0]}`;
+
+function describe(page: string, flagged: Flagged[]) {
+  const [{ tool, source }] = flagged;
+  const [id, url] = page.split(' ');
+  const marker = `<!-- ${page} -->`;
+  const quotes = flagged.flatMap((item) => [
+    item.watch.what === 'gone'
+      ? `\`${idsOf(item)[1]}\` went missing on ${item.watch.changed}:`
+      : `The text around \`${idsOf(item)[1]}\` changed on ${item.watch.changed}:`,
+    '',
+    `> ${item.source.quote}`,
+    ''
+  ]);
   return {
-    title: `[Source]: ${tool}'s ${source.title} ${gone ? 'dropped our quote' : 'changed near our quote'}`,
+    marker,
+    title: `[Source]: ${tool} - ${source.title} has changed`,
     body: [
-      marker(key),
-      gone
-        ? `This quote's no longer on [${source.title}](${source.url}), as of ${watch.changed}:`
-        : `The text around this quote on [${source.title}](${source.url}) changed on ${watch.changed}:`,
+      marker,
+      `[${source.title}](${url}) has changed since we read it on ${source.read}.`,
       '',
-      `> ${source.quote}`,
+      ...quotes,
+      'Until someone reads the page again, the site flags every row that relies on it.',
       '',
-      `We last read the page on ${source.read}. Until someone reads it again, the site flags every row that relies on it.`,
+      '1. Read the page, and check whether it still means the same thing',
+      `2. Update the quotes, the answers that use them and the \`read\` dates in \`data/tools/${id}.yml\``,
+      '3. If the policy itself changed, add it to `data/changes.yml` too',
       '',
-      `1. Read the page, and check whether it still means the same thing`,
-      `2. Update the quote, the cells that use it and the \`read\` date in \`${file}\` (source \`${key.split('/')[1]}\`)`,
-      `3. If the policy itself changed, add it to \`data/changes.yml\` too`,
-      '',
-      `This closes itself after the next check once \`read\` moves on.`
+      'This closes itself after the next check, once the `read` dates have moved on.'
     ].join('\n')
   };
 }
 
-/** One open issue per changed source, closed again once it's been re-read */
-export function syncIssues(flagged: Flagged[]) {
-  const listed = gh(
-    'issue',
-    'list',
-    '--label',
-    LABEL,
-    '--limit',
-    '500',
-    '--json',
-    'number,title,body'
-  );
-  const open: Issue[] = JSON.parse(listed);
-  const find = (key: string) => open.find(({ body }) => body.includes(marker(key)));
+/** One issue per page that's changed, however many quotes it has on it */
+export const issuesFor = (flagged: Flagged[]) =>
+  [...Map.groupBy(flagged, pageOf)].map(([page, items]) => describe(page, items));
 
-  for (const item of flagged) {
-    const { title, body } = describe(item);
-    const issue = find(item.key);
+export function syncIssues(flagged: Flagged[]) {
+  const labelled = ['--label', LABEL, '--limit', '500'];
+  const open: Issue[] = JSON.parse(gh('issue', 'list', ...labelled, '--json', 'number,title,body'));
+  const wanted = issuesFor(flagged);
+
+  for (const { marker, title, body } of wanted) {
+    const issue = open.find((issue) => issue.body.includes(marker));
     if (!issue) gh('issue', 'create', '--label', LABEL, '--title', title, '--body', body);
     else if (issue.title !== title || issue.body !== body)
       gh('issue', 'edit', String(issue.number), '--title', title, '--body', body);
   }
+
+  const done = "The site isn't flagging this one any more, so closing.";
   for (const { number, body } of open)
-    if (!flagged.some(({ key }) => body.includes(marker(key))))
-      gh(
-        'issue',
-        'close',
-        String(number),
-        '--comment',
-        "The site isn't flagging this one any more, so closing."
-      );
+    if (!wanted.some(({ marker }) => body.includes(marker)))
+      gh('issue', 'close', String(number), '--comment', done);
 }

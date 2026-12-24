@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { allows, parseRobots } from '../scripts/source/fetch.ts';
+import { issuesFor } from '../scripts/source/issues.ts';
 import { judge, locate } from '../scripts/source/page.ts';
 import { next } from '../scripts/source/status.ts';
+import { source } from './fixtures.ts';
 
 const page = (section: string, rest = '') =>
   `<h2>Training</h2><p>${section}</p><h2>Other</h2><p>${rest}</p>`;
@@ -116,6 +118,27 @@ describe('next', () => {
       hash: 'c',
       found: '2026-12-06'
     });
+  });
+});
+
+describe('issuesFor', () => {
+  const flag = (key: string, url: string, what: 'gone' | 'around') => ({
+    key,
+    tool: 'Example Code',
+    source: source({ url, quote: `the quote for ${key}` }),
+    watch: { read: '2026-12-01', changed: '2026-12-03', what }
+  });
+
+  it('opens one issue for a page, with every quote that changed on it', () => {
+    const issues = issuesFor([
+      flag('example/training', 'https://example.com/terms#training', 'gone'),
+      flag('example/opt-out', 'https://example.com/terms', 'around'),
+      flag('example/kept', 'https://example.com/privacy', 'around')
+    ]);
+    expect(issues).toHaveLength(2);
+    expect(issues[0].body).toContain('`training` went missing on 2026-12-03');
+    expect(issues[0].body).toContain('> the quote for example/opt-out');
+    expect(issues[0].body).not.toContain('example/kept');
   });
 });
 
