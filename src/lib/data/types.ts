@@ -24,6 +24,7 @@ export interface Field {
   label: string;
   question: string;
   period?: boolean;
+  partial?: Option;
   options: Record<string, Option>;
 }
 
@@ -33,6 +34,7 @@ export interface Claim {
 }
 
 export interface Cell extends Claim {
+  partial?: true;
   note?: string;
   conflict?: Claim;
 }

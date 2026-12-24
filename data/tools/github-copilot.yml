@@ -73,6 +73,7 @@ plans:
       sources: [retention-cloud, retention-ide]
     zdr:
       value: approval
+      partial: true
       note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
       sources: [zdr-approval]
   - id: enterprise
@@ -89,6 +90,7 @@ plans:
       sources: [retention-cloud, retention-ide]
     zdr:
       value: approval
+      partial: true
       note: GitHub says eligible customers can be approved for it on some Anthropic models - that covers Anthropic's copy, not what GitHub itself keeps.
       sources: [zdr-approval]
 gotchas:

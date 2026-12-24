@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildTool } from '#lib/data/build.ts';
 import { loadFields } from '#lib/data/load.ts';
-import type { Source, Watch } from '#lib/data/types.ts';
-import { answersTo } from '#lib/view.ts';
+import type { Cell, Source, Watch } from '#lib/data/types.ts';
+import { answerFor, answersTo, byId, planColumns } from '#lib/view.ts';
 import { plan, source, today, tool } from './fixtures.ts';
 
 const build = (sources: Record<string, Partial<Source>>, watched: Record<string, Watch> = {}) => {
@@ -54,6 +54,18 @@ describe('how fresh a row is', () => {
       ).plans[0].fresh.unwatched;
     expect(failing(2)).toBeUndefined();
     expect(failing(3)).toBe(today);
+  });
+});
+
+describe('answerFor', () => {
+  const kept = planColumns.find(({ id }) => id === 'kept')!;
+  const extraFor = (zdr: Cell) => answerFor(kept, plan({ zdr }), byId(loadFields()))?.extra;
+
+  it('says when zero retention only covers the model provider', () => {
+    expect(extraFor({ value: 'default' })).toBe('zero retention by default');
+    expect(extraFor({ value: 'default', partial: true })).toBe(
+      'zero retention by default (model provider only)'
+    );
   });
 });
 

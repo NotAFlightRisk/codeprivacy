@@ -27,6 +27,7 @@ plans:
       sources: [privacy-retention, xsub-deletion]
     zdr:
       value: self-serve
+      partial: true
       note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
       sources: [datause-zdr, security-anyone]
   - id: plus
@@ -50,6 +51,7 @@ plans:
       sources: [privacy-retention, xsub-deletion]
     zdr:
       value: self-serve
+      partial: true
       note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
       sources: [datause-zdr, security-anyone]
   - id: premium-super-and-ultra
@@ -73,6 +75,7 @@ plans:
       sources: [cloud-history, privacy-retention]
     zdr:
       value: self-serve
+      partial: true
       note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
       sources: [datause-zdr, security-anyone]
   - id: teams
@@ -89,6 +92,7 @@ plans:
       sources: [cloud-history, business-retention]
     zdr:
       value: default
+      partial: true
       note: Privacy Mode is on by default for teams and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
       sources: [docs-teams-default, docs-zdr-models]
   - id: enterprise
@@ -105,6 +109,7 @@ plans:
       sources: [cloud-history, cloud-cap]
     zdr:
       value: default
+      partial: true
       note: Privacy Mode is on by default for Enterprise and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
       sources: [docs-enterprise-default, docs-zdr-models]
   - id: legacy-hobby
@@ -122,6 +127,7 @@ plans:
       sources: [privacy-retention]
     zdr:
       value: self-serve
+      partial: true
       note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
       sources: [datause-zdr, security-anyone]
   - id: legacy-pro
@@ -139,6 +145,7 @@ plans:
       sources: [cloud-history, privacy-retention]
     zdr:
       value: self-serve
+      partial: true
       note: Turning on Privacy Mode brings zero retention with the model providers, which doesn't cover what Cursor keeps itself.
       sources: [datause-zdr, security-anyone]
   - id: legacy-teams
@@ -156,6 +163,7 @@ plans:
       sources: [cloud-history, msa-deletion]
     zdr:
       value: default
+      partial: true
       note: Privacy Mode is on by default for teams and brings zero retention by the provider on most models, which doesn't cover what Cursor keeps itself.
       sources: [docs-teams-default, docs-zdr-models]
 gotchas:

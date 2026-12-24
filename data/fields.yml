@@ -1,6 +1,7 @@
 # What we record for every tool. Assistants have a row per plan, clients have a route.
 # label is what the site shows, short is the wording after a comma in the grid,
 # meaning is the rule for picking it. tone only sets the colour.
+# partial is what gets added in brackets when an answer only goes so far.
 fields:
   - id: trains
     label: Trains on your code
@@ -69,6 +70,9 @@ fields:
   - id: zdr
     label: Zero retention
     question: Can you get zero data retention?
+    partial:
+      label: Model provider only
+      meaning: It only covers the company whose model you're using. The tool itself can still keep your code.
     options:
       default:
         label: On by default

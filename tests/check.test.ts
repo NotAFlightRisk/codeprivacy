@@ -25,6 +25,7 @@ const training = (given: Parameters<typeof source>[0]) => ({
   sources: { training: source(given) }
 });
 const trainsNever = { value: 'never', note: 'No.', sources: ['training'] };
+const zeroByDefault = { value: 'default', note: 'It keeps nothing.', sources: ['training'] };
 
 describe('check', () => {
   it("has nothing to say about a file that's fine", () => {
@@ -40,10 +41,15 @@ describe('check', () => {
     ['a blank with no pages read', { looked: undefined }, 'needs the pages you read'],
     ['training with no opt-out', { plans: [plan({ optout: undefined })] }, 'needs optout'],
     ['a pointless opt-out', { plans: [plan({ trains: trainsNever })] }, 'nothing to opt out of'],
+    ['zero retention that keeps things', { plans: [plan({ zdr: zeroByDefault })] }, 'keeps things'],
     ['a source that went missing', { sources: { other: source() } }, 'has no "training"'],
     ['a client with plans', { kind: 'client' }, 'a client has a route']
   ])('turns down %s', (_, given, expected) => {
     expect(problems(given).join('\n')).toContain(expected);
+  });
+
+  it('allows zero retention by default when only the model provider has it', () => {
+    expect(problems({ plans: [plan({ zdr: { ...zeroByDefault, partial: true } })] })).toEqual([]);
   });
 
   it("turns down a change for a tool we don't have, or announced somewhere else", () => {

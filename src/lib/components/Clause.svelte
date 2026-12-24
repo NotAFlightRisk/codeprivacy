@@ -24,8 +24,8 @@
     named?: boolean;
   } = $props();
 
-  const option = $derived(optionOf(field, cell.value));
-  const other = $derived(cell.conflict && optionOf(field, cell.conflict.value));
+  const option = $derived(optionOf(field, cell));
+  const other = $derived(cell.conflict && optionOf(field, cell.conflict));
 </script>
 
 <div class="clause">

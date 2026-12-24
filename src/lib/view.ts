@@ -62,13 +62,17 @@ export const planNote = ({ label, type, closed }: PlanView) => {
 export const byId = (fields: Field[]) =>
   Object.fromEntries(fields.map((field) => [field.id, field])) as Fields;
 
-/** What a value's called and means. A period like "30 days" is its own label */
-export const optionOf = (field: Field, value: string): Option =>
-  field.options[value] ?? { label: value, meaning: '' };
+/** What an answer's called and means. A period like "30 days" is its own label */
+export function optionOf(field: Field, { value, partial }: Cell): Option {
+  const option = field.options[value] ?? { label: value, meaning: '' };
+  if (!partial || !field.partial) return option;
+  const limit = ` (${field.partial.label.toLowerCase()})`;
+  return { ...option, label: option.label + limit, short: option.short && option.short + limit };
+}
 
 /** A column's answer in as few words as it takes */
 export function answerFor({ fields: ids }: Column, cells: Row['cells'], fields: Fields) {
-  const [main, extra] = ids.map((id) => cells[id] && optionOf(fields[id], cells[id].value));
+  const [main, extra] = ids.map((id) => cells[id] && optionOf(fields[id], cells[id]));
   if (!main) return;
   if (cells[ids[0]]?.conflict) return { ...main, extra: 'its pages disagree' };
   if (cells.zdr?.conflict && extra)
@@ -103,7 +107,7 @@ export function answersTo(tool: Tool, field: Field) {
   const answers = Map.groupBy(given, ({ cell: { note, ...rest } }) => JSON.stringify(rest));
   return [...answers.values()].map((group) => ({
     cell: group[0].cell,
-    option: optionOf(field, group[0].cell.value),
+    option: optionOf(field, group[0].cell),
     plans: plansOf(group),
     readings: [...Map.groupBy(group, ({ cell }) => cell.note)].map(([note, sharing]): Reading => ({
       note,
