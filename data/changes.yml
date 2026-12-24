@@ -102,6 +102,16 @@
   source: "Google Workspace Updates: Simplify and manage Google Antigravity usage for Google Workspace accounts"
   quote: "Your Workspace content is not used to train foundational Gemini models without explicit permission."
 
+- date: 2026-11-21
+  tool: warp
+  kind: policy
+  title: Warp no longer says that it never collects AI data on Business and Enterprise
+  summary: Its privacy docs used to say that no AI interactions or console data were ever collected on those plans. By 21 November that line had gone, and they say that team admins manage what's collected for service improvement. Its zero retention deals now cover supported models on every plan.
+  url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  source: "Warp docs: Privacy and data control"
+  quote: "Team admins manage content collection for service improvement in the Admin Panel."
+  before: https://web.archive.org/web/20261101152952/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+
 - date: 2026-11-09
   tool: opencode
   kind: policy
@@ -129,6 +139,16 @@
   source: "Hyper: Privacy Policy"
   quote: "If you use a Service Plan without ZDR, we may retain your prompts and outputs and use them to train and improve Charm’s own AI models"
   before: https://web.archive.org/web/20261012193412/https://hyper.charm.land/privacy
+
+- date: 2026-10-12
+  tool: warp
+  kind: policy
+  title: Warp's secret redaction is now off by default
+  summary: Its docs used to say that it was always applied, so that keys and passwords were never sent to third parties. Now you have to turn it on, and it hides what matches your own patterns.
+  url: https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+  source: "Warp docs: Privacy and data control"
+  quote: "Configurable Secret Redaction is disabled by default and masks content that matches your patterns before AI requests are sent."
+  before: https://web.archive.org/web/20260829122635/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
 
 - date: 2026-09-16
   tool: kiro
