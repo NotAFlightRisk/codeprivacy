@@ -99,13 +99,19 @@ plans:
       note: JetBrains says sharing code data is off by default for organisations, and if the company leaves it off, staff can't turn it on.
       sources: [org-admin, ide-services-override]
     retention:
-      value: none
-      note: JetBrains says neither it nor the AI provider keeps prompts, code or replies once a request is done.
-      sources: [enterprise-zdr, enterprise-feature]
+      value: not-stated
+      note: JetBrains' contract lets it or the AI provider store what you send for a "limited period", though its support pages say nothing's kept once a request is done.
+      sources: [enterprise-contract]
+      conflict:
+        value: none
+        sources: [enterprise-zdr]
     zdr:
-      value: default
-      note: JetBrains lists zero data retention as part of this plan, and says it covers the AI provider as well as itself.
-      sources: [enterprise-zdr, enterprise-feature]
+      value: no-offer
+      note: JetBrains lists zero data retention as part of this plan, but the contract doesn't promise it and lets prompts be stored for a "limited period".
+      sources: [enterprise-contract]
+      conflict:
+        value: default
+        sources: [enterprise-zdr, enterprise-feature]
 gotchas:
   - text: The default follows your IDE licence rather than your AI plan, and only the free non-commercial licence starts with sharing on.
     sources: [all-but-nc]
@@ -123,6 +129,8 @@ looked:
   - https://www.jetbrains.com/help/air/plans-and-pricing.html
   - https://www.jetbrains.com/ide-services/ai-enterprise/
   - https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-platform/
+  - https://www.jetbrains.com/legal/docs/ides_cloud/license-special/
+  - https://www.jetbrains.com/legal/docs/ides/license-special/
   - https://www.jetbrains.com/legal/docs/terms/product_data_collection/
   - https://www.jetbrains.com/legal/docs/terms/product_data_collection_faq/
   - https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-providers/
@@ -256,3 +264,9 @@ sources:
     quote: "Air archived the task after 24 hours of inactivity. You can still open the task to view its chat history"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224110839/https://www.jetbrains.com/help/air/tasks.html
+  enterprise-contract:
+    url: https://www.jetbrains.com/legal/docs/ides_cloud/license-special/
+    title: "JetBrains: IDE Services (Cloud) Special Terms"
+    quote: "to prevent the violation of applicable acceptable use policies and may also be stored and used for a limited period"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261013152155/https://www.jetbrains.com/legal/docs/ides_cloud/license-special/
