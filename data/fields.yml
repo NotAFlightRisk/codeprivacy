@@ -1,0 +1,154 @@
+# What we record for every tool. Assistants have a row per plan, clients have a route.
+# label is what the site shows, short is the wording after a comma in the grid,
+# meaning is the rule for picking it. tone only sets the colour.
+fields:
+  - id: trains
+    label: Trains on your code
+    question: Does it train models on your code by default?
+    options:
+      default-on:
+        label: Trains
+        tone: trains
+        meaning: The vendor states it uses your code or prompts to train models, unless someone opts out.
+      opt-in:
+        label: Only if you opt in
+        tone: choice
+        meaning: The vendor states it won't train on them unless you choose to share them.
+      never:
+        label: Doesn't train
+        tone: clear
+        meaning: The vendor states it doesn't train on them on this plan.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the vendor's pages and they don't say.
+
+  - id: optout
+    label: Who can opt out
+    question: Who can switch training off?
+    options:
+      you:
+        label: You
+        meaning: Anyone on the plan can turn it off for themselves.
+      admin:
+        label: Only an admin
+        meaning: It's an account-wide setting, so whoever runs the account has to turn it off.
+      nobody:
+        label: Nobody
+        meaning: The vendor gives no way to turn it off on this plan.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the vendor's pages and they don't say.
+
+  - id: retention
+    label: Kept for
+    question: How long are your code and prompts kept by default?
+    period: true
+    options:
+      none:
+        label: Not kept
+        meaning: The vendor states nothing's kept once you've had your reply.
+      until-deleted:
+        label: Until you delete it
+        meaning: It stays until you, or whoever runs the account, delete it.
+      account:
+        label: While you have an account
+        meaning: The vendor says it stays for as long as you're a customer.
+      as-needed:
+        label: No set limit
+        meaning: The vendor gives no time limit, or only says it's kept for as long as it's needed.
+      admin-set:
+        label: An admin decides
+        meaning: Whoever runs the account picks how long.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the vendor's pages and they don't say.
+
+  - id: zdr
+    label: Zero retention
+    question: Can you get zero data retention?
+    options:
+      default:
+        label: On by default
+        short: zero retention by default
+        meaning: The vendor states nothing's kept after the reply, without you asking.
+      self-serve:
+        label: Switch it on yourself
+        short: zero retention if you switch it on
+        meaning: You or your admin can turn it on without asking the vendor.
+      approval:
+        label: By approval
+        short: zero retention by approval
+        meaning: You ask, and the vendor decides.
+      contract:
+        label: In a contract
+        short: zero retention by contract
+        meaning: It's only offered as part of a sales contract.
+      no-offer:
+        label: No public offer found
+        short: no zero retention offer found
+        tone: unknown
+        meaning: We read the vendor's privacy, security and trust pages, and none of them offers it. That's not the same as the vendor saying no.
+      never:
+        label: Vendor says no
+        short: no zero retention option
+        meaning: The vendor states it isn't available on this plan.
+
+  - id: path
+    label: Where your code goes
+    question: Does your code go straight to the provider whose key you use?
+    options:
+      direct:
+        label: Straight to your provider
+        meaning: Requests go from your machine to the provider you picked.
+      relay:
+        label: Through its servers
+        meaning: Requests go through the client company's servers first.
+      both:
+        label: Depends on your set-up
+        meaning: It goes straight there or through the client company's servers, depending on what you use.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the client's pages and they don't say.
+
+  - id: keeps
+    label: What the client keeps
+    question: What does the client's own company keep?
+    options:
+      nothing:
+        label: Nothing
+        meaning: The company behind the client states it doesn't get your code or prompts.
+      local:
+        label: Only on your machine
+        meaning: Your history's saved on your own disk, not on the company's servers.
+      some:
+        label: Some of it
+        meaning: The company behind the client keeps some of your code or prompts.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the client's pages and they don't say.
+
+  - id: telemetry
+    label: Usage data
+    question: Does it send usage data home?
+    options:
+      none:
+        label: None
+        meaning: The client states it sends none.
+      opt-in:
+        label: Off until you turn it on
+        meaning: It only sends usage data once you've agreed to it.
+      opt-out:
+        label: On until you turn it off
+        meaning: It sends usage data by default, and you can switch it off.
+      always:
+        label: Can't be turned off
+        meaning: It sends usage data, and the client gives no way to stop it.
+      not-stated:
+        label: Not stated
+        tone: unknown
+        meaning: We read the client's pages and they don't say.
