@@ -2,6 +2,15 @@
 # .github/CONTRIBUTING.md
 
 - date: 2026-12-24
+  tool: github-copilot
+  kind: correction
+  title: Most models in Copilot come with zero retention
+  summary: We had Business and Enterprise down as needing approval, and nothing for Pro, Pro+ and Max. GitHub says that most models already come with it though, and you only need approval for three of the Claude ones.
+  url: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+  source: "GitHub Docs: Hosting of models for GitHub Copilot"
+  quote: "Other Claude models, except for Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6, continue to operate under ZDR."
+
+- date: 2026-12-24
   tool: windsurf
   kind: correction
   title: Devin Enterprise has zero retention with its model providers by default
