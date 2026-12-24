@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: CodeRabbit
+vendor: CodeRabbit
+kind: assistant
+site: https://www.coderabbit.ai/
+domains: [coderabbit.ai]
+plans:
+  - id: open-source
+    label: Open source projects
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: CodeRabbit's privacy policy says it uses open-source projects to train its systems, though its terms say it doesn't train on customers' code.
+      sources: [oss-trains]
+      conflict:
+        value: never
+        sources: [terms-never-trains]
+    optout: { value: not-stated }
+    retention:
+      value: as-needed
+      note: CodeRabbit says it may store review results, relevant code, learnings and embeddings, and that its Knowledge Base data has no retention period.
+      sources: [policy-stores, kb-no-period]
+    zdr:
+      value: default
+      partial: true
+      note: CodeRabbit's terms say it has a zero data retention policy with each AI model provider. That doesn't cover what CodeRabbit stores itself.
+      sources: [terms-zdr]
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: never
+      note: CodeRabbit's terms say it doesn't train on customers' code, but its privacy policy leaves open-source projects out of that promise.
+      sources: [terms-never-trains]
+      conflict:
+        value: default-on
+        sources: [oss-trains]
+    retention:
+      value: as-needed
+      note: CodeRabbit says it may store review results, relevant code, learnings and embeddings, and that its Knowledge Base data has no retention period.
+      sources: [policy-stores, kb-no-period]
+    zdr:
+      value: default
+      partial: true
+      note: CodeRabbit's terms say it has a zero data retention policy with each AI model provider. That doesn't cover what CodeRabbit stores itself.
+      sources: [terms-zdr]
+  - id: essentials-advanced
+    label: Essentials and Advanced
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: CodeRabbit's terms say it doesn't train on customers' code, but its privacy policy leaves open-source projects out of that promise.
+      sources: [terms-never-trains]
+      conflict:
+        value: default-on
+        sources: [oss-trains]
+    retention:
+      value: as-needed
+      note: CodeRabbit says it may store review results, relevant code, learnings and embeddings, and that its Knowledge Base data has no retention period.
+      sources: [policy-stores, kb-no-period]
+    zdr:
+      value: default
+      partial: true
+      note: CodeRabbit's terms say it has a zero data retention policy with each AI model provider. That doesn't cover what CodeRabbit stores itself.
+      sources: [terms-zdr]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: CodeRabbit's enterprise agreement says it doesn't train on customers' code, but its privacy policy leaves open-source projects out of that promise.
+      sources: [msa-never-trains]
+      conflict:
+        value: default-on
+        sources: [oss-trains]
+    retention:
+      value: as-needed
+      note: CodeRabbit says it may store review results, relevant code, learnings and embeddings, and that its Knowledge Base data has no retention period.
+      sources: [policy-stores, kb-no-period]
+    zdr:
+      value: default
+      partial: true
+      note: CodeRabbit's enterprise agreement says AI model providers handle your data under zero data retention policies. That doesn't cover what CodeRabbit stores itself.
+      sources: [msa-zdr]
+gotchas:
+  - text: CodeRabbit counts any public repo as open source, and its privacy policy doesn't limit training to the ones on its free offer.
+    sources: [oss-definition, oss-trains]
+  - text: CodeRabbit says it no longer accepts new opt-outs from Knowledge Base storage, though its privacy policy still says customers can opt out.
+    sources: [opt-out-closed, policy-opt-out]
+  - text: If you self-host on Enterprise, the zero retention promise doesn't apply, and training is down to the AI provider you connect.
+    sources: [self-host-zdr, self-host-training]
+  - text: The terms let CodeRabbit use its output, such as suggested fixes for your code, to improve its services. They don't say whether that includes models.
+    sources: [terms-output, msa-output]
+  - text: CodeRabbit's trust centre says it stores source code. Its FAQ says code isn't kept after a review except in a cache, which the privacy policy says expires within seven days.
+    sources: [trust-stores-code, faq-not-retained, cache-seven-days]
+looked:
+  - https://www.coderabbit.ai/pricing
+  - https://www.coderabbit.ai/legal
+  - https://www.coderabbit.ai/legal/terms-of-service
+  - https://www.coderabbit.ai/legal/msa
+  - https://www.coderabbit.ai/legal/self-hosted
+  - https://www.coderabbit.ai/legal/dpa
+  - https://www.coderabbit.ai/privacy-policy
+  - https://www.coderabbit.ai/faq
+  - https://www.coderabbit.ai/secure
+  - https://www.coderabbit.ai/enterprise
+  - https://www.coderabbit.ai/oss
+  - https://www.coderabbit.ai/ide
+  - https://www.coderabbit.ai/cli
+  - https://trust.coderabbit.ai/
+  - https://trust.coderabbit.ai/faq
+  - https://docs.coderabbit.ai/management/plans
+  - https://docs.coderabbit.ai/faq
+  - https://docs.coderabbit.ai/knowledge-base
+  - https://docs.coderabbit.ai/knowledge-base/learnings
+  - https://docs.coderabbit.ai/reference/caching
+  - https://docs.coderabbit.ai/reference/configuration
+  - https://docs.coderabbit.ai/ide/privacy
+  - https://docs.coderabbit.ai/cli
+  - https://docs.coderabbit.ai/changelog
+sources:
+  terms-never-trains:
+    url: https://www.coderabbit.ai/legal/terms-of-service
+    title: CodeRabbit Terms of Service
+    quote: "Neither CodeRabbit nor its Third-Party AI Model Providers use Customer's code to train any AI models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261213115616/https://www.coderabbit.ai/legal/terms-of-service
+  msa-never-trains:
+    url: https://www.coderabbit.ai/legal/msa
+    title: CodeRabbit Master Services Agreement
+    quote: "Neither CodeRabbit nor its Third-Party AI Model Providers use Customer's code to train any AI models."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207200312/https://www.coderabbit.ai/legal/msa
+  oss-trains:
+    url: https://www.coderabbit.ai/privacy-policy
+    title: CodeRabbit Privacy Policy
+    quote: "The above representation does not apply to open-source projects (OSS). We use OSS to train our systems."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222085840/https://www.coderabbit.ai/privacy-policy
+  kb-no-period:
+    url: https://docs.coderabbit.ai/knowledge-base
+    title: CodeRabbit docs, Knowledge Base overview
+    quote: "Knowledge Base data has no retention period."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224150931/https://docs.coderabbit.ai/knowledge-base
+  cache-seven-days:
+    url: https://www.coderabbit.ai/privacy-policy
+    title: CodeRabbit Privacy Policy
+    quote: "Reusable review caches expire within seven days and can be disabled."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222085840/https://www.coderabbit.ai/privacy-policy
+  terms-zdr:
+    url: https://www.coderabbit.ai/legal/terms-of-service
+    title: CodeRabbit Terms of Service
+    quote: "CodeRabbit has a zero data retention policy with each Third-Party AI Model Provider."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261213115616/https://www.coderabbit.ai/legal/terms-of-service
+  msa-zdr:
+    url: https://www.coderabbit.ai/legal/msa
+    title: CodeRabbit Master Services Agreement
+    quote: "Customer Data shared with OpenAI, Anthropic, and other Third-Party AI Model Providers is processed under such Third-Party AI Model Provider’s zero data retention policy."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207200312/https://www.coderabbit.ai/legal/msa
+  opt-out-closed:
+    url: https://docs.coderabbit.ai/reference/configuration
+    title: CodeRabbit docs, Configuration V2 reference
+    quote: "On CodeRabbit Cloud, new opt-outs are no longer accepted, but an existing one stays in effect until you remove it."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224151359/https://docs.coderabbit.ai/reference/configuration
+  policy-opt-out:
+    url: https://www.coderabbit.ai/privacy-policy
+    title: CodeRabbit Privacy Policy
+    quote: "Customers can also opt out of Knowledge Base features."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222085840/https://www.coderabbit.ai/privacy-policy
+  self-host-zdr:
+    url: https://www.coderabbit.ai/legal/self-hosted
+    title: CodeRabbit Self-Hosted Addendum
+    quote: "The representation in Section 3.3 of the Agreement regarding zero-data-retention policies of Third-Party AI Model Providers does not apply to the Self-Hosted Software"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261112184709/https://www.coderabbit.ai/legal/self-hosted
+  self-host-training:
+    url: https://www.coderabbit.ai/legal/self-hosted
+    title: CodeRabbit Self-Hosted Addendum
+    quote: "the data-retention and model-training practices applicable to Customer Data are those of the Third-Party AI Model Provider selected and configured by Customer"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261112184709/https://www.coderabbit.ai/legal/self-hosted
+  terms-output:
+    url: https://www.coderabbit.ai/legal/terms-of-service
+    title: CodeRabbit Terms of Service
+    quote: "Customer agrees that CodeRabbit may use Aggregated Data and Output to (a) provide, maintain, protect and improve the Services or operate its business"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261213115616/https://www.coderabbit.ai/legal/terms-of-service
+  msa-output:
+    url: https://www.coderabbit.ai/legal/msa
+    title: CodeRabbit Master Services Agreement
+    quote: "Customer agrees that CodeRabbit may use Aggregated Data and Output to (a) provide, maintain, protect and improve the Services or operate its business"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261207200312/https://www.coderabbit.ai/legal/msa
+  oss-definition:
+    url: https://www.coderabbit.ai/oss
+    title: CodeRabbit for Open Source
+    quote: "if anyone can read your repository’s code, it’s open source"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261211152129/https://www.coderabbit.ai/oss
+  policy-stores:
+    url: https://www.coderabbit.ai/privacy-policy
+    title: CodeRabbit Privacy Policy
+    quote: "CodeRabbit stores information needed to provide code reviews. Depending on the features used, this may include review results, relevant code context, Knowledge Base learnings, and embeddings"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261222085840/https://www.coderabbit.ai/privacy-policy
+  trust-stores-code:
+    url: https://trust.coderabbit.ai/faq
+    title: CodeRabbit Trust Center, FAQ
+    quote: "Yes, CodeRabbit stores source code, Knowledge Base learnings, embeddings, and review results, depending on the features used."
+    read: 2026-12-24
+    by_hand: true
+  faq-not-retained:
+    url: https://www.coderabbit.ai/faq
+    title: CodeRabbit FAQ
+    quote: "CodeRabbit does not retain your source code after a review completes, except when review caching is enabled to speed up future reviews."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261206225852/https://www.coderabbit.ai/faq
