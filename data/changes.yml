@@ -299,6 +299,16 @@
   source: "GitHub Blog: Updates to GitHub Copilot interaction data usage policy"
   quote: "inputs, outputs, code snippets, and associated context—from Copilot Free, Pro, and Pro+ users will be used to train and improve our AI models unless they opt out"
 
+- date: 2026-04-12
+  tool: trae
+  kind: policy
+  title: Trae's Privacy mode page no longer says that your chats aren't stored
+  summary: It used to say that Trae wouldn't store or use your chats with the mode on. By 12 April it only said that it wouldn't use them, though the settings page still has the old wording. With the mode off, the replies you get can now be used for training as well.
+  url: https://docs.trae.ai/ide/privacy-mode
+  source: "TRAE docs: Privacy mode"
+  quote: "When Privacy mode is enabled, TRAE will not use any of your chat interactions, including related code snippets and AI-generated outputs, for the above-mentioned purposes."
+  before: https://web.archive.org/web/20260216234614/https://docs.trae.ai/ide/privacy-mode
+
 - date: 2026-04-01
   tool: factory
   kind: policy

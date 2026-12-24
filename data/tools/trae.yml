@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Trae
+vendor: Trae
+kind: assistant
+site: https://www.trae.ai/
+domains: [trae.ai, byteplus.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Trae's terms let it train its own and its affiliates' models on your content, and its docs say that covers chats and related code snippets.
+      sources: [tos-training, docs-training]
+    optout:
+      value: you
+      note: Trae says Privacy mode, in your account settings, stops it using your chats for model training, but only while you're logged in.
+      sources: [docs-optout, docs-logged-in]
+    retention:
+      value: account
+      note: Trae's privacy policy says it generally keeps prompts and uploads for as long as you have an account, and doesn't say Privacy mode shortens that.
+      sources: [policy-retention, policy-content]
+    zdr:
+      value: no-offer
+      note: Trae's settings page says Privacy mode won't store your chats for analysis or training, but we found no zero retention offer for these plans.
+      sources: [settings-no-store]
+  - id: lite-pro-ultra
+    label: Lite, Pro, Pro+ and Ultra
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Trae's terms let it train its own and its affiliates' models on your content, and its docs say that covers chats and related code snippets.
+      sources: [tos-training, docs-training]
+    optout:
+      value: you
+      note: Trae says Privacy mode, in your account settings, stops it using your chats for model training, but only while you're logged in.
+      sources: [docs-optout, docs-logged-in]
+    retention:
+      value: account
+      note: Trae's privacy policy says it generally keeps prompts and uploads for as long as you have an account, and doesn't say Privacy mode shortens that.
+      sources: [policy-retention, policy-content]
+    zdr:
+      value: no-offer
+      note: Trae's settings page says Privacy mode won't store your chats for analysis or training, but we found no zero retention offer for these plans.
+      sources: [settings-no-store]
+  - id: enterprise
+    label: TRAE Enterprise (Teams)
+    type: enterprise
+    price: paid
+    trains:
+      value: opt-in
+      note: Its contract, which is with BytePlus, rules out training foundation models on your data unless you separately agree. Trae's docs say it doesn't train on your code.
+      sources: [contract-training]
+      conflict:
+        value: never
+        sources: [enterprise-no-storage, enterprise-page-training]
+    retention:
+      value: account
+      note: Its contract says your data's deleted 48 months after the service ends, unless you ask sooner. Trae's docs say that it doesn't store your data.
+      sources: [contract-deletion, enterprise-48-months]
+      conflict:
+        value: none
+        sources: [enterprise-no-storage, enterprise-page-zero]
+    zdr:
+      value: no-offer
+      note: Trae's Enterprise page lists zero retention, but the contract doesn't promise it, and lets BytePlus keep your data until 48 months after the service ends.
+      sources: [contract-deletion]
+      conflict:
+        value: default
+        sources: [enterprise-page-zero, enterprise-no-storage]
+gotchas:
+  - text: Trae says that on the web, or in a cloud task, your codebase is stored on its servers until you delete the session.
+    sources: [tos-cloud, docs-cloud-sessions]
+  - text: Trae's docs say codebase files are never used for training. Its terms are looser, and let it use them for the same purposes as your other content, which include training.
+    sources: [docs-codebase, tos-codebase, tos-training]
+  - text: US users are on separate terms with the same training clause. The US privacy policy sets no time limit on how long your prompts are kept.
+    sources: [tos-us, us-tos-training, us-policy-retention]
+  - text: When you use another company's model, plugin or API through Trae, its terms say your data is handled under that company's terms.
+    sources: [tos-third-party]
+  - text: A Trae blog post from August 2025 says it still collects some telemetry in Privacy mode, for basic functionality and performance monitoring.
+    sources: [blog-telemetry]
+looked:
+  - https://www.trae.ai/pricing
+  - https://www.trae.ai/terms-of-service
+  - https://www.trae.ai/privacy-policy
+  - https://www.trae.ai/enterprise
+  - https://www.trae.ai/ide
+  - https://www.trae.ai/blog/product_thought_0819
+  - https://docs.trae.ai/ide/privacy-mode
+  - https://docs.trae.ai/ide/ide-settings-overview
+  - https://docs.trae.ai/ide/data-storage-policy-for-remote-agents
+  - https://docs.trae.ai/ide/codebase-indexing
+  - https://docs.trae.ai/ide/models
+  - https://docs.trae.ai/ide/new-plans-and-billing
+  - https://docs.trae.ai/ide/plans-and-billing-faqs
+  - https://docs.trae.ai/ide/traework-to-traecode-data-migration
+  - https://docs.trae.ai/solo/privacy-mode
+  - https://docs.trae.ai/solo/data-storage-policy-for-remote-agents
+  - https://docs.trae.ai/enterprise/trae-enterprise-overview
+  - https://docs.trae.ai/enterprise/trae-enterprise-plan
+  - https://docs.trae.ai/enterprise/billing-overview
+  - https://docs.trae.ai/enterprise/manage-subscription
+  - https://docs.trae.ai/enterprise/general-settings
+  - https://docs.trae.ai/enterprise/model-settings
+  - https://docs.trae.ai/enterprise/enterprise-docs
+  - https://docs.trae.ai/enterprise/trae-enterprise-terms-of-service
+  - https://docs.byteplus.com/en/docs/legal/AI-Services-terms
+  - https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms
+sources:
+  tos-training:
+    url: https://www.trae.ai/terms-of-service
+    title: TRAE Terms of Service
+    quote: "We may use Your Content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, train our and our affiliates' models"
+    read: 2026-12-24
+    by_hand: true
+  docs-training:
+    url: https://docs.trae.ai/ide/privacy-mode
+    title: "TRAE docs: Privacy mode"
+    quote: "your information like your chat interactions, including related code snippets and AI-generated outputs, may be used for analytics, product improvement, and model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215125821/https://docs.trae.ai/ide/privacy-mode
+  docs-optout:
+    url: https://docs.trae.ai/ide/privacy-mode
+    title: "TRAE docs: Privacy mode"
+    quote: "When Privacy mode is enabled, TRAE will not use any of your chat interactions, including related code snippets and AI-generated outputs, for the above-mentioned purposes."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215125821/https://docs.trae.ai/ide/privacy-mode
+  docs-logged-in:
+    url: https://docs.trae.ai/ide/privacy-mode
+    title: "TRAE docs: Privacy mode"
+    quote: "Privacy mode is only effective when your TRAE account is logged in. Once logged out, Privacy mode is no longer active."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215125821/https://docs.trae.ai/ide/privacy-mode
+  policy-retention:
+    url: https://www.trae.ai/privacy-policy
+    title: Trae Privacy Policy
+    quote: "we generally retain your Account Information and User Content for as long as you have an account."
+    read: 2026-12-24
+    by_hand: true
+  policy-content:
+    url: https://www.trae.ai/privacy-policy
+    title: Trae Privacy Policy
+    quote: "any information (including your prompts and any text/code and file uploads; interactions on our discussion forums) that you choose to input into, or generate on, the Platform"
+    read: 2026-12-24
+    by_hand: true
+  settings-no-store:
+    url: https://docs.trae.ai/ide/ide-settings-overview
+    title: "TRAE docs: IDE settings overview"
+    quote: "When enabled, TRAE will not store or use any of your chat interactions (including related code snippets) for analysis, product improvement, or model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261028030559/https://docs.trae.ai/ide/ide-settings-overview
+  enterprise-no-storage:
+    url: https://docs.trae.ai/enterprise/general-settings
+    title: "TRAE Enterprise docs: General settings overview"
+    quote: "TRAE Enterprise does not store the data of your enterprise and does not use the code of your enterprise for model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145802/https://docs.trae.ai/enterprise/general-settings
+  enterprise-page-training:
+    url: https://www.trae.ai/enterprise
+    title: TRAE Enterprise
+    quote: "Your code is never used to train models. No logs retained."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261128202403/https://www.trae.ai/enterprise
+  enterprise-page-zero:
+    url: https://www.trae.ai/enterprise
+    title: TRAE Enterprise
+    quote: "Code is encrypted in transit and never stored on our servers."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261128202403/https://www.trae.ai/enterprise
+  enterprise-48-months:
+    url: https://docs.trae.ai/enterprise/billing-overview
+    title: "TRAE Enterprise docs: Subscription and billing overview"
+    quote: "member accounts and related data will be retained for 48 months."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224145941/https://docs.trae.ai/enterprise/billing-overview
+  tos-cloud:
+    url: https://www.trae.ai/terms-of-service
+    title: TRAE Terms of Service
+    quote: "your codebase will be transmitted to and stored on our servers to ensure the stable operation of the Services and cloud-based tasks."
+    read: 2026-12-24
+    by_hand: true
+  docs-cloud-sessions:
+    url: https://docs.trae.ai/ide/data-storage-policy-for-remote-agents
+    title: "TRAE docs: Data storage policy for cloud agents"
+    quote: "If you do not proactively delete the cloud session, the system will retain the following data in the cloud."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261224150013/https://docs.trae.ai/ide/data-storage-policy-for-remote-agents
+  docs-codebase:
+    url: https://docs.trae.ai/ide/privacy-mode
+    title: "TRAE docs: Privacy mode"
+    quote: "Regardless of your Privacy mode setting, TRAE will not use your codebase files for analytics, product improvement, or model training."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261215125821/https://docs.trae.ai/ide/privacy-mode
+  tos-codebase:
+    url: https://www.trae.ai/terms-of-service
+    title: TRAE Terms of Service
+    quote: "nor do we use your codebase for any purposes other than the creation of these functional indexes or for the purposes described in the paragraph above."
+    read: 2026-12-24
+    by_hand: true
+  tos-us:
+    url: https://www.trae.ai/terms-of-service
+    title: TRAE Terms of Service
+    quote: "your use of the Platform is governed by the TRAE US Terms of Service instead of these Terms."
+    read: 2026-12-24
+    by_hand: true
+  us-tos-training:
+    url: https://www.trae.ai/terms-of-service
+    title: Trae Terms of Service, the version US visitors get
+    quote: "We may use Your Content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, train our and our affiliates models"
+    read: 2026-12-24
+    by_hand: true
+  us-policy-retention:
+    url: https://www.trae.ai/privacy-policy
+    title: Trae US Privacy Policy, the version US visitors get
+    quote: "We retain information for as long as necessary to provide the Platform and for the other purposes set out in this Privacy Policy."
+    read: 2026-12-24
+    by_hand: true
+  tos-third-party:
+    url: https://www.trae.ai/terms-of-service
+    title: TRAE Terms of Service
+    quote: "To the extent your use of the Services accesses third party LLMs, Plugins, or APIs, your data will be processed according to the third parties' terms."
+    read: 2026-12-24
+    by_hand: true
+  blog-telemetry:
+    url: https://www.trae.ai/blog/product_thought_0819
+    title: "TRAE blog: Understanding TRAE's Data Practices"
+    quote: "When Privacy Mode is enabled, certain telemetry data will be collected for basic functionality and performance monitoring"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261214052916/https://www.trae.ai/blog/product_thought_0819
+  contract-training:
+    url: https://docs.byteplus.com/en/docs/legal/AI-Services-terms
+    title: "BytePlus General Terms for AI Services"
+    quote: "where you otherwise separately consent or agree in writing, BytePlus will not use your Customer Data to train the foundation models underlying the AI Services"
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124171650/https://docs.byteplus.com/en/docs/legal/AI-Services-terms
+  contract-deletion:
+    url: https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms
+    title: "BytePlus Service Specific Terms: TRAE Enterprise"
+    quote: "Unless otherwise instructed by Customer in writing, Customer Data will by default be deleted 48 months after the termination of Services."
+    read: 2026-12-24
+    archive: https://web.archive.org/web/20261124130829/https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms
