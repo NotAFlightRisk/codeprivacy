@@ -110,7 +110,7 @@ sources:
     url: https://opencode.ai/product
     title: "OpenCode: Product"
     quote: "Your data and information is only stored when you use our free models."
-    read: 2026-12-24
+    read: 2026-12-25
     archive: https://web.archive.org/web/20261224001009/https://opencode.ai/product
   go-default:
     url: https://opencode.ai/docs/console/go/
