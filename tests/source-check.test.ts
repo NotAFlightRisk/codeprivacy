@@ -36,6 +36,8 @@ describe('locate', () => {
     expect(hash(page(`Updated: 3 days ago ${quote}`))).toBe(before);
     const stamped = (day: number) => hash(page(`Last updated December ${day}, 2026. ${quote}`));
     expect(stamped(18)).toBe(stamped(23));
+    const status = (now: string) => hash(`<p>${quote}</p><footer>Status: ${now}</footer>`);
+    expect(status('Normal')).toBe(status('Degraded'));
   });
 });
 

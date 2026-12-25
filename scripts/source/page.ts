@@ -9,7 +9,7 @@ const AROUND = 1500;
 // less text than this is a bot check, or a page that's all JavaScript
 const BARE = 500;
 const removed = [404, 410];
-const skipped = new Set(['script', 'style', 'noscript', 'template', 'svg']);
+const skipped = new Set(['script', 'style', 'noscript', 'template', 'svg', 'footer']);
 // "Last updated 3 days ago" or on a date, which moves when the words around it don't
 const ago = /(over |about )?(an? |\d+ )?(minute|hour|day|week|month|year)s? ago/;
 const dated = /[a-z]+ \d{1,2}, \d{4}|\d{1,2} [a-z]+ \d{4}|\d{4}-\d\d-\d\d/;
