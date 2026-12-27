@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Zencoder
+vendor: Zencoder
+kind: assistant
+site: https://zencoder.ai/
+domains: [zencoder.ai, forgood.ai]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Zencoder's terms let it train AI models on what you send from a free account. Its docs say your code is never used for that.
+      sources: [terms-free, terms-free-training]
+      conflict:
+        value: never
+        sources: [docs-no-training, home-storage]
+    optout:
+      value: nobody
+      note: Zencoder's terms make this part of the deal for free access, and only ask for your consent on trial and paid accounts.
+      sources: [terms-free-price, terms-consent-scope]
+    retention:
+      value: not-stated
+      note: Zencoder's docs say that code isn't kept after a session, and that chats follow your organisation's settings, but not how long that is.
+      sources: [docs-chats, docs-code]
+    zdr:
+      value: no-offer
+      note: Zencoder advertises zero code storage, but its terms say that model providers may keep what you send for limited periods.
+      sources: [terms-providers, home-storage]
+  - id: pro
+    label: Pro
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: Zencoder's terms say it needs your further consent to train AI models on what you send. Its docs say it never does.
+      sources: [terms-paid, terms-consent]
+    retention:
+      value: not-stated
+      note: Zencoder's docs say that code isn't kept after a session, and that chats follow your organisation's settings, but not how long that is.
+      sources: [docs-chats, docs-code]
+    zdr:
+      value: no-offer
+      note: Zencoder advertises zero code storage, but its terms say that model providers may keep what you send for limited periods.
+      sources: [terms-providers, home-storage]
+  - id: pro-plus-max
+    label: Pro Plus and Pro Max
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Zencoder's terms say it needs your further consent to train AI models on what you send. Its docs say it never does.
+      sources: [terms-paid, terms-consent]
+    retention:
+      value: not-stated
+      note: Zencoder's docs say that code isn't kept after a session, and that chats follow your organisation's settings, but not how long that is.
+      sources: [docs-chats, docs-code]
+    zdr:
+      value: no-offer
+      note: Zencoder advertises zero code storage, but its terms say that model providers may keep what you send for limited periods.
+      sources: [terms-providers, home-storage]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Zencoder's terms for enterprise pilots only allow training with your further consent. Its main Enterprise contract isn't published, and its website says it doesn't train.
+      sources: [pilot-consent, enterprise-no-training]
+    retention:
+      value: admin-set
+      note: Zencoder lists configurable retention as an enterprise control, and says chats follow your organisation's settings. One of its guides says nothing's stored at all.
+      sources: [docs-retention, docs-chats]
+      conflict:
+        value: none
+        sources: [guide-discarded]
+    zdr:
+      value: no-offer
+      note: Zencoder advertises zero code storage, but its terms say that model providers may keep what you send for limited periods.
+      sources: [terms-providers, home-storage]
+gotchas:
+  - text: Cancel a paid plan or let a trial run out and you can end up on a free account. The terms allow training on anything you send from then on.
+    sources: [terms-account-type, docs-cancel]
+  - text: Its desktop app, Zenflow, has its own terms, with nothing in them about training. They say your code and prompts stay on your device, apart from what goes to the AI provider.
+    sources: [zenflow-local]
+  - text: On free and paid plans alike, the terms let Zencoder use what you send to improve its service, which includes benchmarking its models.
+    sources: [terms-improve]
+  - text: One of its guides says the terms and privacy policy rule out training. The terms allow it on free accounts, and the privacy policy says it doesn't cover the coding agent.
+    sources: [guide-contract, privacy-scope]
+  - text: The terms for enterprise pilots say your content generally isn't kept after a session, but Zencoder can keep embeddings made from it, and brief logs with excerpts.
+    sources: [pilot-session, pilot-keeps]
+looked:
+  - https://zencoder.ai/
+  - https://zencoder.ai/pricing
+  - https://zencoder.ai/pricing/comparison-table
+  - https://zencoder.ai/enterprise
+  - https://zencoder.ai/zenflow
+  - https://zencoder.ai/legal/terms-of-service
+  - https://zencoder.ai/legal/terms-of-service-zenflow
+  - https://zencoder.ai/legal/enterprise-zpilot
+  - https://zencoder.ai/legal/terms-of-service-eula
+  - https://zencoder.ai/legal/enterprise-zinfosec
+  - https://zencoder.ai/legal/list-of-subprocessors
+  - https://zencoder.ai/legal/privacy-policy
+  - https://zencoder.ai/legal/acceptable-use-policy
+  - https://trust.forgood.ai/controls
+  - https://trust.forgood.ai/faq
+  - https://trust.forgood.ai/resources
+  - https://trust.forgood.ai/subprocessors
+  - https://docs.zencoder.ai/features/security
+  - https://docs.zencoder.ai/faq/privacy
+  - https://docs.zencoder.ai/faq/pricing
+  - https://docs.zencoder.ai/features/models
+  - https://docs.zencoder.ai/features/private-deployments
+  - https://docs.zencoder.ai/features/custom-models-configuration
+  - https://docs.zencoder.ai/admin/privacy-security
+  - https://docs.zencoder.ai/zenflow/settings
+  - https://docs.zencoder.ai/learn/enterprise-best-practices/enterprise-security-compliance-deployment
+sources:
+  terms-free:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "If You access the Services through a Free Account, including after expiration or non-conversion of a Trial Account, You grant Us a non-exclusive, transferable, sublicensable, royalty-free license"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-free-training:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "(c) fine-tune or train AI models to function more effectively"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-free-price:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "For Free Accounts, You acknowledge that the rights granted in this Section 4.1 are part of the consideration for Your access to the Services at no cost."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-paid:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "If You access the Services through a Trial Account or Paid Account, You grant Us a non-exclusive, transferable, sublicensable, royalty-free license to use Your Content solely to"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-consent:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "with Your further consent, to fine-tune or train AI models to function more effectively"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-consent-scope:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: 'For Trial Accounts and Paid Accounts, "further consent" to use Your Content to fine-tune or train AI models may be provided through account settings'
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-account-type:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "depend on the type of Account through which You access the Services at the time Your Content is submitted"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-improve:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "make performance enhancements to the Services, including but not limited to benchmarking our systems and models to select the best performing options"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  terms-providers:
+    url: https://zencoder.ai/legal/terms-of-service
+    title: Zencoder Terms of Service
+    quote: "Some Models or providers may retain that data for limited periods to operate their services, prevent abuse, maintain security"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012003533/https://zencoder.ai/legal/terms-of-service
+  pilot-consent:
+    url: https://zencoder.ai/legal/enterprise-zpilot
+    title: "Zencoder Pilot Terms & Conditions"
+    quote: "with Customer's further consent, to fine-tune or train AI models to function more effectively"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260717055200/https://zencoder.ai/legal/enterprise-zpilot
+  pilot-keeps:
+    url: https://zencoder.ai/legal/enterprise-zpilot
+    title: "Zencoder Pilot Terms & Conditions"
+    quote: "(i) create and retain machine-generated data, such as vector embeddings, that does not include raw Customer Content; (ii) maintain brief logs or debugging data containing limited excerpts of Customer Content"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260717055200/https://zencoder.ai/legal/enterprise-zpilot
+  pilot-session:
+    url: https://zencoder.ai/legal/enterprise-zpilot
+    title: "Zencoder Pilot Terms & Conditions"
+    quote: "raw Customer Content is generally not retained beyond the immediate processing session"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260717055200/https://zencoder.ai/legal/enterprise-zpilot
+  zenflow-local:
+    url: https://zencoder.ai/legal/terms-of-service-zenflow
+    title: Zenflow Desktop Application Terms of Service
+    quote: "remain stored locally on Your device and are not transmitted to or stored on our servers, except as described in Section 2.3 regarding AI Provider integration"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261102180822/https://zencoder.ai/legal/terms-of-service-zenflow
+  privacy-scope:
+    url: https://zencoder.ai/legal/privacy-policy
+    title: Zencoder Privacy Policy
+    quote: "this Privacy Policy does not apply to data that we collect through our coding agent platform"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261012134731/https://zencoder.ai/legal/privacy-policy
+  docs-no-training:
+    url: https://docs.zencoder.ai/features/security
+    title: "Zencoder docs: Security & Privacy"
+    quote: "Your code is never used to train or fine-tune any AI model"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232657/https://docs.zencoder.ai/features/security
+    by_hand: true
+  docs-chats:
+    url: https://docs.zencoder.ai/features/security
+    title: "Zencoder docs: Security & Privacy"
+    quote: "Chat messages Process your prompts and generate responses Retained per your org’s settings"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232657/https://docs.zencoder.ai/features/security
+    by_hand: true
+  docs-code:
+    url: https://docs.zencoder.ai/features/security
+    title: "Zencoder docs: Security & Privacy"
+    quote: "Code context is processed ephemerally unless you explicitly enable persistence"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232657/https://docs.zencoder.ai/features/security
+    by_hand: true
+  docs-retention:
+    url: https://docs.zencoder.ai/faq/privacy
+    title: "Zencoder docs: Privacy & Ethics"
+    quote: "Enterprise controls include SSO/SCIM, role-based access, audit logging, and configurable retention."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232457/https://docs.zencoder.ai/faq/privacy
+  docs-cancel:
+    url: https://docs.zencoder.ai/faq/pricing
+    title: "Zencoder docs: Pricing & Plans"
+    quote: "You move to Free at the end of the current billing period."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232532/https://docs.zencoder.ai/faq/pricing
+  guide-discarded:
+    url: https://docs.zencoder.ai/learn/enterprise-best-practices/enterprise-security-compliance-deployment
+    title: "Zencoder docs: Enterprise Security, Compliance, and Deployment"
+    quote: "data is encrypted in transit, processed in memory, and discarded once the response is returned"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232604/https://docs.zencoder.ai/learn/enterprise-best-practices/enterprise-security-compliance-deployment
+  guide-contract:
+    url: https://docs.zencoder.ai/learn/enterprise-best-practices/enterprise-security-compliance-deployment
+    title: "Zencoder docs: Enterprise Security, Compliance, and Deployment"
+    quote: "The privacy policy, terms of service, and acceptable-use policy lock this in contractually: your content is not written to disk, not mined for training"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227232604/https://docs.zencoder.ai/learn/enterprise-best-practices/enterprise-security-compliance-deployment
+  home-storage:
+    url: https://zencoder.ai/
+    title: Zencoder homepage
+    quote: "Full audit trails, zero code storage, zero model training on your data."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261204015805/https://zencoder.ai/
+  enterprise-no-training:
+    url: https://zencoder.ai/enterprise
+    title: Zencoder for Enterprise
+    quote: "Zencoder does not train its models on your code or data."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261102180826/https://zencoder.ai/enterprise

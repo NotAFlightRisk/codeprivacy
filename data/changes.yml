@@ -273,6 +273,16 @@
   source: "Google for Developers: Gemini Code Assist consumer accounts"
   quote: "As part of the deprecation, you can no longer use the Login with Google option to access the IDE extensions or Gemini CLI."
 
+- date: 2026-06-15
+  tool: zencoder
+  kind: policy
+  title: Zencoder's terms now say model providers may keep your prompts
+  summary: The old terms didn't mention it. The new ones say that some providers may keep what you send them for limited periods. Zencoder itself still advertises zero code storage. Its terms for the Zenflow desktop app changed in the same way.
+  url: https://zencoder.ai/legal/terms-of-service
+  source: "Zencoder Terms of Service"
+  quote: "Some Models or providers may retain that data for limited periods to operate their services, prevent abuse, maintain security"
+  before: https://web.archive.org/web/20260603162834/https://zencoder.ai/legal/terms-of-service
+
 - date: 2026-06-10
   tool: gitlab-duo
   kind: policy
