@@ -70,7 +70,7 @@ plans:
       sources: [pilot-consent, enterprise-no-training]
     retention:
       value: admin-set
-      note: Zencoder lists configurable retention as an enterprise control, and says chats follow your organisation's settings. One of its guides says nothing's stored at all.
+      note: Zencoder lists configurable retention as an enterprise control, and says chats follow your organisation's settings. One of its guides says it's all discarded once you've had the reply.
       sources: [docs-retention, docs-chats]
       conflict:
         value: none
@@ -84,8 +84,8 @@ gotchas:
     sources: [terms-account-type, docs-cancel]
   - text: Its desktop app, Zenflow, has its own terms, with nothing in them about training. They say your code and prompts stay on your device, apart from what goes to the AI provider.
     sources: [zenflow-local]
-  - text: On free and paid plans alike, the terms let Zencoder use what you send to improve its service, which includes benchmarking its models.
-    sources: [terms-improve]
+  - text: Even on a paid plan, the terms let Zencoder use what you send to improve its service, which includes benchmarking its models.
+    sources: [terms-paid, terms-improve]
   - text: One of its guides says the terms and privacy policy rule out training. The terms allow it on free accounts, and the privacy policy says it doesn't cover the coding agent.
     sources: [guide-contract, privacy-scope]
   - text: The terms for enterprise pilots say your content generally isn't kept after a session, but Zencoder can keep embeddings made from it, and brief logs with excerpts.
