@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Greptile
+vendor: Greptile
+kind: assistant
+site: https://www.greptile.com/
+domains: [greptile.com]
+plans:
+  - id: open-source
+    label: Open source projects
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Greptile's terms let it train AI models on your data once it's been anonymised, unless an admin turns that off.
+      sources: [terms-anonymise, terms-training]
+    optout:
+      value: admin
+      note: Greptile says an organisation admin can turn off "Help us improve Greptile", which starts out switched on.
+      sources: [opt-out, on-by-default]
+    retention:
+      value: until-deleted
+      note: Greptile says it caches your code until you take away its access to your repos. If an admin deletes the organisation, it clears its live systems within 24 hours.
+      sources: [code-cached, org-deletion]
+    zdr:
+      value: default
+      partial: true
+      note: Greptile says it has zero data retention agreements with AI providers, but its trust centre doesn't list one for all of them. It also caches your code itself.
+      sources: [zdr-agreements, code-cached]
+  - id: core
+    label: Core
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Greptile's terms let it train AI models on your data once it's been anonymised, unless an admin turns that off.
+      sources: [terms-anonymise, terms-training]
+    optout:
+      value: admin
+      note: Greptile says an organisation admin can turn off "Help us improve Greptile", which starts out switched on.
+      sources: [opt-out, on-by-default]
+    retention:
+      value: until-deleted
+      note: Greptile says it caches your code until you take away its access to your repos. If an admin deletes the organisation, it clears its live systems within 24 hours.
+      sources: [code-cached, org-deletion]
+    zdr:
+      value: default
+      partial: true
+      note: Greptile says it has zero data retention agreements with AI providers, but its trust centre doesn't list one for all of them. It also caches your code itself.
+      sources: [zdr-agreements, code-cached]
+  - id: pro
+    label: Pro
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Greptile's terms let it train AI models on your data once it's been anonymised, unless an admin turns that off.
+      sources: [terms-anonymise, terms-training]
+    optout:
+      value: admin
+      note: Greptile says an organisation admin can turn off "Help us improve Greptile", which starts out switched on.
+      sources: [opt-out, on-by-default]
+    retention:
+      value: until-deleted
+      note: Greptile says it caches your code until you take away its access to your repos. If an admin deletes the organisation, it clears its live systems within 24 hours.
+      sources: [code-cached, org-deletion]
+    zdr:
+      value: default
+      partial: true
+      note: Greptile says it has zero data retention agreements with AI providers, but its trust centre doesn't list one for all of them. It also caches your code itself.
+      sources: [zdr-agreements, code-cached]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: default-on
+      note: Greptile's terms let it train AI models on your data once it's been anonymised, unless your order says otherwise or an admin turns that off.
+      sources: [terms-anonymise, terms-training]
+    optout:
+      value: admin
+      note: Greptile says an organisation admin can turn off "Help us improve Greptile", which starts out switched on.
+      sources: [opt-out, on-by-default]
+    retention:
+      value: until-deleted
+      note: Greptile says it caches your code until you take away its access to your repos. If an admin deletes the organisation, it clears its live systems within 24 hours.
+      sources: [code-cached, org-deletion]
+    zdr:
+      value: default
+      partial: true
+      note: Greptile says it has zero data retention agreements with AI providers, but its trust centre doesn't list one for all of them. It also caches your code itself.
+      sources: [zdr-agreements, code-cached]
+gotchas:
+  - text: Greptile's docs describe the training switch as learning from comments, replies and reactions. Its terms cover whatever data you give it, once that's been anonymised.
+    sources: [learns-from-reviews, terms-anonymise]
+  - text: The switch only covers AI training. The terms still let Greptile use anonymised data to improve its services and anything else it sells.
+    sources: [terms-opt-out, terms-improve]
+  - text: If you self-host on Enterprise, Greptile says nothing's used for training unless you set that up. You also have to bring your own AI provider.
+    sources: [self-host-training, self-host-provider]
+  - text: Greptile's trust centre lists zero retention agreements with OpenAI and three other AI providers. It doesn't list one for Modal, which it also has down as a provider.
+    sources: [trust-zdr, trust-modal]
+  - text: Greptile keeps daily backups for 35 days, and its terms let it keep archive copies after you leave.
+    sources: [backups, terms-archive]
+looked:
+  - https://www.greptile.com/
+  - https://www.greptile.com/pricing
+  - https://www.greptile.com/enterprise
+  - https://www.greptile.com/open-source
+  - https://www.greptile.com/pricing/open-source
+  - https://www.greptile.com/terms-of-service
+  - https://www.greptile.com/security
+  - https://www.greptile.com/security/privacy
+  - https://www.greptile.com/security/dpa
+  - https://www.greptile.com/security/subprocessors
+  - https://trust.greptile.com/
+  - https://trust.greptile.com/resources
+  - https://trust.greptile.com/subprocessors
+  - https://www.greptile.com/docs/account/organization-settings
+  - https://www.greptile.com/docs/account/team-setup-basics
+  - https://www.greptile.com/docs/account/billing-seats
+  - https://www.greptile.com/docs/how-greptile-works/memory-and-learning
+  - https://www.greptile.com/docs/trex/overview
+  - https://www.greptile.com/docs/trex/results
+  - https://www.greptile.com/docs/self-hosting/self-hosted-greptile
+  - https://www.greptile.com/docs/self-hosting/deployment-options
+  - https://www.greptile.com/docs/self-hosting/system-architecture
+sources:
+  terms-anonymise:
+    url: https://www.greptile.com/terms-of-service
+    title: Greptile Terms and Conditions
+    quote: "Except as otherwise provided in an Order and subject to the other provisions of this Section 2.2, Company may (i) aggregate and anonymize Customer Data"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033435/https://www.greptile.com/terms-of-service
+  terms-training:
+    url: https://www.greptile.com/terms-of-service
+    title: Greptile Terms and Conditions
+    quote: "use such data to train and improve artificial intelligence algorithms and models"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033435/https://www.greptile.com/terms-of-service
+  terms-improve:
+    url: https://www.greptile.com/terms-of-service
+    title: Greptile Terms and Conditions
+    quote: "for analytical purposes and to monitor, improve, or expand the Services, Platform or Company's commercial offerings"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033435/https://www.greptile.com/terms-of-service
+  terms-opt-out:
+    url: https://www.greptile.com/terms-of-service
+    title: Greptile Terms and Conditions
+    quote: "if Customer does not desire to permit Company to engage in AI training, an organization admin may open Organization Settings"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033435/https://www.greptile.com/terms-of-service
+  terms-archive:
+    url: https://www.greptile.com/terms-of-service
+    title: Greptile Terms and Conditions
+    quote: "Company will delete any Customer Data in its control or possession thereafter, but may retain archival copies for archival purposes only"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033435/https://www.greptile.com/terms-of-service
+  opt-out:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "To opt your organization out of AI training, an organization admin can open Organization Settings, go to Data & Privacy, and turn off Help us improve Greptile."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  code-cached:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "Code remains cached on our machines until access is revoked in your code host"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  org-deletion:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "Within 24 hours of administrator-initiated deletion, Greptile hard deletes all Customer Data from currently running production systems."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  backups:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "We maintain daily backups of our production database for 35 days."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227172853/https://www.greptile.com/security
+  zdr-agreements:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "our zero data retention agreements with LLM providers are available under Resources"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  self-host-training:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "no Customer Data is collected or processed for machine learning purposes unless explicitly configured by the customer"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  self-host-provider:
+    url: https://www.greptile.com/security
+    title: Greptile Security Practices
+    quote: "Self-hosted customers bring their own LLM provider by configuring its base URL and keys."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261202033426/https://www.greptile.com/security
+  on-by-default:
+    url: https://www.greptile.com/docs/account/organization-settings
+    title: "Greptile docs: Organization Settings"
+    quote: "Help us improve Greptile is on by default."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227172930/https://www.greptile.com/docs/account/organization-settings
+  learns-from-reviews:
+    url: https://www.greptile.com/docs/account/organization-settings
+    title: "Greptile docs: Organization Settings"
+    quote: "Greptile learns from your organization’s review activity (comments, replies, reactions) to improve the code review agent."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227172930/https://www.greptile.com/docs/account/organization-settings
+  trust-zdr:
+    url: https://trust.greptile.com/resources
+    title: Greptile Trust Center, Resources
+    quote: "Tabnam, Inc (dba Greptile) - OpenAI - Zero Data Retention - Amendment"
+    read: 2026-12-27
+    by_hand: true
+  trust-modal:
+    url: https://trust.greptile.com/subprocessors
+    title: Greptile Trust Center, Subprocessors
+    quote: "Modal LLM Provider"
+    read: 2026-12-27
+    by_hand: true
