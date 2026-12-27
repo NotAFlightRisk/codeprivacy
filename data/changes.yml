@@ -377,6 +377,16 @@
   source: "JetBrains Blog: Better AI Depends on Better Data: We Need Your Help"
   quote: "Individuals using a free, non-commercial license – data sharing is enabled by default, but you can turn it off at any time in the settings."
 
+- date: 2025-12-16
+  tool: greptile
+  kind: policy
+  title: Greptile's terms start letting it train AI on your data by default
+  summary: The old ones said it needed your explicit permission, and its security page said that customers' code was left out of machine learning. Now its terms allow it once your data's been anonymised, unless an admin turns that off. There's no date on the change, but the old terms were still up on 4 November.
+  url: https://www.greptile.com/terms-of-service
+  source: Greptile Terms and Conditions
+  quote: "use such data to train and improve artificial intelligence algorithms and models"
+  before: https://web.archive.org/web/20251104140520/https://www.greptile.com/terms-of-service
+
 - date: 2025-10-22
   tool: amp
   kind: policy
@@ -394,6 +404,16 @@
   url: https://openai.com/index/response-to-nyt-data-demands/
   source: "OpenAI: How we're responding to The New York Times' data demands in order to protect user privacy"
   quote: "Our obligations under the earlier order ended on September 26, 2025."
+
+- date: 2025-09-22
+  tool: greptile
+  kind: policy
+  title: Greptile starts keeping a copy of your code
+  summary: It used to fetch your code when it needed it, and only hold on to it for a few minutes. Now it stays cached on Greptile's servers until you take away its access to your repos.
+  url: https://www.greptile.com/security
+  source: Greptile Security Practices
+  quote: "Code remains cached on our machines until access is revoked in your code host"
+  before: https://web.archive.org/web/20250902010529/https://www.greptile.com/security
 
 - date: 2025-08-28
   tool: claude-code
