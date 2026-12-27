@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Qodo
+vendor: Qodo
+kind: assistant
+site: https://www.qodo.ai/
+domains: [qodo.ai]
+plans:
+  - id: open-source
+    label: Open source projects
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Qodo's general terms let it use your data to train its models. Its pricing page says it doesn't train on your code.
+      sources: [terms-licence, terms-training]
+      conflict:
+        value: never
+        sources: [pricing-no-training]
+    optout: { value: not-stated }
+    retention:
+      value: not-stated
+      note: Qodo's general terms mention deleting your data when you close your account, but not how long it's kept. Its homepage says nothing's stored.
+      sources: [terms-deletion]
+      conflict:
+        value: none
+        sources: [home-zero-retention]
+    zdr:
+      value: no-offer
+      note: Qodo says its zero retention agreement with OpenAI is for paying customers, and open source projects are free. Its homepage claims zero retention without saying who gets it.
+      sources: [blog-zdr]
+      conflict:
+        value: default
+        sources: [home-zero-retention]
+  - id: pro-team
+    label: Pro Team
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Qodo's general terms let it use your data to train its models. Its pricing page says it doesn't train on your code.
+      sources: [terms-licence, terms-training]
+      conflict:
+        value: never
+        sources: [pricing-no-training]
+    optout:
+      value: not-stated
+      note: Qodo's terms don't mention a way out. Its docs mention a workspace setting for data utilisation, but don't say what it does.
+      sources: [docs-utilisation]
+    retention:
+      value: as-needed
+      note: Qodo's docs say it stores your code's relationships, history and embeddings, and its general terms give no time limit. Its homepage says nothing's stored.
+      sources: [docs-knowledge-layer, terms-deletion]
+      conflict:
+        value: none
+        sources: [home-zero-retention]
+    zdr:
+      value: default
+      partial: true
+      note: Qodo says paying customers are covered by its zero retention agreement with OpenAI. It doesn't say so for other model providers, or for what it stores itself.
+      sources: [blog-zdr]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Qodo's business terms say it won't train AI models on your data, except to improve your own instance, or to fine-tune one at your written request.
+      sources: [business-training, business-fine-tuning]
+    retention:
+      value: as-needed
+      note: Qodo's business terms let it keep what its features need, such as indexing, though some need your approval first. Its homepage says nothing's stored.
+      sources: [business-retention, business-approval]
+      conflict:
+        value: none
+        sources: [home-zero-retention]
+    zdr:
+      value: default
+      partial: true
+      note: Qodo's business terms say third-party models don't keep your data after replying, if you use the API connections it provides. Qodo can still keep things itself.
+      sources: [business-zdr, business-retention]
+gotchas:
+  - text: The contract that rules out training is only for Enterprise and offline order forms. Everyone else, free trials included, is on the general terms, which allow it.
+    sources: [terms-scope, terms-training]
+  - text: Qodo's zero retention agreement only names OpenAI. Its enterprise page says it can use models from Anthropic, Google and DeepSeek too.
+    sources: [blog-zdr, enterprise-models]
+  - text: Qodo's enterprise page says it keeps logs for 48 hours. Its contract gives no number, and says they're kept to suit each customer.
+    sources: [enterprise-logs, exhibit-logs]
+  - text: Qodo's data agreement, which comes with Enterprise, says its staff may include your data in Slack conversations.
+    sources: [dpa-slack]
+  - text: Both contracts let Qodo combine anonymised parts of your data with usage data, and publish the results, as long as they don't identify you.
+    sources: [terms-aggregated, business-aggregated]
+looked:
+  - https://www.qodo.ai/
+  - https://www.qodo.ai/pricing/
+  - https://www.qodo.ai/terms/
+  - https://www.qodo.ai/business-terms-of-service/
+  - https://www.qodo.ai/privacy-policy/
+  - https://www.qodo.ai/data-processing-addendum/
+  - https://www.qodo.ai/security-exhibit/
+  - https://www.qodo.ai/acceptable-use-policy/
+  - https://www.qodo.ai/solutions/enterprise/
+  - https://www.qodo.ai/solutions/open-source/
+  - https://www.qodo.ai/blog/qodo-security-our-commitment-to-data-privacy-and-security/
+  - https://www.qodo.ai/glossary/what-is-zero-data-retention/
+  - https://trust.qodo.ai/
+  - https://docs.qodo.ai/open-source-program
+  - https://docs.qodo.ai/pricing-and-usage
+  - https://docs.qodo.ai/deployment-models
+  - https://docs.qodo.ai/core-concepts/qodo-platform-architecture
+  - https://docs.qodo.ai/core-concepts/context-engine
+  - https://docs.qodo.ai/core-concepts/pr-history
+  - https://docs.qodo.ai/account-management/manage-your-qodo-account
+  - https://docs.qodo.ai/qodo-ide-plugin-deprecation
+  - https://docs.qodo.ai/v1/data-sharing
+sources:
+  terms-licence:
+    url: https://www.qodo.ai/terms/
+    title: Qodo General Terms of Service
+    quote: "license to use all Customer Data provided to Qodo in connection with these Terms"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261207093958/https://www.qodo.ai/terms/
+  terms-training:
+    url: https://www.qodo.ai/terms/
+    title: Qodo General Terms of Service
+    quote: "to train and improve the Platform’s, the Qodo Models and Services’ performance and to develop new products and services"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261207093958/https://www.qodo.ai/terms/
+  terms-scope:
+    url: https://www.qodo.ai/terms/
+    title: Qodo General Terms of Service
+    quote: "If You subscribed to Qodo under the Enterprise subscription plan and above or entered into an offline order form with Qodo, these Terms will not apply"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261207093958/https://www.qodo.ai/terms/
+  terms-deletion:
+    url: https://www.qodo.ai/terms/
+    title: Qodo General Terms of Service
+    quote: "You understand that any termination of your Account may involve deletion of your Customer Data associated therewith from our Website, Services, and Platform."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261207093958/https://www.qodo.ai/terms/
+  terms-aggregated:
+    url: https://www.qodo.ai/terms/
+    title: Qodo General Terms of Service
+    quote: "Qodo may combine this Usage Data with other data (including anonymized elements of Customer’s data stored on or shared with the Platform or Website)"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261207093958/https://www.qodo.ai/terms/
+  business-training:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "Qodo shall not use the Customer Data to train, develop, improve or teach any AI model, provided that (i) improvement of the Platform or Services in Customer’s specific instance"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  business-fine-tuning:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "model fine-tuning that is specific to Customer and is done at Customer’s written request, will not be deemed a breach of this obligation"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  business-retention:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "Qodo may retain Customer Data to the extent required for performance of the Services and their functionalities, including authentication, memory and indexing"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  business-approval:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "Qodo will not activate certain features of the Platform and Services requiring the retention of Your Customer Data"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  business-zdr:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "Third Party AI Models do not retain Customer Data following the generation of Output by such Third Party AI Models"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  business-aggregated:
+    url: https://www.qodo.ai/business-terms-of-service/
+    title: Qodo Business Terms of Service
+    quote: "Customer agrees that Qodo may collect, use and publish such Aggregated Data; provided, however, that such usage shall not, directly or indirectly, identify Customer"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20260719024251/https://www.qodo.ai/business-terms-of-service/
+  exhibit-logs:
+    url: https://www.qodo.ai/security-exhibit/
+    title: Qodo Security Exhibit
+    quote: "logs and alerts will be retained according to Customer’s requirements"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20251217001853/https://www.qodo.ai/security-exhibit/
+  dpa-slack:
+    url: https://www.qodo.ai/data-processing-addendum/
+    title: Qodo Data Processing Addendum
+    quote: "Qodo team members use Slack to facilitate service provision and provide customer support expeditiously. Team members may include Customer Data and personal data in internal conversations to optimize service provision."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261102045018/https://www.qodo.ai/data-processing-addendum/
+  pricing-no-training:
+    url: https://www.qodo.ai/pricing/
+    title: Qodo pricing
+    quote: "Qodo does not train models on your code. Your code is used only to generate reviews for your team."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261223054452/https://www.qodo.ai/pricing/
+  home-zero-retention:
+    url: https://www.qodo.ai/
+    title: Qodo homepage
+    quote: "code is analyzed and discarded. Nothing stored, logged, or used to train models."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261222141901/https://www.qodo.ai/
+  blog-zdr:
+    url: https://www.qodo.ai/blog/qodo-security-our-commitment-to-data-privacy-and-security/
+    title: "Qodo blog: Our commitment to data privacy and security"
+    quote: "When Qodo hosts pull request review, paying customers benefit from Qodo’s zero data retention policy agreement with OpenAI."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227171109/https://www.qodo.ai/blog/qodo-security-our-commitment-to-data-privacy-and-security/
+  enterprise-models:
+    url: https://www.qodo.ai/solutions/enterprise/
+    title: Qodo for Enterprise
+    quote: "Teams whose policies allow hosted models can use leading models from Anthropic, OpenAI, Google and DeepSeek."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261217224033/https://www.qodo.ai/solutions/enterprise/
+  enterprise-logs:
+    url: https://www.qodo.ai/solutions/enterprise/
+    title: Qodo for Enterprise
+    quote: "Zero data retention agreement and 48-hour log retention"
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261217224033/https://www.qodo.ai/solutions/enterprise/
+  docs-knowledge-layer:
+    url: https://docs.qodo.ai/core-concepts/qodo-platform-architecture
+    title: "Qodo docs: Platform architecture"
+    quote: "A rigid knowledge layer stores relationships, history, and embeddings."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261130065513/https://docs.qodo.ai/core-concepts/qodo-platform-architecture
+  docs-utilisation:
+    url: https://docs.qodo.ai/account-management/manage-your-qodo-account
+    title: "Qodo docs: Account management"
+    quote: "Configure settings that apply across your Qodo workspace, including authentication, access and permissions, and data utilization."
+    read: 2026-12-27
+    archive: https://web.archive.org/web/20261227171209/https://docs.qodo.ai/account-management/manage-your-qodo-account

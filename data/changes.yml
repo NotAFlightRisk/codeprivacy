@@ -140,6 +140,16 @@
   source: "OpenCode: Privacy Policy"
   quote: "We delete a session and its sandbox 30 days after its last activity"
 
+- date: 2026-10-30
+  tool: qodo
+  kind: policy
+  title: Qodo retires its IDE plugin, along with the page on opting out of training
+  summary: Its docs had a page saying that Teams and Enterprise were opted out of training by default, and showing people on Free how to turn it off. It was part of the plugin's docs, and was still up on 17 October. The address now goes to a notice about the plugin that doesn't mention training.
+  url: https://docs.qodo.ai/qodo-ide-plugin-deprecation
+  source: "Qodo docs: Migrate from the Qodo IDE plugin"
+  quote: "The Qodo IDE plugin for VS Code, JetBrains IDEs, and Visual Studio Professional was retired on October 30, 2026."
+  before: https://web.archive.org/web/20261017163857/https://docs.qodo.ai/qodo-ide/data-sharing
+
 - date: 2026-10-15
   tool: factory
   kind: policy
