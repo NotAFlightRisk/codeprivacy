@@ -7,6 +7,10 @@
 <b>🌐 <a href="https://codeprivacy.peng.ly/">codeprivacy.peng.ly</a></b><br />
 </p>
 
+<p align="center">
+<a href="https://codeprivacy.peng.ly/"><img src="screenshot.png" width="800" alt="The table of plans, with Kiro's free plan opened to show the AWS quotes that say it can train on your code" /></a>
+</p>
+
 <details>
   <summary>Contents</summary>
 
