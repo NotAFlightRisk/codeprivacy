@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: v0
+vendor: Vercel
+kind: assistant
+site: https://v0.app/
+domains: [v0.app, vercel.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Vercel says that v0 users on Free or Premium with a Vercel Hobby account are opted in to training by default, and its terms allow it on Hobby.
+      sources: [announcement-free, terms-training]
+    optout:
+      value: you
+      note: Vercel's terms say that you can opt out in your team settings. The v0 docs still say that Free and Premium have no data opt-out.
+      sources: [terms-optout, faq-optout]
+      conflict:
+        value: nobody
+        sources: [docs-optout]
+    retention:
+      value: until-deleted
+      note: Vercel says that you can delete your data at any time, and that a chat you archive goes for good after 30 days. It gives no limit otherwise.
+      sources: [dpa-deletion, docs-archive]
+    zdr: { value: no-offer }
+  - id: premium
+    label: Premium
+    type: individual
+    price: paid
+    closed: true
+    trains:
+      value: default-on
+      note: Vercel says that v0 users on Free or Premium with a Vercel Hobby account are opted in to training by default, and its terms allow it on Hobby.
+      sources: [announcement-free, terms-training]
+    optout:
+      value: you
+      note: Vercel's terms say that you can opt out in your team settings. The v0 docs still say that Free and Premium have no data opt-out.
+      sources: [terms-optout, faq-optout]
+      conflict:
+        value: nobody
+        sources: [docs-optout]
+    retention:
+      value: until-deleted
+      note: Vercel says that you can delete your data at any time, and that a chat you archive goes for good after 30 days. It gives no limit otherwise.
+      sources: [dpa-deletion, docs-archive]
+    zdr:
+      value: no-offer
+      note: The v0 docs only mention zero retention for DeepSec security reviews, and for extra models that you pick through its API. That's not v0 as a whole.
+      sources: [docs-deepsec, api-models]
+  - id: plus
+    label: Plus
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Vercel says that v0 users who aren't on Free or Premium start opted out, and its terms let paid Pro accounts opt in.
+      sources: [announcement-others, terms-pro]
+    retention:
+      value: until-deleted
+      note: Vercel says that you can delete your data at any time, and that a chat you archive goes for good after 30 days. It gives no limit otherwise.
+      sources: [dpa-deletion, docs-archive]
+    zdr:
+      value: no-offer
+      note: The v0 docs only mention zero retention for DeepSec security reviews, and for extra models that you pick through its API. That's not v0 as a whole.
+      sources: [docs-deepsec, api-models]
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Vercel's AI terms rule out training without your consent on plans that can opt out, and its pricing page says that Business starts opted out.
+      sources: [ai-terms-consent, pricing-business]
+    retention:
+      value: until-deleted
+      note: Vercel says that you can delete your data at any time, and that a chat you archive goes for good after 30 days. It gives no limit otherwise.
+      sources: [dpa-deletion, docs-archive]
+    zdr:
+      value: no-offer
+      note: The v0 docs only mention zero retention for DeepSec security reviews, and for extra models that you pick through its API. That's not v0 as a whole.
+      sources: [docs-deepsec, api-models]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Vercel's AI terms rule out training without your consent. Its AI policy says that it never happens on Enterprise, and its announcement says there's no way to opt in.
+      sources: [ai-terms-consent]
+      conflict:
+        value: never
+        sources: [policy-enterprise, announcement-enterprise]
+    retention:
+      value: until-deleted
+      note: Vercel says that you can delete your data at any time, and that a chat you archive goes for good after 30 days. It gives no limit otherwise.
+      sources: [dpa-deletion, docs-archive]
+    zdr:
+      value: no-offer
+      note: The v0 docs only mention zero retention for DeepSec security reviews, and for extra models that you pick through its API. That's not v0 as a whole.
+      sources: [docs-deepsec, api-models]
+gotchas:
+  - text: If you're opted in, it's not only Vercel that can train on your code and chats. It can share them with other companies for their models too, though it says they're anonymised first.
+    sources: [terms-third-parties, announcement-shared, announcement-anonymised]
+  - text: Opting out only counts from then on. Vercel says that it can't take back what's already been shared, and that deleting your chats won't change a model that was trained on them.
+    sources: [announcement-forward, faq-models]
+  - text: Vercel's terms go by your Vercel plan, not your v0 one. They allow training by default on Hobby and Pro trials, and only if you opt in on paid Pro.
+    sources: [terms-training, terms-pro]
+  - text: Vercel says that Hobby and Pro accounts can't stop it using their data to improve its products in ways that don't involve training AI.
+    sources: [announcement-improve]
+  - text: Some of the v0 docs don't match the terms. One page says that Plus has no data opt-out, another that Enterprise can opt out, and the older API's page just says that your code isn't used for training.
+    sources: [docs-optout, docs-security, api-training]
+looked:
+  - https://v0.app/pricing
+  - https://v0.app/enterprise
+  - https://v0.app/students
+  - https://v0.app/policy
+  - https://v0.app/changelog
+  - https://v0.app/docs/pricing
+  - https://v0.app/docs/faqs
+  - https://v0.app/docs/security
+  - https://v0.app/docs/security-check
+  - https://v0.app/docs/enterprise
+  - https://v0.app/docs/account
+  - https://v0.app/docs/teams
+  - https://v0.app/docs/sharing
+  - https://v0.app/docs/chatgpt
+  - https://v0.app/docs/model-picker
+  - https://v0.app/docs/api/v1
+  - https://v0.app/docs/api/v2
+  - https://v0.app/docs/api/v2/reference/chats/create-chat
+  - https://vercel.com/legal/terms
+  - https://vercel.com/legal/service-terms
+  - https://vercel.com/legal/ai-product-terms
+  - https://vercel.com/legal/enterprise-terms
+  - https://vercel.com/legal/v0-enterprise-addendum
+  - https://vercel.com/legal/api-terms
+  - https://vercel.com/legal/privacy-notice
+  - https://vercel.com/legal/dpa
+  - https://vercel.com/legal/notices-and-license-information
+  - https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  - https://vercel.com/i/enterprise-vibe-coding
+  - https://vercel.com/docs/ai-gateway/security-and-compliance/zdr
+  - https://security.vercel.com/
+sources:
+  terms-training:
+    url: https://vercel.com/legal/terms
+    title: Vercel Terms of Service
+    quote: "if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence (“AI”) and machine learning models"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261223213804/https://vercel.com/legal/terms
+  terms-third-parties:
+    url: https://vercel.com/legal/terms
+    title: Vercel Terms of Service
+    quote: "we may share Your Content with third parties for the purpose of developing and improving their products, including training and improving their AI and machine learning models"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261223213804/https://vercel.com/legal/terms
+  terms-pro:
+    url: https://vercel.com/legal/terms
+    title: Vercel Terms of Service
+    quote: "If you are on a paid Pro plan, Model Training is not enabled by default and you may opt in to Model Training."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261223213804/https://vercel.com/legal/terms
+  terms-optout:
+    url: https://vercel.com/legal/terms
+    title: Vercel Terms of Service
+    quote: "You may opt-out of Model Training at any time by adjusting your Team account settings or by upgrading to an Enterprise plan."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261223213804/https://vercel.com/legal/terms
+  ai-terms-consent:
+    url: https://vercel.com/legal/ai-product-terms
+    title: Vercel AI Product Terms
+    quote: "it will not use v0 Customer Content to train its or its third-party AI providers' models or to improve the AI Products and Services, except with your consent"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261221184058/https://vercel.com/legal/ai-product-terms
+  policy-enterprise:
+    url: https://v0.app/policy
+    title: Vercel AI Policy
+    quote: "we do not use or share data from Enterprise plan customers for Model Training"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261129220808/https://v0.app/policy
+  announcement-free:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "If you are a v0 Free or Premium user with a Vercel Hobby account, you will be opted into AI training by default"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-others:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "Any other v0 user will be opted out of AI training by default"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-enterprise:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "There is no mechanism for Enterprise customers to opt-in to training."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-shared:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "We share code and v0 prompt data, as well as telemetry on deployments and builds, errors encountered, and aggregate web traffic stats."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-anonymised:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "This data is anonymized and redacted of all personal information, account details, environment variables, API keys, and other sensitive content."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-forward:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "Data that may have been shared before you opted out can’t be unshared retroactively."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  announcement-improve:
+    url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+    title: "Vercel changelog, Updates to Terms of Service"
+    quote: "Pro and Hobby users cannot opt out of Vercel using customer data to improve and develop products"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261218183154/https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  pricing-business:
+    url: https://v0.app/pricing
+    title: v0 pricing
+    quote: "Training opt-out by default"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261223042346/https://v0.app/pricing
+  docs-optout:
+    url: https://v0.app/docs/pricing
+    title: "v0 docs, Pricing (Free, Premium, Plus, Business, Enterprise)"
+    quote: "Data Opt-out No No No Yes Yes"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261205114804/https://v0.app/docs/pricing
+  docs-security:
+    url: https://v0.app/docs/security
+    title: "v0 docs, Security"
+    quote: "Enterprise customers can opt out of having their content used for model training"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261119211343/https://v0.app/docs/security
+  docs-archive:
+    url: https://v0.app/docs/account
+    title: "v0 docs, Account"
+    quote: "Chats stay in your archive for 30 days, during which they can be restored before being permanently deleted."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261117030221/https://v0.app/docs/account
+  docs-deepsec:
+    url: https://v0.app/docs/security-check
+    title: "v0 docs, DeepSec"
+    quote: "Model requests use zero data retention."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261126190524/https://v0.app/docs/security-check
+  faq-optout:
+    url: https://v0.app/docs/faqs
+    title: "v0 docs, FAQs"
+    quote: "Content of v0 Enterprise customers, or any customer that has opted out of model training in their Vercel settings, is not used for training."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261129035348/https://v0.app/docs/faqs
+  faq-models:
+    url: https://v0.app/docs/faqs
+    title: "v0 docs, FAQs"
+    quote: "if any or your inputs and outputs were used to train existing v0 models, those models will not be updated"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261129035348/https://v0.app/docs/faqs
+  api-training:
+    url: https://v0.app/docs/api/v1
+    title: "v0 docs, API v1 overview"
+    quote: "Your code remains private and is not used for training"
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261123060551/https://v0.app/docs/api/v1
+  api-models:
+    url: https://v0.app/docs/api/v2/reference/chats/create-chat
+    title: "v0 docs, Create Chat (API v2)"
+    quote: "Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261028223330/https://v0.app/docs/api/v2/reference/chats/create-chat
+  dpa-deletion:
+    url: https://vercel.com/legal/dpa
+    title: Vercel Data Processing Addendum
+    quote: "Customers may delete or export Customer Data at any time while using the Services in a manner consistent with the functionality of the Service."
+    read: 2026-12-28
+    archive: https://web.archive.org/web/20261221184136/https://vercel.com/legal/dpa

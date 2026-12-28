@@ -349,6 +349,16 @@
   quote: "Analyzing usage patterns, monitoring application performance, debugging issues, and improving core agent functionality and developer experience."
   before: https://web.archive.org/web/20260316121330/https://factory.ai/privacy-policy
 
+- date: 2026-03-31
+  tool: v0
+  kind: policy
+  title: Vercel can share v0 chats with other companies to train their AI
+  summary: Its AI policy used to say that your prompts could improve its own models, but not anyone else's, and that you had to buy the right plan to opt out. Since 31 March, it can share your code and chats with AI model providers too. That's on by default for Free and Premium users with a Vercel Hobby account, and off for everyone else. You can turn it off in your team settings.
+  url: https://vercel.com/changelog/updates-to-terms-of-service-march-2026
+  source: "Vercel changelog: Updates to Terms of Service"
+  quote: "We share code and v0 prompt data, as well as telemetry on deployments and builds, errors encountered, and aggregate web traffic stats."
+  before: https://web.archive.org/web/20260310125237/https://v0.app/policy
+
 - date: 2026-03-02
   tool: zed
   kind: policy
