@@ -94,7 +94,7 @@ gotchas:
     sources: [agreement-licence, privacy-prompts]
   - text: GitLab says that it may also collect your prompts and replies to debug Duo and enforce its terms. On top of that, an admin can choose to log everyone's with GitLab, which it says isn't for training.
     sources: [privacy-debug, usage-logged, usage-not-training]
-  - text: Some models come with limited retention by their vendor. GitLab's list marks every Claude Fable and Mythos version that way, plus GPT-5.5 and every newer GPT.
+  - text: Some models come with limited retention by their vendor. GitLab's list marks Claude Opus 5.6 that way, along with every Claude Fable and Mythos version, GPT-5.5 and every newer GPT.
     sources: [marked-models]
   - text: If you host the models and AI gateway yourself, which takes GitLab Self-Managed, GitLab says that your prompts and code don't leave your network.
     sources: [self-hosted]
@@ -204,8 +204,8 @@ sources:
     url: https://docs.gitlab.com/user/duo_agent_platform/model_selection/
     title: "GitLab Docs: Agent Platform AI models"
     quote: "This model is subject to limited vendor-side data retention."
-    read: 2026-12-24
-    archive: https://web.archive.org/web/20261223214224/https://docs.gitlab.com/user/duo_agent_platform/model_selection/
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261229140319/https://docs.gitlab.com/user/duo_agent_platform/model_selection/
   self-hosted:
     url: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/
     title: "GitLab Docs: Self-hosted models"
