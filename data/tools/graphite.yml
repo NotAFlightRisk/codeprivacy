@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Graphite
+vendor: Graphite
+kind: assistant
+site: https://graphite.com/
+domains: [graphite.com, docs.grok.com]
+plans:
+  - id: hobby
+    label: Hobby
+    type: individual
+    price: free
+    trains:
+      value: never
+      note: Graphite's docs say that it doesn't train models on your data, and nor do the companies it shares that data with. Its terms don't say either way.
+      sources: [no-training, index-no-training]
+    retention:
+      value: none
+      note: Graphite's docs say that by default it doesn't store your code, and that its AI features don't store your data. Its privacy policy, from 2023, sets no time limit.
+      sources: [not-stored, code-not-stored]
+      conflict:
+        value: as-needed
+        sources: [policy-retention]
+    zdr:
+      value: no-offer
+      note: Graphite says its agreements with OpenAI and Anthropic rule out training, but doesn't mention zero retention or how long they keep your data.
+      sources: [agreements]
+  - id: starter
+    label: Starter
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Graphite's docs say that it doesn't train models on your data, and nor do the companies it shares that data with. Its terms don't say either way.
+      sources: [no-training, index-no-training]
+    retention:
+      value: none
+      note: Graphite's docs say that by default it doesn't store your code, and that its AI features don't store your data. Its privacy policy, from 2023, sets no time limit.
+      sources: [not-stored, code-not-stored]
+      conflict:
+        value: as-needed
+        sources: [policy-retention]
+    zdr:
+      value: no-offer
+      note: Graphite says its agreements with OpenAI and Anthropic rule out training, but doesn't mention zero retention or how long they keep your data.
+      sources: [agreements]
+  - id: team
+    label: Team
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Graphite's docs say that it doesn't train models on your data, and nor do the companies it shares that data with. Its terms don't say either way.
+      sources: [no-training, index-no-training]
+    retention:
+      value: none
+      note: Graphite's docs say that by default it doesn't store your code, and that its AI features don't store your data. Its privacy policy, from 2023, sets no time limit.
+      sources: [not-stored, code-not-stored]
+      conflict:
+        value: as-needed
+        sources: [policy-retention]
+    zdr:
+      value: no-offer
+      note: Graphite says its agreements with OpenAI and Anthropic rule out training, but doesn't mention zero retention or how long they keep your data.
+      sources: [agreements]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Graphite's docs say that it doesn't train models on your data, and nor do the companies it shares that data with. Its Enterprise contract isn't public.
+      sources: [no-training, index-no-training]
+    retention:
+      value: none
+      note: Graphite's docs say that by default it doesn't store your code, and that its AI features don't store your data. Its privacy policy, from 2023, sets no time limit.
+      sources: [not-stored, code-not-stored]
+      conflict:
+        value: as-needed
+        sources: [policy-retention]
+    zdr:
+      value: no-offer
+      note: Graphite says its agreements with OpenAI and Anthropic rule out training, but doesn't mention zero retention or how long they keep your data.
+      sources: [agreements]
+gotchas:
+  - text: Graphite's terms let it store and use your content to provide, protect and improve its services. They don't say whether that includes its AI, though its docs rule out training.
+    sources: [terms-licence, no-training]
+  - text: If an admin turns on code indexing, Graphite stores your code in an index to speed things up. It says that it's all deleted within 30 days of an admin turning that off.
+    sources: [index-admin, index-keeps, index-deleted]
+  - text: Cloud Agents in Graphite are really Cursor's, now Grok Build, and run on your plan there. Graphite says that they don't store your code, but Grok Build's docs say it keeps chats until you delete them, and copies of your code until they've gone unused for 30 days.
+    sources: [agents-not-stored, agents-plan, cloud-history, cloud-snapshots, cloud-snapshots-kept]
+  - text: Graphite's docs only name OpenAI and Anthropic as getting your data for its AI features. Its data agreement also lists Cohere and Google's Gemini, both marked as configurable.
+    sources: [ai-companies, dpa-ai-companies]
+  - text: Some of Graphite's AI review comments are experiments, and it says that its team looks at each one that gets a reaction.
+    sources: [experiments, reactions-read]
+looked:
+  - https://graphite.com/
+  - https://graphite.com/pricing
+  - https://graphite.com/terms-of-service
+  - https://graphite.com/privacy
+  - https://graphite.com/files/DPA.pdf
+  - https://graphite.com/features/ai-reviews
+  - https://graphite.com/features/chat
+  - https://graphite.com/features/agents
+  - https://graphite.com/docs/privacy-and-security
+  - https://graphite.com/docs/ai-privacy-and-security
+  - https://graphite.com/docs/code-indexing
+  - https://graphite.com/docs/code-indexing-security
+  - https://graphite.com/docs/ai-reviews
+  - https://graphite.com/docs/ai-reviews-setup
+  - https://graphite.com/docs/ai-review-comments
+  - https://graphite.com/docs/ai-review-experimental-comments
+  - https://graphite.com/docs/graphite-chat
+  - https://graphite.com/docs/agents
+  - https://graphite.com/docs/billing-plans
+  - https://graphite.com/docs/pricing-faq
+  - https://graphite.com/docs/github-enterprise-server
+  - https://graphite.com/blog/graphite-joins-cursor
+  - https://graphite.com/blog/cursor-cloud-agents
+  - https://docs.grok.com/build/agents-window/cloud-agent/security
+  - https://docs.grok.com/build/agents-window/cloud-agent/security-network
+  - https://trust.cursor.com/
+  - https://trust.cursor.com/subprocessors
+  - https://trust.cursor.com/faq
+sources:
+  no-training:
+    url: https://graphite.com/docs/ai-privacy-and-security
+    title: "Graphite docs: AI Privacy and Security"
+    quote: "Neither Graphite nor any of its subprocessors use your data to train their models"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100110/https://graphite.com/docs/ai-privacy-and-security
+  index-no-training:
+    url: https://graphite.com/docs/code-indexing-security
+    title: "Graphite docs: Code Indexing Security"
+    quote: "Neither we nor our subprocessors use your code to train any AI models."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100121/https://graphite.com/docs/code-indexing-security
+  not-stored:
+    url: https://graphite.com/docs/ai-privacy-and-security
+    title: "Graphite docs: AI Privacy and Security"
+    quote: "These features are opt-in and do not store or train on your data."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100110/https://graphite.com/docs/ai-privacy-and-security
+  code-not-stored:
+    url: https://graphite.com/docs/code-indexing
+    title: "Graphite docs: Code Indexing"
+    quote: "By default, Graphite doesn’t store your code."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261206122255/https://graphite.com/docs/code-indexing
+  agreements:
+    url: https://graphite.com/docs/ai-privacy-and-security
+    title: "Graphite docs: AI Privacy and Security"
+    quote: "We have strict agreements in place with both companies that explicitly prohibit the use of your data to train models"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100110/https://graphite.com/docs/ai-privacy-and-security
+  terms-licence:
+    url: https://graphite.com/terms-of-service
+    title: Graphite Terms of Service
+    quote: "display, store and otherwise use the Customer Content solely as may be necessary for Graphite to provide, protect and improve the Services"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261208130946/https://graphite.com/terms-of-service
+  agents-plan:
+    url: https://graphite.com/docs/agents
+    title: "Graphite docs: Agents"
+    quote: "Agents requires a signed-in Cursor account with a paid Cursor plan (Pro and above)."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261203053622/https://graphite.com/docs/agents
+  cloud-history:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security
+    title: "Grok Build docs: Cloud Agent security"
+    quote: "Kept indefinitely by default so you can revisit and resume runs; deletable on demand"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261219005312/https://docs.grok.com/build/agents-window/cloud-agent/security
+  ai-companies:
+    url: https://graphite.com/docs/ai-privacy-and-security
+    title: "Graphite docs: AI Privacy and Security"
+    quote: "partnerships with Anthropic and OpenAI, who currently act as our AI subprocessors"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100110/https://graphite.com/docs/ai-privacy-and-security
+  experiments:
+    url: https://graphite.com/docs/ai-review-experimental-comments
+    title: "Graphite docs: Experimental comments"
+    quote: "some comments that users receive are created by experimental pipelines that the team is testing"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261210080541/https://graphite.com/docs/ai-review-experimental-comments
+  reactions-read:
+    url: https://graphite.com/docs/ai-review-experimental-comments
+    title: "Graphite docs: Experimental comments"
+    quote: "Our team reviews each comment that receives feedback to improve Graphite Agent"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261210080541/https://graphite.com/docs/ai-review-experimental-comments
+  policy-retention:
+    url: https://graphite.com/privacy
+    title: Graphite Privacy Policy
+    quote: "We retain your information for as long as is reasonably necessary for the purposes specified in this Privacy Policy."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261208103020/https://graphite.com/privacy
+  index-admin:
+    url: https://graphite.com/docs/code-indexing-security
+    title: "Graphite docs: Code Indexing Security"
+    quote: "By default, this feature is disabled. It must be explicitly enabled by an organization administrator."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261025100121/https://graphite.com/docs/code-indexing-security
+  index-keeps:
+    url: https://graphite.com/docs/code-indexing
+    title: "Graphite docs: Code Indexing"
+    quote: "When enabled, Graphite maintains an index of the files in each of your synced repositories"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261206122255/https://graphite.com/docs/code-indexing
+  index-deleted:
+    url: https://graphite.com/docs/code-indexing
+    title: "Graphite docs: Code Indexing"
+    quote: "All code stored in the index is deleted within 30 days."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261206122255/https://graphite.com/docs/code-indexing
+  agents-not-stored:
+    url: https://graphite.com/docs/agents
+    title: "Graphite docs: Agents"
+    quote: "Agents is powered by Cursor Cloud Agents. Your code is processed only to complete the requested task and is not stored or used for training."
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261203053622/https://graphite.com/docs/agents
+  cloud-snapshots:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security
+    title: "Grok Build docs: Cloud Agent security"
+    quote: "Point-in-time copies of the VM disk (including cloned code) used to start and resume without recloning"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261219005312/https://docs.grok.com/build/agents-window/cloud-agent/security
+  cloud-snapshots-kept:
+    url: https://docs.grok.com/build/agents-window/cloud-agent/security
+    title: "Grok Build docs: Cloud Agent security"
+    quote: "Rolling 30 days of inactivity; each start or resume extends it, then automatic deletion"
+    read: 2026-12-29
+    archive: https://web.archive.org/web/20261219005312/https://docs.grok.com/build/agents-window/cloud-agent/security
+  dpa-ai-companies:
+    url: https://graphite.com/files/DPA.pdf
+    title: Graphite Data Processing Addendum, Annex 2
+    quote: "Cohere (configurable) API United States Gemini (configurable) API United States"
+    read: 2026-12-29
+    by_hand: true
