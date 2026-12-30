@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Lovable
+vendor: Lovable
+kind: assistant
+site: https://lovable.dev/
+domains: [lovable.dev]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Lovable's terms let it train AI models on your prompts and code, and its docs say that this applies to Free and Pro.
+      sources: [terms-training, docs-training]
+    optout:
+      value: you
+      note: Lovable says you can switch it off in your account settings on any plan, and that it only covers training from then on.
+      sources: [policy-optout, optout-forward]
+    retention:
+      value: until-deleted
+      note: Lovable says it keeps your content while your account's open, and that a project you delete is gone for good after 60 days.
+      sources: [policy-retention, project-deletion]
+    zdr:
+      value: no-offer
+      note: Lovable says that some of its models come from providers that store requests, and that only Enterprise can block those.
+      sources: [stored-models, enterprise-only]
+  - id: pro
+    label: Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Lovable's terms let it train AI models on your prompts and code, and its docs say that this applies to Free and Pro.
+      sources: [terms-training, docs-training]
+    optout:
+      value: you
+      note: Lovable says you can switch it off in your account settings on any plan, and that it only covers training from then on.
+      sources: [policy-optout, optout-forward]
+    retention:
+      value: until-deleted
+      note: Lovable says it keeps your content while your account's open, and that a project you delete is gone for good after 60 days.
+      sources: [policy-retention, project-deletion]
+    zdr:
+      value: no-offer
+      note: Lovable says that some of its models come from providers that store requests, and that only Enterprise can block those.
+      sources: [stored-models, enterprise-only]
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Lovable says it doesn't train on Business data. Its terms allow it without leaving a plan out, but say that its privacy policy wins if they disagree.
+      sources: [policy-business, security-training]
+      conflict:
+        value: default-on
+        sources: [terms-training, policy-prevails]
+    retention:
+      value: until-deleted
+      note: Lovable's data agreement keeps personal data until you leave or ask, and its docs say that a deleted project is gone for good after 60 days.
+      sources: [dpa-retention, project-deletion]
+    zdr:
+      value: no-offer
+      note: Lovable says that some of its models come from providers that store requests, and that only Enterprise can block those.
+      sources: [stored-models, enterprise-only]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Lovable's privacy policy lists Enterprise content as something it doesn't train on, and its security page says the same about prompts and code.
+      sources: [policy-business, security-training]
+    retention:
+      value: until-deleted
+      note: Lovable's data agreement keeps personal data until you leave or ask, and its docs say that a deleted project is gone for good after 60 days.
+      sources: [dpa-retention, project-deletion]
+    zdr:
+      value: self-serve
+      partial: true
+      note: Lovable says an admin can stick to models with zero retention. On 17 December, it turned the rest on for every workspace that hadn't picked.
+      sources: [zero-models, december-switch]
+gotchas:
+  - text: The training switch only covers what you add yourself, so everyone sharing a Free or Pro project has to turn it off.
+    sources: [optout-own]
+  - text: Lovable says that trained members of its team may read the content it uses for training.
+    sources: [policy-review]
+  - text: The data agreement for Business and Enterprise lets Lovable train its models on data about how you use it, and says you can't opt out. Its privacy policy says it doesn't do that.
+    sources: [dpa-usage-training, dpa-usage-optout, policy-business]
+  - text: Enterprise models without zero retention can keep prompts for up to 30 days, or two years if they're flagged. They start off if your workspace became Enterprise after 7 December 2026.
+    sources: [extended-period, extended-flagged, new-workspaces]
+  - text: Lovable's terms let it turn your content into de-identified data, then keep and use that for good.
+    sources: [terms-deidentified]
+looked:
+  - https://lovable.dev/pricing
+  - https://lovable.dev/terms
+  - https://lovable.dev/privacy
+  - https://lovable.dev/legal/privacypolicyaugust2026
+  - https://lovable.dev/legal
+  - https://lovable.dev/legal-change-log
+  - https://lovable.dev/data-processing-agreement
+  - https://lovable.dev/terms-of-service
+  - https://lovable.dev/product-terms
+  - https://lovable.dev/definitions
+  - https://lovable.dev/security
+  - https://trust.lovable.dev/
+  - https://trust.lovable.dev/faq
+  - https://trust.lovable.dev/subprocessors
+  - https://docs.lovable.dev/features/business/data-opt-out
+  - https://docs.lovable.dev/features/privacy-and-security-settings
+  - https://docs.lovable.dev/features/ai
+  - https://docs.lovable.dev/features/projects/delete-project
+  - https://docs.lovable.dev/introduction/delete-account
+  - https://docs.lovable.dev/introduction/lovable-for-enterprise
+  - https://docs.lovable.dev/introduction/subscription-plans
+  - https://docs.lovable.dev/changelog
+sources:
+  terms-training:
+    url: https://lovable.dev/terms
+    title: "Lovable Terms of Service"
+    quote: "We may use your Customer Data to develop and train artificial intelligence and machine learning models."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261229125012/https://lovable.dev/terms
+  policy-prevails:
+    url: https://lovable.dev/terms
+    title: "Lovable Terms of Service"
+    quote: "Our handling of personal data is described in our Privacy Policy, which governs and prevails over this section to the extent of any conflict."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261229125012/https://lovable.dev/terms
+  terms-deidentified:
+    url: https://lovable.dev/terms
+    title: "Lovable Terms of Service"
+    quote: "We may also create de-identified, anonymized, or aggregated data from your Customer Data, and we may retain and use that data on a perpetual basis"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261229125012/https://lovable.dev/terms
+  docs-training:
+    url: https://docs.lovable.dev/features/business/data-opt-out
+    title: "Lovable docs: Manage training data and privacy"
+    quote: "customer data from Free and Pro plans may be used to train, develop, and improve Lovable’s AI models and AI-powered features"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261116212114/https://docs.lovable.dev/features/business/data-opt-out
+  optout-own:
+    url: https://docs.lovable.dev/features/business/data-opt-out
+    title: "Lovable docs: Manage training data and privacy"
+    quote: "It does not change the setting of other members in a shared project or workspace. Each person controls their own."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261116212114/https://docs.lovable.dev/features/business/data-opt-out
+  policy-optout:
+    url: https://lovable.dev/privacy
+    title: "Lovable Privacy Policy"
+    quote: "You can opt out of model training at any time in your account settings, on any plan, at no cost, and it does not affect your use of AI features."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230021713/https://lovable.dev/privacy
+  optout-forward:
+    url: https://lovable.dev/privacy
+    title: "Lovable Privacy Policy"
+    quote: "It does not retract content from training datasets assembled, or models trained, before you opted out."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230021713/https://lovable.dev/privacy
+  policy-review:
+    url: https://lovable.dev/privacy
+    title: "Lovable Privacy Policy"
+    quote: "Trained members of our team may review this content to check model quality and diagnose failures"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230021713/https://lovable.dev/privacy
+  policy-business:
+    url: https://lovable.dev/privacy
+    title: "Lovable Privacy Policy, What we do not train on"
+    quote: "Business and Enterprise Customer Content or Usage Data. We set out this prohibition in our Data Processing Agreement."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230021713/https://lovable.dev/privacy
+  policy-retention:
+    url: https://lovable.dev/privacy
+    title: "Lovable Privacy Policy"
+    quote: "kept while your account is open, then deleted or de-identified after it closes or after a verified deletion request, unless the law requires us to keep it longer"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230021713/https://lovable.dev/privacy
+  project-deletion:
+    url: https://docs.lovable.dev/features/projects/delete-project
+    title: "Lovable docs: Delete a project"
+    quote: "After 60 days, Lovable permanently deletes the project, its version history, and its project chat."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261103223435/https://docs.lovable.dev/features/projects/delete-project
+  security-training:
+    url: https://lovable.dev/security
+    title: "Security at Lovable"
+    quote: "On Business and Enterprise plans: No. Customer prompts, code, and workspace data are not used to train Lovable models."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261222163438/https://lovable.dev/security
+  dpa-retention:
+    url: https://lovable.dev/data-processing-agreement
+    title: "Lovable Data Processing Agreement, Annex 1"
+    quote: "Customer Personal Data as long as necessary for the term of the Agreement, and will be returned and deleted when requested in writing by the Customer"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261222163437/https://lovable.dev/data-processing-agreement
+  dpa-usage-training:
+    url: https://lovable.dev/data-processing-agreement
+    title: "Lovable Data Processing Agreement, section 9"
+    quote: "training or tuning proprietary machine-learning models used to deliver the Services"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261222163437/https://lovable.dev/data-processing-agreement
+  dpa-usage-optout:
+    url: https://lovable.dev/data-processing-agreement
+    title: "Lovable Data Processing Agreement, section 9"
+    quote: "the Customer has no right to opt out of such Processing so long as it remains a customer of the Services"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261222163437/https://lovable.dev/data-processing-agreement
+  stored-models:
+    url: https://docs.lovable.dev/features/ai
+    title: "Lovable docs: AI features for your app"
+    quote: "Gemini Decision 2, and the ByteDance and TopazLabs models are not zero-data-retention models. Their provider stores requests."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261222150059/https://docs.lovable.dev/features/ai
+  enterprise-only:
+    url: https://docs.lovable.dev/introduction/lovable-for-enterprise
+    title: "Lovable docs: Lovable for Enterprise"
+    quote: "Enterprise only. Admins and owners control whether the workspace can use models whose provider retains prompts and outputs for up to 30 days"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230111031/https://docs.lovable.dev/introduction/lovable-for-enterprise
+  zero-models:
+    url: https://docs.lovable.dev/features/privacy-and-security-settings
+    title: "Lovable docs: Privacy and security settings"
+    quote: "When disabled, the workspace uses only zero-data-retention models, which excludes some of the most capable models."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261223232423/https://docs.lovable.dev/features/privacy-and-security-settings
+  december-switch:
+    url: https://docs.lovable.dev/features/privacy-and-security-settings
+    title: "Lovable docs: Privacy and security settings"
+    quote: "Lovable enabled this setting in Enterprise workspaces where no admin or owner had chosen a value. Admins and owners of those workspaces can disable it at any time."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261223232423/https://docs.lovable.dev/features/privacy-and-security-settings
+  new-workspaces:
+    url: https://docs.lovable.dev/features/privacy-and-security-settings
+    title: "Lovable docs: Privacy and security settings"
+    quote: "A workspace that became an Enterprise workspace after December 7, 2026 keeps the setting disabled until an admin or owner enables it."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261223232423/https://docs.lovable.dev/features/privacy-and-security-settings
+  extended-period:
+    url: https://docs.lovable.dev/features/privacy-and-security-settings
+    title: "Lovable docs: Privacy and security settings"
+    quote: "Lovable can use models whose provider retains prompts and outputs for up to 30 days, only for security, trust and safety"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261223232423/https://docs.lovable.dev/features/privacy-and-security-settings
+  extended-flagged:
+    url: https://docs.lovable.dev/features/privacy-and-security-settings
+    title: "Lovable docs: Privacy and security settings"
+    quote: "Content that the provider’s safety systems flag, or that is subject to a legal hold, may be retained for up to 2 years."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261223232423/https://docs.lovable.dev/features/privacy-and-security-settings

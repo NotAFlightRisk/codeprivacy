@@ -94,6 +94,15 @@
   quote: "Subject to disclosures or user settings, your User Content may be used to improve our products and services and train our models or third-party models."
   before: https://web.archive.org/web/20261209222748/https://spacexsi.com/legal/x-subscription-terms-of-service
 
+- date: 2026-12-17
+  tool: lovable
+  kind: policy
+  title: Lovable lets Enterprise workspaces use models that keep your prompts
+  summary: They used to only get models with zero retention, unless an admin allowed the others. Now the others are switched on for every workspace that hadn't picked, and their providers can keep prompts and replies for up to 30 days. An admin can switch them off again in the workspace settings.
+  url: https://docs.lovable.dev/changelog
+  source: "Lovable docs: Changelog"
+  quote: "setting is now enabled in Enterprise workspaces where no admin or owner had chosen a value"
+
 - date: 2026-12-16
   tool: cline
   kind: policy
@@ -235,6 +244,16 @@
   source: "Qwen Service Agreement"
   quote: "We may use content to provide, maintain, and improve the Services and to develop other products and Services, including to train models."
 
+- date: 2026-09-09
+  tool: lovable
+  kind: policy
+  title: Lovable's training on Free and Pro can now include personal data
+  summary: Its old privacy policy already let it train on your content, but not on anything that identified you. The new one says that what it trains on may include personal data. You can opt out in your account settings now, where before you had to ask support.
+  url: https://lovable.dev/legal/privacypolicyaugust2026
+  source: "Lovable: Summary of Changes to its Privacy Policy"
+  quote: "We plan to use certain Free and Pro data for AI model training, and you can opt out at any time"
+  before: https://web.archive.org/web/20260824135739/https://lovable.dev/privacy
+
 - date: 2026-09-01
   tool: github-copilot
   kind: policy
@@ -262,6 +281,16 @@
   url: https://platform.claude.com/docs/en/release-notes/overview
   source: "Claude Docs: Claude Platform release notes"
   quote: "now returns transcripts of Cowork and Claude Code sessions that run on your users’ machines, in beta for Claude Enterprise organizations"
+
+- date: 2026-07-31
+  tool: lovable
+  kind: policy
+  title: Lovable stops training on Business and Enterprise data by default
+  summary: Its docs used to say that it could be used for training unless an admin opted the workspace out, and they still said so on 27 July. That setting was removed in September, as those plans are left out anyway.
+  url: https://docs.lovable.dev/changelog
+  source: "Lovable docs: Changelog"
+  quote: "Business and Enterprise workspace data is excluded from model training by default"
+  before: https://web.archive.org/web/20260727105120/https://docs.lovable.dev/features/business/data-opt-out
 
 - date: 2026-06-30
   tool: windsurf
