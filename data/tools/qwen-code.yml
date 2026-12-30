@@ -1,0 +1,322 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Qwen Code
+vendor: Alibaba
+kind: assistant
+site: https://qwen.ai/qwencode
+domains: [qwen.ai, qwenlm.github.io, qwencloud.com, alibabacloud.com, aliyun.com]
+plans:
+  - id: plus-pro
+    label: Qwen Plus and Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Qwen Code's docs say Qwen's own terms apply when you sign in with a Qwen subscription, and those let it train models on your content.
+      sources: [qwen-applies, qwen-training]
+    optout:
+      value: you
+      note: Qwen's terms say you can opt out of model training by emailing privacy@qwen.com.
+      sources: [qwen-optout]
+    retention:
+      value: as-needed
+      note: Qwen's privacy policy says it keeps your data for as long as it's needed, and doesn't give a time limit.
+      sources: [qwen-retention]
+    zdr: { value: no-offer }
+  - id: qwencloud-individual
+    label: QwenCloud Token Plan Individual
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: QwenCloud's contract says it won't use your content to improve its models unless you separately consent. Its Token Plan docs only rule out training for Team.
+      sources: [qwencloud-contract, qwencloud-individual]
+    retention:
+      value: as-needed
+      note: QwenCloud's privacy policy sets no time limit. Its docs say that prompts and replies aren't stored afterwards, except through the Responses API, which keeps them for 30 days by default.
+      sources: [qwencloud-retention]
+      conflict:
+        value: none
+        sources: [qwencloud-not-stored, qwencloud-responses]
+    zdr:
+      value: no-offer
+      note: QwenCloud's trust centre links to a page on zero data retention, but that now opens its general security page, which doesn't offer it.
+      sources: [qwencloud-zdr-link]
+  - id: qwencloud-team
+    label: QwenCloud Token Plan Team
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: QwenCloud's contract says it won't use your content to improve its models unless you separately consent. Its docs say Team conversations aren't used for training.
+      sources: [qwencloud-contract]
+      conflict:
+        value: never
+        sources: [qwencloud-team]
+    retention:
+      value: as-needed
+      note: QwenCloud's privacy policy sets no time limit. Its docs say that prompts and replies aren't stored afterwards, except through the Responses API, which keeps them for 30 days by default.
+      sources: [qwencloud-retention]
+      conflict:
+        value: none
+        sources: [qwencloud-not-stored, qwencloud-responses]
+    zdr:
+      value: no-offer
+      note: QwenCloud's trust centre links to a page on zero data retention, but that now opens its general security page, which doesn't offer it.
+      sources: [qwencloud-zdr-link]
+  - id: model-studio-individual
+    label: Model Studio Token Plan Personal and Coding Plan
+    type: individual
+    price: paid
+    trains:
+      value: opt-in
+      note: Alibaba Cloud's terms say it won't use your content to improve its models unless you separately consent. Its privacy page says it never will.
+      sources: [model-studio-contract]
+      conflict:
+        value: never
+        sources: [model-studio-privacy]
+    retention:
+      value: 30 days
+      note: Alibaba Cloud says it keeps prompts and replies for up to 30 days by default, or longer if the law or security calls for it.
+      sources: [model-studio-retention]
+    zdr:
+      value: no-offer
+      note: Alibaba Cloud lists zero retention for pay-as-you-go, reserved and dedicated use, and enterprises have to apply for it. It doesn't list these plans.
+      sources: [model-studio-zdr, model-studio-zdr-apply]
+  - id: model-studio-team
+    label: Model Studio Token Plan Team
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Alibaba Cloud's terms say it won't use your content to improve its models unless you separately consent. Its docs say Team conversations aren't used for training.
+      sources: [model-studio-contract]
+      conflict:
+        value: never
+        sources: [model-studio-team]
+    retention:
+      value: 30 days
+      note: Alibaba Cloud says it keeps prompts and replies for up to 30 days by default, or longer if the law or security calls for it.
+      sources: [model-studio-retention]
+    zdr:
+      value: no-offer
+      note: Alibaba Cloud lists zero retention for pay-as-you-go, reserved and dedicated use, and enterprises have to apply for it. It doesn't list this plan.
+      sources: [model-studio-zdr, model-studio-zdr-apply]
+gotchas:
+  - text: The plans on Alibaba Cloud's mainland China site are different. It says that by using Token Plan Personal or the Coding Plan there, you let it use your prompts and replies to improve its models. Stopping doesn't cover what it already has.
+    sources: [china-personal, china-coding, china-stopping]
+  - text: On Plus and Pro, Qwen's privacy policy says that it only trains on content once it's been de-identified, but its terms don't mention that. Opting out doesn't cover feedback, and rating a reply saves that conversation as part of it.
+    sources: [qwen-deidentified, qwen-feedback, qwen-feedback-saved]
+  - text: Qwen's product page says that the new Qwen Code core contributes to training its models, through task traces. It doesn't say whose tasks they are, and the docs say Qwen Code itself doesn't train on your prompts or code.
+    sources: [joint-training, no-own-training]
+  - text: However you sign in, Qwen Code sends usage statistics to Alibaba Cloud until you turn them off in the settings. It says that they don't include your prompts or the replies.
+    sources: [usage-default, usage-sent, usage-no-content]
+  - text: If you use your own key for another provider, Qwen Code's docs say that you're under that provider's terms instead.
+    sources: [own-key]
+looked:
+  - https://qwen.ai/qwencode
+  - https://qwen.ai/termsservice
+  - https://qwen.ai/privacypolicy
+  - https://qwen.ai/training-data-summary
+  - https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+  - https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/
+  - https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/
+  - https://www.qwencloud.com/pricing/token-plan
+  - https://www.qwencloud.com/legal/agreement
+  - https://www.qwencloud.com/legal/privacy
+  - https://www.qwencloud.com/trust-center/
+  - https://docs.qwencloud.com/token-plan/overview
+  - https://docs.qwencloud.com/token-plan/token-plan-permissions-and-usage
+  - https://docs.qwencloud.com/token-plan/token-plan-faq
+  - https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview
+  - https://docs.qwencloud.com/token-plan/team/token-plan-team-overview
+  - https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+  - https://docs.qwencloud.com/developer-guides/security-compliance/data-security
+  - https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0
+  - https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement
+  - https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy
+  - https://www.alibabacloud.com/help/en/model-studio/related-agreements
+  - https://www.alibabacloud.com/help/en/model-studio/privacy-notice
+  - https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+  - https://www.alibabacloud.com/help/en/model-studio/coding-plan
+  - https://www.alibabacloud.com/help/en/model-studio/coding-plan-faq
+  - https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview
+  - https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview
+  - https://www.alibabacloud.com/help/en/model-studio/token-plan-permissions-and-usage
+  - https://www.alibabacloud.com/help/en/model-studio/token-plan-faq
+  - https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage
+  - https://help.aliyun.com/en/model-studio/coding-plan
+sources:
+  qwen-applies:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+    title: "Qwen Code Docs: Terms of Service and Privacy Notice"
+    quote: "Your use is governed by the Qwen Terms of Service"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261205091650/https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+  qwen-training:
+    url: https://qwen.ai/termsservice
+    title: "Qwen Service Agreement"
+    quote: "We may use content to provide, maintain, and improve the Services and to develop other products and Services, including to train models."
+    read: 2026-12-30
+    by_hand: true
+  qwen-optout:
+    url: https://qwen.ai/termsservice
+    title: "Qwen Service Agreement"
+    quote: "You may opt out of model training by notifying us at privacy@qwen.com."
+    read: 2026-12-30
+    by_hand: true
+  qwen-retention:
+    url: https://qwen.ai/privacypolicy
+    title: "Qwen Privacy Policy"
+    quote: "We retain your personal data only for as long as necessary to provide services to you and fulfill the purposes described in this policy."
+    read: 2026-12-30
+    by_hand: true
+  qwencloud-contract:
+    url: https://www.qwencloud.com/legal/agreement
+    title: "QwenCloud Customer Agreement: Models Supplemental"
+    quote: "We will not use your Customer Content to develop or improve the models on Models, unless you separately provide your consent."
+    read: 2026-12-30
+    by_hand: true
+  qwencloud-individual:
+    url: https://docs.qwencloud.com/token-plan/token-plan-permissions-and-usage
+    title: "QwenCloud Docs: Permissions and usage policy"
+    quote: "Data usage is governed by the QwenCloud service agreement."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230034633/https://docs.qwencloud.com/token-plan/token-plan-permissions-and-usage
+  qwencloud-team:
+    url: https://docs.qwencloud.com/token-plan/token-plan-permissions-and-usage
+    title: "QwenCloud Docs: Permissions and usage policy"
+    quote: "Conversation data is not used for model training."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261116051536/https://docs.qwencloud.com/token-plan/token-plan-permissions-and-usage
+  qwencloud-retention:
+    url: https://www.qwencloud.com/legal/privacy
+    title: "QwenCloud Website Privacy Policy"
+    quote: "We retain the personal data we collect from you where we have an ongoing legitimate need to do so"
+    read: 2026-12-30
+    by_hand: true
+  qwencloud-not-stored:
+    url: https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+    title: "QwenCloud Docs: Safety"
+    quote: "Inputs and outputs are processed in memory only during the request and are not stored in persistent storage after the response is returned."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261204193347/https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+  qwencloud-responses:
+    url: https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+    title: "QwenCloud Docs: Safety"
+    quote: "When using the Responses API with store=true (default), conversation data is stored for 30 days."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261204193347/https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+  qwencloud-zdr-link:
+    url: https://www.qwencloud.com/trust-center/
+    title: "QwenCloud Trust Center"
+    quote: "Learn more about how your data is handled during the inference process from Zero data retention."
+    read: 2026-12-30
+    by_hand: true
+  model-studio-contract:
+    url: https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0
+    title: "Alibaba Cloud Product Terms of Service, section 4.48"
+    quote: "Alibaba Cloud will not use your Member Content to develop or improve the models on Model Studio, unless you separately provide your consent."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261218121829/https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0
+  model-studio-privacy:
+    url: https://www.alibabacloud.com/help/en/model-studio/privacy-notice
+    title: "Model Studio Docs: Security certifications and privacy"
+    quote: "Alibaba Cloud strictly protects your data privacy and will never use your data for model training."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261217184746/https://www.alibabacloud.com/help/en/model-studio/privacy-notice
+  model-studio-team:
+    url: https://www.alibabacloud.com/help/en/model-studio/token-plan-permissions-and-usage
+    title: "Model Studio Docs: Token Plan permissions and usage policy"
+    quote: "Conversation data is not used for model training."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261202051313/https://www.alibabacloud.com/help/en/model-studio/token-plan-permissions-and-usage
+  model-studio-retention:
+    url: https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+    title: "Model Studio Docs: Data Retention Policy"
+    quote: "is retained for no more than 30 days, and the retention period may be extended where required by law or where necessary to protect the security of the service"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261224050721/https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+  model-studio-zdr:
+    url: https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+    title: "Model Studio Docs: Data Retention Policy"
+    quote: "Pay-as-you-go calls, as well as model inference calls under throughput reservation and dedicated deployment, support ZDR."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261224050721/https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+  model-studio-zdr-apply:
+    url: https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+    title: "Model Studio Docs: Data Retention Policy"
+    quote: "Enterprise customers engaged through Alibaba Cloud account managers can have their requirements assessed and apply to enable this feature."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261224050721/https://www.alibabacloud.com/help/en/model-studio/data-retention-policy
+  china-personal:
+    url: https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage
+    title: "Alibaba Cloud (China) Docs: Token Plan permissions and usage policy"
+    quote: "During use, model inputs and model-generated content are used for service improvement and model optimization."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230034754/https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage
+  china-coding:
+    url: https://help.aliyun.com/en/model-studio/coding-plan
+    title: "Alibaba Cloud (China) Docs: Coding plan overview"
+    quote: "you authorize use of your model inputs and generated content to improve the service and optimize models"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230034932/https://help.aliyun.com/en/model-studio/coding-plan
+  china-stopping:
+    url: https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage
+    title: "Alibaba Cloud (China) Docs: Token Plan permissions and usage policy"
+    quote: "Stopping use of the Personal Edition service terminates subsequent data authorization but does not cover data already authorized for use."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261230034754/https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage
+  qwen-deidentified:
+    url: https://qwen.ai/privacypolicy
+    title: "Qwen Privacy Policy"
+    quote: "In such cases, we use only de-identified data that cannot reasonably be linked to a particular individual."
+    read: 2026-12-30
+    by_hand: true
+  qwen-feedback:
+    url: https://qwen.ai/termsservice
+    title: "Qwen Service Agreement"
+    quote: "we will no longer use your content for model training, but feedback you provide regarding content will still be used for model training"
+    read: 2026-12-30
+    by_hand: true
+  qwen-feedback-saved:
+    url: https://qwen.ai/termsservice
+    title: "Qwen Service Agreement"
+    quote: "we will retain the corresponding conversation content and store it as part of the Feedback you provide"
+    read: 2026-12-30
+    by_hand: true
+  joint-training:
+    url: https://qwen.ai/qwencode
+    title: "Qwen: Qwen Code"
+    quote: "The new Qwen Code core contributes to joint training with Qwen models. Task traces connect training, execution strategies, and evaluation"
+    read: 2026-12-30
+    by_hand: true
+  no-own-training:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+    title: "Qwen Code Docs: Terms of Service and Privacy Notice"
+    quote: "Qwen Code itself does not use your prompts, code, or responses for model training."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261205091650/https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+  usage-default:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+    title: "Qwen Code Docs: Terms of Service and Privacy Notice"
+    quote: "Usage statistics are enabled by default for all authentication methods. This data collection is optional and can be disabled through configuration settings."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261205091650/https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+  usage-sent:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/
+    title: "Qwen Code Docs: Settings"
+    quote: "When usage statistics are enabled, events are sent to an Alibaba Cloud RUM collection endpoint."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261029094041/https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/
+  usage-no-content:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/
+    title: "Qwen Code Docs: Settings"
+    quote: "We do not log the content of your prompts or the responses from the model."
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261029094041/https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/
+  own-key:
+    url: https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+    title: "Qwen Code Docs: Terms of Service and Privacy Notice"
+    quote: "you are subject to the terms and privacy policies of your chosen API provider"
+    read: 2026-12-30
+    archive: https://web.archive.org/web/20261205091650/https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
