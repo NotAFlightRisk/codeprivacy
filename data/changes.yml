@@ -131,6 +131,15 @@
   source: "Factory release notes: CLI v1.16.0"
   quote: "Plans outside Enterprise can no longer turn session contents sync off, and the setting reads as locked"
 
+- date: 2026-11-18
+  tool: qwen-code
+  kind: policy
+  title: QwenCloud takes down its zero data retention page
+  summary: It said that prompts and replies weren't kept once you'd had the reply (apart from 7 days in its Responses API), and were never used to train Qwen's models. The address now opens a general security page that says neither, though its trust centre still says it doesn't train on them. There's no date on the change, but it was between 19 May and 18 November.
+  url: https://docs.qwencloud.com/developer-guides/security-compliance/data-security
+  source: "QwenCloud Docs: Data security & privacy"
+  before: https://web.archive.org/web/20260519121026/https://docs.qwencloud.com/developer-guides/security-compliance/zero-data-retention
+
 - date: 2026-11-09
   tool: opencode
   kind: policy
@@ -216,6 +225,15 @@
   url: https://ampcode.com/news/free-agent
   source: "Amp: Free Agent"
   quote: "we're now formally extending our zero and minimal data retention policy to all Amp users and workspaces, not just to our Enterprise tier"
+
+- date: 2026-09-10
+  tool: qwen-code
+  kind: policy
+  title: Qwen's terms start letting it train on your content by default
+  summary: The last version, from February, said that it wouldn't use your input or output to train models. Now it can, unless you email privacy@qwen.com to opt out. This covers Qwen Code when you sign in with a Qwen Plus or Pro subscription, but not the plans from QwenCloud or Alibaba Cloud.
+  url: https://qwen.ai/termsservice
+  source: "Qwen Service Agreement"
+  quote: "We may use content to provide, maintain, and improve the Services and to develop other products and Services, including to train models."
 
 - date: 2026-09-01
   tool: github-copilot
@@ -328,6 +346,15 @@
   url: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
   source: "GitHub Blog: Updates to GitHub Copilot interaction data usage policy"
   quote: "inputs, outputs, code snippets, and associated context—from Copilot Free, Pro, and Pro+ users will be used to train and improve our AI models unless they opt out"
+
+- date: 2026-04-15
+  tool: qwen-code
+  kind: policy
+  title: Qwen Code drops its free tier
+  summary: You used to get a free allowance by signing in with a Qwen account. You now need a paid plan from Qwen, QwenCloud or Alibaba Cloud, or a key for another provider.
+  url: https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/
+  source: "Qwen Code Docs: Terms of Service and Privacy Notice"
+  quote: "is separate from the legacy free Qwen OAuth allowance, which was discontinued on 2026-04-15"
 
 - date: 2026-04-12
   tool: trae
