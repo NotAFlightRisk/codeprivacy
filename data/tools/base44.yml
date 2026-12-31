@@ -69,8 +69,8 @@ plans:
         sources: [policy-enterprise, docs-enterprise]
     optout:
       value: not-stated
-      note: Base44's Enterprise page says that customers can opt out, but not how. Its docs say there's no setting, as it's automatic.
-      sources: [enterprise-optout, docs-no-setting]
+      note: Base44's Enterprise page says that you're opted out by default, but also that you "can opt out". Its docs say there's no setting, as it's automatic.
+      sources: [enterprise-default, docs-no-setting]
     retention:
       value: until-deleted
       note: Base44's privacy policy keeps your information while your account's active, and its docs say that a deleted app is gone for good after 30 days.
@@ -155,10 +155,10 @@ sources:
     title: "Base44 docs: Plans"
     quote: "Business and Enterprise are Base44’s Enterprise plans, for organizations that need security, governance, and compliance controls."
     read: 2026-12-31
-  enterprise-optout:
+  enterprise-default:
     url: https://base44.com/enterprise
-    title: "Base44 Enterprise"
-    quote: "Enterprise customers can opt out of having their workspace data used to train AI models."
+    title: "Base44 Enterprise, FAQ"
+    quote: "Enterprise workspaces are opted out of model training by default."
     read: 2026-12-31
   policy-enterprise:
     url: https://docs.base44.com/Community-and-support/generative-ai-policy
