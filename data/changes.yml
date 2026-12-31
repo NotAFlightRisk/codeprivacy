@@ -121,6 +121,15 @@
   source: "Google Workspace Updates: Simplify and manage Google Antigravity usage for Google Workspace accounts"
   quote: "Your Workspace content is not used to train foundational Gemini models without explicit permission."
 
+- date: 2026-11-30
+  tool: bolt
+  kind: policy
+  title: Bolt stops offering Pro users free usage in return for training data
+  summary: Forge gave you extra usage on open-source models if you agreed to share those sessions for training. It's only on the Lite plan now, which has closed to new customers. If you used it on Pro, your consent still stands until you ask Bolt to withdraw it.
+  url: https://support.bolt.new/release-notes
+  source: "Bolt docs: Release notes"
+  quote: "The Bolt Forge research preview ended on November 30. Forge is now available only on the Lite plan."
+
 - date: 2026-11-21
   tool: warp
   kind: policy
@@ -206,6 +215,15 @@
   source: "Warp docs: Privacy and data control"
   quote: "Configurable Secret Redaction is disabled by default and masks content that matches your patterns before AI requests are sent."
   before: https://web.archive.org/web/20260829122635/https://docs.warp.dev/support-and-community/privacy-and-security/privacy
+
+- date: 2026-10-07
+  tool: bolt
+  kind: policy
+  title: Bolt can train on your code by default, and license datasets made from it
+  summary: Bolt's new terms cover Free and Pro, and you can switch both off with the Model training setting in your account. They leave out Teams, Enterprise and accounts in the EEA, the UK and Switzerland. Bolt says it de-identifies the datasets before anyone else gets them.
+  url: https://support.bolt.new/release-notes
+  source: "Bolt docs: Release notes"
+  quote: "A new Model training setting in your account settings lets you choose whether Bolt can use your projects and chats to train AI models. It’s on by default"
 
 - date: 2026-09-16
   tool: kiro
@@ -301,6 +319,15 @@
   source: "Cognition: Platform Terms of Service (June 2026)"
   quote: "Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out"
   before: https://web.archive.org/web/20260531023015/https://windsurf.com/terms-of-service-teams
+
+- date: 2026-06-29
+  tool: base44
+  kind: policy
+  title: Base44 brings out its own model, trained on what people build with it
+  summary: Base 1 is the first model Base44 has made itself. Its docs now say that data from every plan except Enterprise can be used for training, with no setting to opt out.
+  url: https://docs.base44.com/changelog/product
+  source: "Base44 changelog"
+  quote: "Base44’s first in-house model, trained on real building patterns from across the platform."
 
 - date: 2026-06-19
   tool: continue
