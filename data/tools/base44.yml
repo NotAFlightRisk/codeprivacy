@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Base44
+vendor: Wix
+kind: assistant
+site: https://base44.com/
+domains: [base44.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Base44's terms let it train AI models on your prompts and code, and its docs say that covers every plan except Enterprise.
+      sources: [terms-training, docs-plans]
+    optout:
+      value: nobody
+      note: Base44 says that it comes down to your plan, and that there's no setting to opt out with.
+      sources: [docs-depends, docs-no-setting]
+    retention:
+      value: until-deleted
+      note: Base44's privacy policy keeps your information while your account's active, and its docs say that a deleted app is gone for good after 30 days.
+      sources: [policy-retention, app-deletion]
+    zdr: { value: no-offer }
+  - id: paid
+    label: Starter, Builder, Pro and Elite
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Base44's terms let it train AI models on your prompts and code, and its docs say that covers every plan except Enterprise.
+      sources: [terms-training, docs-plans]
+    optout:
+      value: nobody
+      note: Base44 says that it comes down to your plan, and that there's no setting to opt out with.
+      sources: [docs-depends, docs-no-setting]
+    retention:
+      value: until-deleted
+      note: Base44's privacy policy keeps your information while your account's active, and its docs say that a deleted app is gone for good after 30 days.
+      sources: [policy-retention, app-deletion]
+    zdr: { value: no-offer }
+  - id: business
+    label: Business
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Base44's terms let it train AI models on your prompts and code, and its docs say that covers every plan except Enterprise.
+      sources: [terms-training, docs-plans]
+    optout:
+      value: nobody
+      note: Base44 says that it comes down to your plan, and that there's no setting to opt out with.
+      sources: [docs-depends, docs-no-setting]
+    retention:
+      value: until-deleted
+      note: Base44's privacy policy keeps your information while your account's active, and its docs say that a deleted app is gone for good after 30 days.
+      sources: [policy-retention, app-deletion]
+    zdr: { value: no-offer }
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: default-on
+      note: Base44's pages disagree - its public terms allow training and don't leave any plan out, but its AI policy and docs say that Enterprise is left out automatically.
+      sources: [terms-training]
+      conflict:
+        value: never
+        sources: [policy-enterprise, docs-enterprise]
+    optout:
+      value: not-stated
+      note: Base44's Enterprise page says that customers can opt out, but not how. Its docs say there's no setting, as it's automatic.
+      sources: [enterprise-optout, docs-no-setting]
+    retention:
+      value: until-deleted
+      note: Base44's privacy policy keeps your information while your account's active, and its docs say that a deleted app is gone for good after 30 days.
+      sources: [policy-retention, app-deletion]
+    zdr: { value: no-offer }
+gotchas:
+  - text: Base44's docs call Business an "Enterprise plan" in places, but Business isn't left out of training. Only the plan that's actually called Enterprise is.
+    sources: [docs-two-plans, docs-plans]
+  - text: Moving to Enterprise only covers you from that day on. The policy doesn't say what happens to anything from before.
+    sources: [policy-from-date]
+  - text: It isn't only code. Base44's list of what it trains on has your prompts, chats, data and images in it too.
+    sources: [policy-sources]
+  - text: The licence you give Base44 over your content is perpetual and irrevocable, and the terms let it use that content in its own marketing too.
+    sources: [terms-licence, terms-marketing]
+  - text: Base44's Trust Center says that monthly backups are kept for a year, so a deleted app could still be in one of those.
+    sources: [trust-backups]
+looked:
+  - https://base44.com/pricing
+  - https://base44.com/enterprise
+  - https://base44.com/resources/security
+  - https://base44.com/about-us/legal/terms-of-service
+  - https://base44.com/about-us/legal/privacy-policy
+  - https://base44.com/about-us/legal/dpa
+  - https://trust.base44.com/
+  - https://docs.base44.com/Community-and-support/Privacy-and-security
+  - https://docs.base44.com/Community-and-support/generative-ai-policy
+  - https://docs.base44.com/Community-and-support/ai-service-providers
+  - https://docs.base44.com/Account-and-billing/Billing-and-plans
+  - https://docs.base44.com/documentation/account-and-billing/new-plans-and-workspaces
+  - https://docs.base44.com/documentation/account-and-billing/deleting-your-account
+  - https://docs.base44.com/documentation/using-your-workspaces/managing-your-workspace-apps
+  - https://docs.base44.com/Enterprise/Base44-for-enterprises
+  - https://docs.base44.com/changelog/product
+sources:
+  terms-training:
+    url: https://base44.com/about-us/legal/terms-of-service
+    title: "Base44 Terms of Service, section 4.2"
+    quote: "train Company software tools (e.g. artificial intelligence and machine learning models)"
+    read: 2026-12-31
+  terms-licence:
+    url: https://base44.com/about-us/legal/terms-of-service
+    title: "Base44 Terms of Service, section 4.2"
+    quote: "an irrevocable, non-exclusive, worldwide, royalty-free, perpetual, fully paid, sub-licensable right and license"
+    read: 2026-12-31
+  terms-marketing:
+    url: https://base44.com/about-us/legal/terms-of-service
+    title: "Base44 Terms of Service, section 4.2"
+    quote: "Customer hereby allows Company to use in perpetuity, worldwide and free of charge, any version of Customer Data (or any part thereof) for any of Company's marketing and promotional activities"
+    read: 2026-12-31
+  policy-retention:
+    url: https://base44.com/about-us/legal/privacy-policy
+    title: "Base44 Privacy Policy"
+    quote: "We may retain your Personal Information for as long as your account is not deactivated, or as otherwise needed to provide you with our Services."
+    read: 2026-12-31
+  docs-depends:
+    url: https://docs.base44.com/Community-and-support/Privacy-and-security
+    title: "Base44 docs: Privacy and security"
+    quote: "Whether Base44 can use your workspace data to train AI models depends on your plan."
+    read: 2026-12-31
+  docs-plans:
+    url: https://docs.base44.com/Community-and-support/Privacy-and-security
+    title: "Base44 docs: Privacy and security"
+    quote: "All other plans, including Business: your data can be used to train AI models."
+    read: 2026-12-31
+  docs-enterprise:
+    url: https://docs.base44.com/Community-and-support/Privacy-and-security
+    title: "Base44 docs: Privacy and security"
+    quote: "Enterprise: your data is not used to train AI models. The exclusion is built in and applies automatically as soon as your workspace is on Enterprise."
+    read: 2026-12-31
+  docs-no-setting:
+    url: https://docs.base44.com/Community-and-support/Privacy-and-security
+    title: "Base44 docs: Privacy and security"
+    quote: "There is no opt-out setting to find or switch on."
+    read: 2026-12-31
+  app-deletion:
+    url: https://docs.base44.com/Community-and-support/Privacy-and-security
+    title: "Base44 docs: Privacy and security"
+    quote: "Deleted apps stay in Recently deleted for 30 days, where you can restore them. After 30 days, they’re permanently deleted"
+    read: 2026-12-31
+  docs-two-plans:
+    url: https://docs.base44.com/Account-and-billing/Billing-and-plans
+    title: "Base44 docs: Plans"
+    quote: "Business and Enterprise are Base44’s Enterprise plans, for organizations that need security, governance, and compliance controls."
+    read: 2026-12-31
+  enterprise-optout:
+    url: https://base44.com/enterprise
+    title: "Base44 Enterprise"
+    quote: "Enterprise customers can opt out of having their workspace data used to train AI models."
+    read: 2026-12-31
+  policy-enterprise:
+    url: https://docs.base44.com/Community-and-support/generative-ai-policy
+    title: "Base44's Generative AI Policy"
+    quote: "Base44 does not use data from workspaces on the Base44 Enterprise plan to develop, train, retrain, fine-tune, or substantially modify generative AI models."
+    read: 2026-12-31
+  policy-from-date:
+    url: https://docs.base44.com/Community-and-support/generative-ai-policy
+    title: "Base44's Generative AI Policy"
+    quote: "It applies from the date the workspace moves to the Enterprise plan."
+    read: 2026-12-31
+  policy-sources:
+    url: https://docs.base44.com/Community-and-support/generative-ai-policy
+    title: "Base44's Generative AI Policy"
+    quote: "User-generated content, such as prompts, conversations, application code, data, related context, images and page layouts, and AI-generated responses"
+    read: 2026-12-31
+  trust-backups:
+    url: https://trust.base44.com/
+    title: "Base44 Trust Center: What is your data retention policy?"
+    quote: "Weekly backups are retained for 30 days, and monthly backups are retained for 1 year."
+    read: 2026-12-31

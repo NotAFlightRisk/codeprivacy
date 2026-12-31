@@ -320,6 +320,15 @@
   quote: "Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out"
   before: https://web.archive.org/web/20260531023015/https://windsurf.com/terms-of-service-teams
 
+- date: 2026-06-29
+  tool: base44
+  kind: policy
+  title: Base44 brings out its own model, trained on what people build with it
+  summary: Base 1 is the first model Base44 has made itself. Its docs now say that data from every plan except Enterprise can be used for training, with no setting to opt out.
+  url: https://docs.base44.com/changelog/product
+  source: "Base44 changelog"
+  quote: "Base44’s first in-house model, trained on real building patterns from across the platform."
+
 - date: 2026-06-19
   tool: continue
   kind: policy
