@@ -1,0 +1,258 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Bolt
+vendor: StackBlitz
+kind: assistant
+site: https://bolt.new/
+domains: [bolt.new, stackblitz.com]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Bolt's terms let it train AI models on your prompts and code unless you opt out, and its docs say that the setting starts on.
+      sources: [terms-training, settings-default]
+    optout:
+      value: you
+      note: Bolt says you can switch it off in your account settings on any plan, but that doesn't undo any training it's already done.
+      sources: [terms-optout, terms-unwind]
+    retention:
+      value: until-deleted
+      note: Bolt's privacy policy keeps your content while your account's active, and its docs say deleting a project is permanent. Its Trust Center says prompts go after 90 days.
+      sources: [policy-retention, project-deletion]
+      conflict:
+        value: 90 days
+        sources: [trust-prompts]
+    zdr: { value: no-offer }
+  - id: pro
+    label: Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Bolt's terms let it train AI models on your prompts and code unless you opt out, and its docs say that the setting starts on.
+      sources: [terms-training, settings-default]
+    optout:
+      value: you
+      note: Bolt says you can switch it off in your account settings on any plan, but that doesn't undo any training it's already done.
+      sources: [terms-optout, terms-unwind]
+    retention:
+      value: until-deleted
+      note: Bolt's privacy policy keeps your content while your account's active, and its docs say deleting a project is permanent. Its Trust Center says prompts go after 90 days.
+      sources: [policy-retention, project-deletion]
+      conflict:
+        value: 90 days
+        sources: [trust-prompts]
+    zdr: { value: no-offer }
+  - id: teams
+    label: Teams
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Bolt's privacy policy says it only trains on a team's content if an admin has turned that on. Its terms leave Teams out altogether.
+      sources: [policy-admin]
+      conflict:
+        value: never
+        sources: [terms-excluded]
+    retention:
+      value: until-deleted
+      note: Bolt's privacy policy keeps your content while your account's active, and its docs say deleting a project is permanent. Its Trust Center says prompts go after 90 days.
+      sources: [policy-retention, project-deletion]
+      conflict:
+        value: 90 days
+        sources: [trust-prompts]
+    zdr: { value: no-offer }
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Bolt's privacy policy says it only trains on an organisation's content if an admin has turned that on. Its terms leave Enterprise out altogether.
+      sources: [policy-admin]
+      conflict:
+        value: never
+        sources: [terms-excluded]
+    retention:
+      value: until-deleted
+      note: Bolt's privacy policy keeps your content while your account's active, and its docs say deleting a project is permanent. Its Trust Center says prompts go after 90 days.
+      sources: [policy-retention, project-deletion]
+      conflict:
+        value: 90 days
+        sources: [trust-prompts]
+    zdr:
+      value: no-offer
+      note: Bolt says that Enterprise can run in your own AWS or Azure, so your code and prompts never leave it. None of its pages mention zero retention.
+      sources: [enterprise-own-cloud]
+  - id: lite
+    label: Lite
+    type: individual
+    price: paid
+    closed: true
+    trains:
+      value: default-on
+      note: Lite only comes with the Forge agent, and Bolt says you have to agree to share your data for training before you can use it.
+      sources: [forge-consent, forge-only]
+    optout:
+      value: nobody
+      note: Bolt says the opt-out doesn't cover Forge while it's on, and that you stop by changing plan. You can withdraw your consent for past sessions by email.
+      sources: [forge-optout, forge-stop]
+    retention:
+      value: until-deleted
+      note: Bolt's privacy policy keeps your content while your account's active, and its docs say deleting a project is permanent. Its Trust Center says prompts go after 90 days.
+      sources: [policy-retention, project-deletion]
+      conflict:
+        value: 90 days
+        sources: [trust-prompts]
+    zdr: { value: no-offer }
+gotchas:
+  - text: The same terms let Bolt make datasets from your prompts and code, and license them to other companies for money. It says it de-identifies them first, and the same opt-out covers both.
+    sources: [terms-datasets, terms-optout]
+  - text: Work from before 7 October 2026 isn't used, until you prompt Bolt in an old project. The code it processes then counts as new.
+    sources: [old-projects, old-content]
+  - text: If you used Forge on Pro before it ended on 30 November, switching agent didn't withdraw your consent. You have to ask Bolt to stop using those sessions.
+    sources: [forge-withdraw, forge-ended]
+  - text: Bolt's security page says that Teams and Enterprise customers "under an MSA or DPA" are left out of training. Its terms don't ask for either.
+    sources: [security-contract, terms-excluded]
+  - text: None of the training applies to accounts in the EEA, the UK or Switzerland. Bolt works out where you are from things like your billing address and network.
+    sources: [policy-region, policy-location]
+looked:
+  - https://bolt.new/pricing
+  - https://bolt.new/enterprise
+  - https://bolt.new/platform/security
+  - https://bolt.new/blog/what-is-bolt-forge
+  - https://trust.bolt.new/
+  - https://stackblitz.com/terms-of-service
+  - https://stackblitz.com/terms-of-service-2026-09-22
+  - https://stackblitz.com/terms-of-service-2026-09-14
+  - https://stackblitz.com/privacy-policy
+  - https://stackblitz.com/privacy-policy-2026-09-22
+  - https://stackblitz.com/privacy-policy-2026-09-14
+  - https://stackblitz.com/privacy-policy-2026-05-12
+  - https://stackblitz.com/acceptable-use-policy
+  - https://support.bolt.new/account/bolt-forge
+  - https://support.bolt.new/account/account-management
+  - https://support.bolt.new/account/corporate-commercial
+  - https://support.bolt.new/settings/account-settings
+  - https://support.bolt.new/settings/team-settings
+  - https://support.bolt.new/settings/workspace-settings
+  - https://support.bolt.new/teams/manage-team
+  - https://support.bolt.new/managing-projects/projects-files
+  - https://support.bolt.new/managing-projects/rollback-backup
+  - https://support.bolt.new/reference/intro-llms
+  - https://support.bolt.new/reference/faq
+  - https://support.bolt.new/release-notes
+sources:
+  terms-training:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(a)"
+    quote: "to train, fine-tune, evaluate, benchmark, and improve artificial-intelligence models developed by or for Stackblitz"
+    read: 2026-12-31
+  terms-datasets:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(b)"
+    quote: "to prepare, market, license, and distribute datasets derived from Bolt Model Development Content that is eligible under Section 3.5(d) to third parties, including for compensation"
+    read: 2026-12-31
+  terms-optout:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(c)"
+    quote: "you may opt out of the uses described in Sections 3.5(a) and 3.5(b) at any time, free of charge and regardless of your plan, through your account settings"
+    read: 2026-12-31
+  terms-unwind:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(c)"
+    quote: "An opt-out or withdrawal does not, by itself, unwind processing completed before the request, models already trained, or datasets already delivered to licensees"
+    read: 2026-12-31
+  terms-excluded:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(h), Excluded Accounts"
+    quote: "organization-managed accounts, including Teams and Enterprise workspaces"
+    read: 2026-12-31
+  old-content:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.5(d)"
+    quote: "the content submitted to or processed by Bolt AI Features at that time, together with the resulting AI Output and interaction data, is eligible"
+    read: 2026-12-31
+  forge-optout:
+    url: https://stackblitz.com/terms-of-service
+    title: "StackBlitz Terms of Service, section 3.6"
+    quote: "The opt-out in Section 3.5(c) does not apply to Forge Content while Forge is enabled"
+    read: 2026-12-31
+  policy-admin:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 5.C, Excluded Accounts"
+    quote: "or to organization-managed accounts except to the extent the organization’s administrator has enabled such uses and we have provided any notice and choices required by applicable law"
+    read: 2026-12-31
+  policy-region:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 5.C"
+    quote: "These practices also do not apply to accounts located in the European Economic Area, the United Kingdom, or Switzerland"
+    read: 2026-12-31
+  policy-location:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 5.C"
+    quote: "We determine an account’s location from billing address, account country, network location, and other information available to us"
+    read: 2026-12-31
+  policy-retention:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 11"
+    quote: "Personal information and user content associated with an account are retained while the account remains active."
+    read: 2026-12-31
+  forge-stop:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 5.C, Bolt Forge"
+    quote: "on a plan in which Forge is the only AI mode, by changing your plan (including to a free plan)"
+    read: 2026-12-31
+  forge-withdraw:
+    url: https://stackblitz.com/privacy-policy
+    title: "StackBlitz Privacy Policy, section 5.C, Bolt Forge"
+    quote: "Stopping use of Forge ends the collection of new Forge Content but does not by itself withdraw your consent"
+    read: 2026-12-31
+  settings-default:
+    url: https://support.bolt.new/settings/account-settings
+    title: "Bolt docs: Account settings, Model training"
+    quote: "Controls whether Bolt can use your projects and chats to train AI models. Default is on, except for accounts based in the EU, UK, or Switzerland"
+    read: 2026-12-31
+  old-projects:
+    url: https://support.bolt.new/settings/account-settings
+    title: "Bolt docs: Account settings, Model training"
+    quote: "including older content you submit to one of Bolt’s AI features (for example, by prompting Bolt in an existing project) on or after that date"
+    read: 2026-12-31
+  project-deletion:
+    url: https://support.bolt.new/managing-projects/projects-files
+    title: "Bolt docs: Manage your projects"
+    quote: "Deleting a project permanently removes the project and all its data, including your chat history, project files, and database."
+    read: 2026-12-31
+  forge-consent:
+    url: https://support.bolt.new/account/bolt-forge
+    title: "Bolt docs: Bolt Forge"
+    quote: "Because using Forge shares your data to help train open-source models, you must agree to this before sending any prompts."
+    read: 2026-12-31
+  forge-only:
+    url: https://support.bolt.new/account/bolt-forge
+    title: "Bolt docs: Bolt Forge"
+    quote: "Forge is the only agent available on the Lite plan."
+    read: 2026-12-31
+  forge-ended:
+    url: https://support.bolt.new/release-notes
+    title: "Bolt docs: Release notes"
+    quote: "The Bolt Forge research preview ended on November 30. Forge is now available only on the Lite plan."
+    read: 2026-12-31
+  security-contract:
+    url: https://bolt.new/platform/security
+    title: "Bolt: Security"
+    quote: "Enterprise and Team customers under an MSA or DPA are excluded from model training and data sharing."
+    read: 2026-12-31
+  enterprise-own-cloud:
+    url: https://bolt.new/enterprise
+    title: "Bolt: Enterprise, BYOK Deployment"
+    quote: "Your code and prompts never leave your infrastructure"
+    read: 2026-12-31
+  trust-prompts:
+    url: https://trust.bolt.new/
+    title: "Bolt Trust Center, Data Erasure"
+    quote: "User prompts are logged for 90 days and then permanently deleted from all systems."
+    read: 2026-12-31
+    by_hand: true
