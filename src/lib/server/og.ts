@@ -150,7 +150,7 @@ async function render(node: Node) {
     name: 'Hanken Grotesk',
     data: readFileSync(
       resolve(
-        `node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-${weight}-normal.woff`
+        `node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-${weight}-normal.woff2`
       )
     ),
     weight,
