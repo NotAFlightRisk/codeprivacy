@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Kimi Code
+vendor: Moonshot AI
+kind: assistant
+site: https://www.kimi.ai/code
+domains: [kimi.ai, kimi.com]
+plans:
+  - id: individual
+    label: Plus, Pro, Max and Ultra
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Kimi's terms let it train on what you send and the replies, unless you opt out.
+      sources: [terms-training, policy-training]
+    optout:
+      value: you
+      note: Kimi says that you can opt out by emailing membership@moonshot.ai, and that it only counts for training from then on.
+      sources: [terms-optout, terms-prospective]
+    retention:
+      value: as-needed
+      note: Kimi's privacy policy says it keeps your data for as long as it's needed, and doesn't give a time limit.
+      sources: [policy-retention]
+    zdr:
+      value: no-offer
+      note: Kimi's pricing page only lists it for Enterprise.
+      sources: [pricing-zdr]
+  - id: team
+    label: Team
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Kimi's business agreement says it won't, unless you expressly allow it or the law requires it. Its business page says that it never does.
+      sources: [business-training, pricing-training]
+      conflict:
+        value: never
+        sources: [business-page, pricing-faq]
+    retention:
+      value: not-stated
+      note: Kimi's business agreement leaves this to its documentation and your order, and we couldn't find a time limit in the documentation.
+      sources: [business-retention]
+    zdr:
+      value: no-offer
+      note: Kimi's pricing page only lists it for Enterprise.
+      sources: [pricing-zdr]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: Kimi's business agreement says it won't, unless you expressly allow it or the law requires it. Its business page says that it never does.
+      sources: [business-training, pricing-training]
+      conflict:
+        value: never
+        sources: [business-page, pricing-faq]
+    retention:
+      value: not-stated
+      note: Kimi's business agreement leaves this to its documentation and your order, and we couldn't find a time limit in the documentation.
+      sources: [business-retention]
+    zdr:
+      value: contract
+      note: Kimi lists zero data retention as an optional extra on Enterprise, which is sold through its sales team.
+      sources: [pricing-zdr, pricing-quote]
+  - id: api-key
+    label: Kimi Open Platform API key
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Kimi's API terms allow it unless you've agreed otherwise in writing. Its docs say that it doesn't train on enterprise customers' data by default.
+      sources: [platform-training, platform-unless]
+      conflict:
+        value: opt-in
+        sources: [platform-docs-training]
+    optout:
+      value: not-stated
+      note: Kimi's API terms only say that you can ask about an enterprise arrangement or a written agreement, if you need limits on training.
+      sources: [platform-training]
+    retention:
+      value: not-stated
+      note: Kimi's API terms only say that it deletes your content once your account has ended.
+      sources: [platform-deletion]
+    zdr:
+      value: approval
+      note: Kimi says that enterprise customers can ask its sales team for it, and that it doesn't cover everything, such as images you upload as files.
+      sources: [platform-zdr, platform-zdr-exceptions]
+gotchas:
+  - text: On personal plans, Kimi says that it may use the session and logs you send with feedback to improve its models. You can attach your codebase as well, which it says is only used for diagnosis.
+    sources: [feedback-models, feedback-codebase]
+  - text: Which site you sign in to matters. kimi.ai is for people outside mainland China. kimi.com has its own terms, and its privacy policy says that personal information is stored in China.
+    sources: [region-signin, terms-mainland, china-storage]
+  - text: The command line tool sends anonymous telemetry by default. Kimi says you can turn it off by setting KIMI_DISABLE_TELEMETRY to 1.
+    sources: [telemetry-default, telemetry-off]
+  - text: If you use Remote Control to carry on from another device, Kimi says that it goes through its own relay service.
+    sources: [remote-relay]
+looked:
+  - https://www.kimi.ai/code
+  - https://www.kimi.ai/membership/pricing
+  - https://www.kimi.ai/business
+  - https://www.kimi.ai/user/agreement/modelUse?version=v2
+  - https://www.kimi.ai/user/agreement/userPrivacy?version=v2
+  - https://www.kimi.ai/user/agreement/business-service-agreement-overseas
+  - https://www.kimi.ai/tns/transparency
+  - https://www.kimi.ai/help/kimi-business/kimi-business
+  - https://www.kimi.ai/help/kimi-business/kimi-business-faq
+  - https://www.kimi.ai/help/others/account-deletion
+  - https://www.kimi.com/user/agreement/userPrivacy?version=v2
+  - https://www.kimi.com/code/docs/en/kimi-code/membership.html
+  - https://www.kimi.com/code/docs/en/kimi-code/faq.html
+  - https://www.kimi.com/code/docs/en/kimi-code/feedback.html
+  - https://www.kimi.com/code/docs/en/kimi-code/contact-and-feedback.html
+  - https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html
+  - https://platform.kimi.ai/docs/agreement/modeluse
+  - https://platform.kimi.ai/docs/agreement/userprivacy
+  - https://platform.kimi.ai/docs/guide/zero-data-retention
+sources:
+  terms-training:
+    url: https://www.kimi.ai/user/agreement/modelUse?version=v2
+    title: "Kimi Terms of Service, section 3"
+    quote: "subject to your training opt-out below, use Content to train, evaluate, and improve the Services"
+    read: 2026-12-31
+    by_hand: true
+  terms-optout:
+    url: https://www.kimi.ai/user/agreement/modelUse?version=v2
+    title: "Kimi Terms of Service, section 3"
+    quote: "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai."
+    read: 2026-12-31
+    by_hand: true
+  terms-prospective:
+    url: https://www.kimi.ai/user/agreement/modelUse?version=v2
+    title: "Kimi Terms of Service, section 3"
+    quote: "Opt-out applies prospectively only and does not require us to delete or remove Content already used in prior training cycles."
+    read: 2026-12-31
+    by_hand: true
+  terms-mainland:
+    url: https://www.kimi.ai/user/agreement/modelUse?version=v2
+    title: "Kimi Terms of Service"
+    quote: "Users located within the mainland of the People's Republic of China should visit kimi.com and review the applicable terms of service."
+    read: 2026-12-31
+    by_hand: true
+  policy-training:
+    url: https://www.kimi.ai/user/agreement/userPrivacy?version=v2
+    title: "Kimi Privacy Policy, section 1: User Content"
+    quote: "We process this information to provide and improve the Services, including training and optimizing our artificial intelligence (“AI”) models."
+    read: 2026-12-31
+    by_hand: true
+  policy-retention:
+    url: https://www.kimi.ai/user/agreement/userPrivacy?version=v2
+    title: "Kimi Privacy Policy, section 7"
+    quote: "We retain your personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy"
+    read: 2026-12-31
+    by_hand: true
+  pricing-zdr:
+    url: https://www.kimi.ai/membership/pricing?tab=business
+    title: "Kimi pricing: Enterprise"
+    quote: "Zero data retention (optional)"
+    read: 2026-12-31
+    by_hand: true
+  pricing-quote:
+    url: https://www.kimi.ai/membership/pricing?tab=business
+    title: "Kimi pricing: Enterprise"
+    quote: "Contact sales for a custom quote"
+    read: 2026-12-31
+    by_hand: true
+  pricing-training:
+    url: https://www.kimi.ai/membership/pricing?tab=business
+    title: "Kimi pricing: Team"
+    quote: "Your business data isn’t used for training by default"
+    read: 2026-12-31
+    by_hand: true
+  pricing-faq:
+    url: https://www.kimi.ai/membership/pricing?tab=business
+    title: "Kimi pricing: difference between the Business and Individual plans"
+    quote: "business data is not used for model training"
+    read: 2026-12-31
+    by_hand: true
+  business-training:
+    url: https://www.kimi.ai/user/agreement/business-service-agreement-overseas
+    title: "Kimi Business Supplement, section 5.3"
+    quote: "to train, optimize, or improve our artificial intelligence models, unless Customer provides express authorization or such use is required by applicable law"
+    read: 2026-12-31
+    by_hand: true
+  business-retention:
+    url: https://www.kimi.ai/user/agreement/business-service-agreement-overseas
+    title: "Kimi Business Supplement, section 15.3"
+    quote: "Customer Content retention, export, and deletion will be handled in accordance with the Product Documentation, applicable Order, and applicable law."
+    read: 2026-12-31
+    by_hand: true
+  business-page:
+    url: https://www.kimi.ai/business
+    title: "Kimi Business: Data security and privacy"
+    quote: "Enterprise data is stored independently in an isolated workspace, and your data is never used for training."
+    read: 2026-12-31
+  platform-training:
+    url: https://platform.kimi.ai/docs/agreement/modeluse
+    title: "Terms of Service for Kimi OpenPlatform, section 4"
+    quote: "Customer who requires restrictions on the use of Customer Content for training or improving Moonshot AI models may contact Moonshot AI to discuss available enterprise arrangements or separate written agreements."
+    read: 2026-12-31
+  platform-unless:
+    url: https://platform.kimi.ai/docs/agreement/modeluse
+    title: "Terms of Service for Kimi OpenPlatform, section 4"
+    quote: "Unless otherwise expressly agreed in writing, Customer Content may be used for the foregoing purposes."
+    read: 2026-12-31
+  platform-deletion:
+    url: https://platform.kimi.ai/docs/agreement/modeluse
+    title: "Terms of Service for Kimi OpenPlatform, section 11"
+    quote: "After your service is terminated, we will delete your content and data in accordance with the requirements of applicable laws and regulations."
+    read: 2026-12-31
+  platform-docs-training:
+    url: https://platform.kimi.ai/docs/guide/zero-data-retention
+    title: "Kimi API Platform docs: Zero Data Retention"
+    quote: "By default, the Kimi Open Platform does not use enterprise customer data to train models."
+    read: 2026-12-31
+  platform-zdr:
+    url: https://platform.kimi.ai/docs/guide/zero-data-retention
+    title: "Kimi API Platform docs: Zero Data Retention"
+    quote: "ZDR is available on request to enterprise customers."
+    read: 2026-12-31
+  platform-zdr-exceptions:
+    url: https://platform.kimi.ai/docs/guide/zero-data-retention
+    title: "Kimi API Platform docs: Zero Data Retention"
+    quote: "ZDR cannot be guaranteed for images or videos submitted directly through the File Upload API"
+    read: 2026-12-31
+  feedback-models:
+    url: https://www.kimi.com/code/docs/en/kimi-code/feedback.html
+    title: "Kimi Code docs: About feedback collection"
+    quote: "For personal plans, we may use diagnostic information and session content related to your feedback to improve our models."
+    read: 2026-12-31
+  feedback-codebase:
+    url: https://www.kimi.com/code/docs/en/kimi-code/contact-and-feedback.html
+    title: "Kimi Code docs: Contact and Feedback"
+    quote: "also includes your codebase for deeper diagnosis; sensitive files (.env, config files, secret keys) are automatically excluded, and attachments are used only for diagnosis and never shared"
+    read: 2026-12-31
+  region-signin:
+    url: https://www.kimi.com/code/docs/en/kimi-code-desktop/getting-started.html
+    title: "Kimi Code docs: Desktop quick start"
+    quote: "The sign-in site depends on your region: kimi.com for mainland China and kimi.ai for other regions."
+    read: 2026-12-31
+  china-storage:
+    url: https://www.kimi.com/user/agreement/userPrivacy?version=v2
+    title: "Kimi Privacy Policy for mainland China, section 5.1"
+    quote: "We store your personal information within the territory of the People's Republic of China."
+    read: 2026-12-31
+    by_hand: true
+  telemetry-default:
+    url: https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html
+    title: "Kimi Code docs: Configuration files"
+    quote: "Whether anonymous telemetry is enabled; disabled only when explicitly set to false"
+    read: 2026-12-31
+  telemetry-off:
+    url: https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html
+    title: "Kimi Code docs: Environment variables"
+    quote: "Set to 1 to turn off anonymous telemetry reporting"
+    read: 2026-12-31
+  remote-relay:
+    url: https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html
+    title: "Kimi Code docs: Remote Control"
+    quote: "remote access goes through the Kimi relay service"
+    read: 2026-12-31
