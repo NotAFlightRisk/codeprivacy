@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Sourcery
+vendor: Sourcery
+kind: assistant
+site: https://www.sourcery.ai/
+domains: [sourcery.ai]
+plans:
+  - id: open-source
+    label: Open Source
+    type: individual
+    price: free
+    trains:
+      value: never
+      note: Sourcery says that none of your code is used to train any model, by it or by the companies whose models it uses.
+      sources: [docs-training, agreement-providers]
+    retention:
+      value: 30 days
+      note: Sourcery says it deletes your code straight after the review, but its data agreement lets model providers keep what they're sent for up to 30 days.
+      sources: [retention-code, agreement-providers]
+    zdr:
+      value: never
+      note: Sourcery's privacy policy says that you need a paid licence to ask for zero retention.
+      sources: [policy-zdr]
+  - id: team
+    label: Team, Scale and Max
+    type: team
+    price: paid
+    trains:
+      value: never
+      note: Sourcery says that none of your code is used to train any model, by it or by the companies whose models it uses.
+      sources: [docs-training, agreement-providers]
+    retention:
+      value: 30 days
+      note: Sourcery says it deletes your code straight after the review, but its data agreement lets model providers keep what they're sent for up to 30 days.
+      sources: [retention-code, agreement-providers]
+    zdr:
+      value: approval
+      note: Sourcery says you can ask for all of its model providers to keep nothing. It says that it doesn't keep any of your code itself.
+      sources: [docs-zdr, docs-none]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Sourcery says that none of your code is used to train any model, by it or by the companies whose models it uses.
+      sources: [docs-training, agreement-providers]
+    retention:
+      value: 30 days
+      note: Sourcery says it deletes your code straight after the review, but its data agreement lets model providers keep what they're sent for up to 30 days.
+      sources: [retention-code, agreement-providers]
+    zdr:
+      value: approval
+      note: Sourcery says you can ask for all of its model providers to keep nothing. It says that it doesn't keep any of your code itself.
+      sources: [docs-zdr, docs-none]
+gotchas:
+  - text: Sourcery's docs say that your code goes to both OpenAI and Anthropic. The 30 days is for OpenAI, as they say that Anthropic keeps nothing.
+    sources: [docs-both, docs-openai]
+  - text: If you use Sourcery's assistant in your editor, it collects the messages you send to improve its answers, but not your code. It says that you can stop this by turning off telemetry.
+    sources: [terms-messages, terms-telemetry]
+  - text: Enterprise can use its own model deployment instead. Your code then goes to that provider, under your own agreement with them.
+    sources: [byo-enterprise, agreement-own-model]
+looked:
+  - https://www.sourcery.ai/pricing
+  - https://www.sourcery.ai/security
+  - https://www.sourcery.ai/terms
+  - https://www.sourcery.ai/privacy
+  - https://www.sourcery.ai/data-processing
+  - https://www.sourcery.ai/data-retention
+  - https://docs.sourcery.ai/trust/code-retention/
+  - https://docs.sourcery.ai/trust/llm-providers/
+  - https://docs.sourcery.ai/trust/bring-your-own-llm/
+  - https://docs.sourcery.ai/admin/plans/
+sources:
+  docs-training:
+    url: https://docs.sourcery.ai/trust/code-retention/
+    title: "Sourcery docs: Sourcery does not retain your code"
+    quote: "None of your code is used by OpenAI, Anthropic, or Sourcery to train any model."
+    read: 2026-12-31
+  docs-none:
+    url: https://docs.sourcery.ai/trust/code-retention/
+    title: "Sourcery docs: Sourcery does not retain your code"
+    quote: "Sourcery does not retain your code after a review"
+    read: 2026-12-31
+  docs-zdr:
+    url: https://docs.sourcery.ai/trust/code-retention/
+    title: "Sourcery docs: You can request a stricter setup"
+    quote: "If you need a zero-retention setup across all providers, want to use your own model deployments, or need a self-hosted version of Sourcery"
+    read: 2026-12-31
+  docs-openai:
+    url: https://docs.sourcery.ai/trust/llm-providers/
+    title: "Sourcery docs: LLM providers and data handling"
+    quote: "Anthropic retains nothing, and OpenAI retains data for no more than 30 days."
+    read: 2026-12-31
+  docs-both:
+    url: https://docs.sourcery.ai/trust/llm-providers/
+    title: "Sourcery docs: LLM providers and data handling"
+    quote: "Sourcery sends the relevant sections of the diff and the surrounding code context to two LLM providers, OpenAI and Anthropic."
+    read: 2026-12-31
+  byo-enterprise:
+    url: https://docs.sourcery.ai/trust/bring-your-own-llm/
+    title: "Sourcery docs: Bring your own LLM"
+    quote: "Available on the Enterprise plan. Sourcery sets it up for you on request."
+    read: 2026-12-31
+  agreement-providers:
+    url: https://www.sourcery.ai/data-processing
+    title: "Sourcery Data Processing Agreement, section 4"
+    quote: "None of these providers use Client data to train their models, and none retain it for more than 30 days."
+    read: 2026-12-31
+  agreement-own-model:
+    url: https://www.sourcery.ai/data-processing
+    title: "Sourcery Data Processing Agreement, section 4"
+    quote: "source code is sent to whichever provider that Client selects, under the Client’s own agreement with that provider"
+    read: 2026-12-31
+  retention-code:
+    url: https://www.sourcery.ai/data-retention
+    title: "Sourcery Data Retention Policy"
+    quote: "Deleted immediately after processing."
+    read: 2026-12-31
+  policy-zdr:
+    url: https://www.sourcery.ai/privacy
+    title: "Sourcery Privacy Policy"
+    quote: "These require a Sourcery Pro license and can be requested by contacting teams@sourcery.ai."
+    read: 2026-12-31
+  terms-messages:
+    url: https://www.sourcery.ai/terms
+    title: "Sourcery Terms and Conditions, section 3.4"
+    quote: "We collect the messages you send to the Coding Assistant to help us improve the quality of responses we can provide you with."
+    read: 2026-12-31
+  terms-telemetry:
+    url: https://www.sourcery.ai/terms
+    title: "Sourcery Terms and Conditions, section 3.4"
+    quote: "You can opt out of us collecting this information by disabling telemetry in your IDE"
+    read: 2026-12-31
