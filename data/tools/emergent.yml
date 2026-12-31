@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Emergent
+vendor: Emergent
+kind: assistant
+site: https://emergent.sh/
+domains: [emergent.sh]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Emergent's terms let it train on your code by default. Its privacy policy says that it needs your permission, but only for "general purpose AI models".
+      sources: [terms-training]
+      conflict:
+        value: opt-in
+        sources: [policy-training]
+    optout:
+      value: you
+      note: Emergent says that you can opt out at any time by telling it, and that it only counts for training from then on.
+      sources: [terms-optout, terms-prospective]
+    retention:
+      value: until-deleted
+      note: Emergent says it keeps them until you delete them or close your account. Closing it clears your data within 45 days, and backups within another 90.
+      sources: [policy-retention, policy-deletion]
+    zdr: { value: no-offer }
+  - id: paid
+    label: Standard and Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Emergent's terms let it train on your code by default. Its privacy policy says that it needs your permission, but only for "general purpose AI models".
+      sources: [terms-training]
+      conflict:
+        value: opt-in
+        sources: [policy-training]
+    optout:
+      value: you
+      note: Emergent says that you can opt out at any time by telling it, and that it only counts for training from then on.
+      sources: [terms-optout, terms-prospective]
+    retention:
+      value: until-deleted
+      note: Emergent says it keeps them until you delete them or close your account. Closing it clears your data within 45 days, and backups within another 90.
+      sources: [policy-retention, policy-deletion]
+    zdr: { value: no-offer }
+  - id: business
+    label: Business
+    type: team
+    price: quote
+    trains:
+      value: never
+      note: Emergent's data agreement rules out training on your prompts or the code made from them. Its terms allow it by default, but only as far as that agreement does.
+      sources: [dpa-training, dpa-prompt-data]
+      conflict:
+        value: default-on
+        sources: [terms-training, terms-defers]
+    retention:
+      value: until-deleted
+      note: Emergent says that a project you delete is gone within 45 days, and its data agreement says the same about the whole account.
+      sources: [help-deletion, dpa-retention]
+    zdr: { value: no-offer }
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Emergent's data agreement rules out training on your prompts or the code made from them. Its terms only say that Enterprise can opt out of it.
+      sources: [dpa-training, dpa-prompt-data]
+      conflict:
+        value: default-on
+        sources: [terms-training, terms-enterprise]
+    retention:
+      value: until-deleted
+      note: Emergent says that a project you delete is gone within 45 days, and its data agreement says the same about the whole account.
+      sources: [help-deletion, dpa-retention]
+    zdr: { value: no-offer }
+gotchas:
+  - text: Emergent says that projects you made on Free stay public after you upgrade, until you change each one in its settings.
+    sources: [help-public]
+  - text: Emergent's help centre says that its data agreement, which rules out training on your prompts, applies on every plan. Its privacy policy says that it's for Business and Enterprise.
+    sources: [help-every-plan, policy-plans]
+  - text: The data agreement lets Emergent train its models on data about how you use it, with no way to opt out. Your prompts and generated code don't count as that.
+    sources: [dpa-service-training, dpa-service-optout, dpa-prompt-code]
+  - text: On Free, Standard and Pro, Emergent looks at some prompts and replies to check their quality. It says you can email it to have your workspace left out.
+    sources: [policy-review, policy-exclude]
+  - text: The terms give Emergent a perpetual licence to use your content for its business purposes, and let it keep anonymised data made from it for good.
+    sources: [terms-licence, terms-anonymised]
+looked:
+  - https://emergent.sh/pricing
+  - https://emergent.sh/enterprise
+  - https://app.emergent.sh/terms-of-service
+  - https://app.emergent.sh/privacy-policy
+  - https://app.emergent.sh/dpa
+  - https://app.emergent.sh/subprocessors
+  - https://app.emergent.sh/cookie-policy
+  - https://help.emergent.sh/ai-model-training
+  - https://help.emergent.sh/privacy-gdpr-overview
+  - https://help.emergent.sh/data-processing-agreement
+  - https://help.emergent.sh/deletion-retention
+  - https://help.emergent.sh/where-your-data-is-stored
+  - https://help.emergent.sh/security-breach-audit
+  - https://help.emergent.sh/your-data-ownership
+  - https://help.emergent.sh/plans-the-free-tier
+  - https://help.emergent.sh/account-security-login
+  - https://help.emergent.sh/faqs
+  - https://emergent.sh/docs/keep-it-safe
+sources:
+  terms-training:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 6.2"
+    quote: "By default, we may use your Content, including your code, to develop and train artificial intelligence and machine learning models."
+    read: 2026-12-31
+    by_hand: true
+  terms-optout:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 3.5"
+    quote: "You may opt out at any time if you do not want your Content to be used for model training or any of the other business purposes described above."
+    read: 2026-12-31
+    by_hand: true
+  terms-prospective:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 6.2"
+    quote: "You may tell us at any time that you do not want your Content used for AI/ML model training, and we will honor that request for prospective use only."
+    read: 2026-12-31
+    by_hand: true
+  terms-defers:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 3.5"
+    quote: "only as permitted under the Privacy Notice, and where applicable, the Data Processing Agreement"
+    read: 2026-12-31
+    by_hand: true
+  terms-enterprise:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 6.3"
+    quote: "The ability to opt out of the use of Customer Data for AI/ML training on a prospective basis, in accordance with Clause 6.2, at no additional cost."
+    read: 2026-12-31
+    by_hand: true
+  terms-licence:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 3.5"
+    quote: "You grant us a worldwide, perpetual, royalty-free license to use, copy, modify, process, analyze, and otherwise exploit your Content for our business purposes"
+    read: 2026-12-31
+    by_hand: true
+  terms-anonymised:
+    url: https://app.emergent.sh/terms-of-service
+    title: "Emergent Terms of Service, section 3.5"
+    quote: "We may generate de-identified, anonymized, or aggregated information from your Content and retain, use, or process such information indefinitely for any lawful business purpose."
+    read: 2026-12-31
+    by_hand: true
+  policy-training:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy, section 4"
+    quote: "We do not use your prompts, your code or anything else you put on the Platform to train general purpose AI models without your permission."
+    read: 2026-12-31
+    by_hand: true
+  policy-plans:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy"
+    quote: "This Privacy Notice covers our Free, Standard and Pro plans. If you are on a Business or Enterprise plan, the Data Processing Agreement governs our processing of Personal Data"
+    read: 2026-12-31
+    by_hand: true
+  policy-retention:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy, section 3: running its AI agents"
+    quote: "Until you delete the data or close your account"
+    read: 2026-12-31
+    by_hand: true
+  policy-deletion:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy, section 8"
+    quote: "we delete or irreversibly anonymise your Personal Data within 45 days. Backups are cleared within a further 90 days."
+    read: 2026-12-31
+    by_hand: true
+  policy-review:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy, section 4"
+    quote: "We look at prompts and output on a limited and controlled basis to check the quality and safety of what our AI Agents produce"
+    read: 2026-12-31
+    by_hand: true
+  policy-exclude:
+    url: https://app.emergent.sh/privacy-policy
+    title: "Emergent Privacy Policy, section 4"
+    quote: "write to privacy@emergent.sh and we will exclude your workspace"
+    read: 2026-12-31
+    by_hand: true
+  dpa-training:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, section 12.1"
+    quote: "Emergent shall not use Customer Personal Data for the purpose of training, retraining, fine-tuning or otherwise developing any artificial intelligence or machine learning model"
+    read: 2026-12-31
+    by_hand: true
+  dpa-prompt-data:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, definitions"
+    quote: "Customer Personal Data includes Prompt Data and any Personal Data contained in the applications, databases and storage provisioned to the Customer through the Services."
+    read: 2026-12-31
+    by_hand: true
+  dpa-prompt-code:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, definition of Prompt Data"
+    quote: "together with the conversation history and the code, files and other output generated in response"
+    read: 2026-12-31
+    by_hand: true
+  dpa-service-training:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, section 11.1"
+    quote: "training or tuning proprietary machine-learning models used to deliver the Services"
+    read: 2026-12-31
+    by_hand: true
+  dpa-service-optout:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, section 11.3"
+    quote: "the Customer has no right to opt out of such Processing so long as it remains a customer of the Services"
+    read: 2026-12-31
+    by_hand: true
+  dpa-retention:
+    url: https://app.emergent.sh/dpa
+    title: "Emergent Data Processing Agreement, annex 1: Retention period"
+    quote: "45 days post account deletion"
+    read: 2026-12-31
+    by_hand: true
+  help-deletion:
+    url: https://help.emergent.sh/deletion-retention
+    title: "Emergent Help: Deletion & retention"
+    quote: "This is permanent, not reversible and a project's data will be deleted within 45 days from Emergent's end."
+    read: 2026-12-31
+  help-every-plan:
+    url: https://help.emergent.sh/data-processing-agreement
+    title: "Emergent Help: Data Processing Agreement"
+    quote: "The DPA forms part of our Terms of Service and applies to every customer on every plan."
+    read: 2026-12-31
+  help-public:
+    url: https://help.emergent.sh/plans-the-free-tier
+    title: "Emergent Help: Plans & the free tier"
+    quote: "Projects you made on the Free plan stay public after you upgrade. To make one private, change it in the project's Settings."
+    read: 2026-12-31
