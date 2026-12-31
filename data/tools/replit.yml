@@ -80,6 +80,8 @@ gotchas:
     sources: [private-apps]
   - text: On Enterprise, an account admin can pull the full text of everyone's prompts through the Compliance API.
     sources: [compliance-prompts]
+  - text: On Enterprise with single sign-on, you can't delete your account yourself. Replit says to email its support team instead.
+    sources: [sso-deletion]
 looked:
   - https://replit.com/pricing
   - https://replit.com/terms-of-service
@@ -108,19 +110,19 @@ sources:
     url: https://docs.replit.com/legal-and-security-info/model-improvement
     title: "Replit docs, Model improvement"
     quote: "We use content you provide, including your prompts, instructions, context, and responses generated for you, to help develop and improve our models and AI features."
-    read: 2026-12-24
+    read: 2026-12-31
     archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
   pro-control:
     url: https://docs.replit.com/legal-and-security-info/model-improvement
     title: "Replit docs, Model improvement"
     quote: "This control is available to Pro users. For Enterprise users, Replit does not use customer content to train its models."
-    read: 2026-12-24
+    read: 2026-12-31
     archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
   optout-new:
     url: https://docs.replit.com/legal-and-security-info/model-improvement
     title: "Replit docs, Model improvement"
     quote: "If you opt out of model improvement, new content associated with your account will not be used to develop or improve our models."
-    read: 2026-12-24
+    read: 2026-12-31
     archive: https://web.archive.org/web/20261124203134/https://docs.replit.com/legal-and-security-info/model-improvement
   pro-training:
     url: https://replit.com/pro-agreement
@@ -156,8 +158,14 @@ sources:
     url: https://docs.replit.com/legal-and-security-info/deleting-your-data
     title: "Replit docs, Deleting your data"
     quote: "Deleting your account removes all of your content from Replit (including Replit Apps, templates, posts), and results in your personal information being purged from our systems."
-    read: 2026-12-24
+    read: 2026-12-31
     archive: https://web.archive.org/web/20261124231415/https://docs.replit.com/legal-and-security-info/deleting-your-data
+  sso-deletion:
+    url: https://docs.replit.com/legal-and-security-info/deleting-your-data
+    title: "Replit docs, Deleting your data"
+    quote: "If you sign in with single sign-on (SAML), you can’t delete the account yourself. Email support@replit.com"
+    read: 2026-12-31
+    archive: https://web.archive.org/web/20261231140345/https://docs.replit.com/legal-and-security-info/deleting-your-data
   dpa-deletion:
     url: https://replit.com/dpa
     title: "Replit Data Processing Agreement"

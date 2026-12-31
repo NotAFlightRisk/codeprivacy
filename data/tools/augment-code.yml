@@ -151,7 +151,7 @@ sources:
     url: https://docs.augmentcode.com/models/available-models
     title: Augment docs, Available models
     quote: "Claude Fable 5.2 is available in eligible workspaces that allow provider data retention."
-    read: 2026-12-24
+    read: 2026-12-31
     archive: https://web.archive.org/web/20261215203531/https://docs.augmentcode.com/models/available-models
   file-tombstones:
     url: https://docs.augmentcode.com/cosmos/understanding-files
