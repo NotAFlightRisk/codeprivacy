@@ -79,7 +79,7 @@ plans:
     zdr:
       value: self-serve
       partial: true
-      note: Lovable says an admin can stick to models with zero retention. On 17 December, it turned the rest on for every workspace that hadn't picked.
+      note: Lovable says an admin can stick to models with zero retention. On 17 December 2026, it turned the rest on for every workspace that hadn't picked.
       sources: [zero-models, december-switch]
 gotchas:
   - text: The training switch only covers what you add yourself, so everyone sharing a Free or Pro project has to turn it off.
