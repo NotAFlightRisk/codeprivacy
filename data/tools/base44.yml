@@ -110,56 +110,67 @@ sources:
     title: "Base44 Terms of Service, section 4.2"
     quote: "train Company software tools (e.g. artificial intelligence and machine learning models)"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218110232/https://base44.com/about-us/legal/terms-of-service
   terms-licence:
     url: https://base44.com/about-us/legal/terms-of-service
     title: "Base44 Terms of Service, section 4.2"
     quote: "an irrevocable, non-exclusive, worldwide, royalty-free, perpetual, fully paid, sub-licensable right and license"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218110232/https://base44.com/about-us/legal/terms-of-service
   terms-marketing:
     url: https://base44.com/about-us/legal/terms-of-service
     title: "Base44 Terms of Service, section 4.2"
     quote: "Customer hereby allows Company to use in perpetuity, worldwide and free of charge, any version of Customer Data (or any part thereof) for any of Company's marketing and promotional activities"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218110232/https://base44.com/about-us/legal/terms-of-service
   policy-retention:
     url: https://base44.com/about-us/legal/privacy-policy
     title: "Base44 Privacy Policy"
     quote: "We may retain your Personal Information for as long as your account is not deactivated, or as otherwise needed to provide you with our Services."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261207210115/https://base44.com/about-us/legal/privacy-policy
   docs-depends:
     url: https://docs.base44.com/Community-and-support/Privacy-and-security
     title: "Base44 docs: Privacy and security"
     quote: "Whether Base44 can use your workspace data to train AI models depends on your plan."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261205141023/https://docs.base44.com/Community-and-support/Privacy-and-security
   docs-plans:
     url: https://docs.base44.com/Community-and-support/Privacy-and-security
     title: "Base44 docs: Privacy and security"
     quote: "All other plans, including Business: your data can be used to train AI models."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261205141023/https://docs.base44.com/Community-and-support/Privacy-and-security
   docs-enterprise:
     url: https://docs.base44.com/Community-and-support/Privacy-and-security
     title: "Base44 docs: Privacy and security"
     quote: "Enterprise: your data is not used to train AI models. The exclusion is built in and applies automatically as soon as your workspace is on Enterprise."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261205141023/https://docs.base44.com/Community-and-support/Privacy-and-security
   docs-no-setting:
     url: https://docs.base44.com/Community-and-support/Privacy-and-security
     title: "Base44 docs: Privacy and security"
     quote: "There is no opt-out setting to find or switch on."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261205141023/https://docs.base44.com/Community-and-support/Privacy-and-security
   app-deletion:
     url: https://docs.base44.com/Community-and-support/Privacy-and-security
     title: "Base44 docs: Privacy and security"
     quote: "Deleted apps stay in Recently deleted for 30 days, where you can restore them. After 30 days, they’re permanently deleted"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261205141023/https://docs.base44.com/Community-and-support/Privacy-and-security
   docs-two-plans:
     url: https://docs.base44.com/Account-and-billing/Billing-and-plans
     title: "Base44 docs: Plans"
     quote: "Business and Enterprise are Base44’s Enterprise plans, for organizations that need security, governance, and compliance controls."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261120071808/https://docs.base44.com/Account-and-billing/Billing-and-plans
   enterprise-default:
     url: https://base44.com/enterprise
     title: "Base44 Enterprise, FAQ"
     quote: "Enterprise workspaces are opted out of model training by default."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261007201632/https://base44.com/enterprise
   policy-enterprise:
     url: https://docs.base44.com/Community-and-support/generative-ai-policy
     title: "Base44's Generative AI Policy"
@@ -180,3 +191,4 @@ sources:
     title: "Base44 Trust Center: What is your data retention policy?"
     quote: "Weekly backups are retained for 30 days, and monthly backups are retained for 1 year."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261122153015/https://trust.base44.com/

@@ -150,108 +150,130 @@ sources:
     title: "StackBlitz Terms of Service, section 3.5(a)"
     quote: "to train, fine-tune, evaluate, benchmark, and improve artificial-intelligence models developed by or for Stackblitz"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   terms-datasets:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.5(b)"
     quote: "to prepare, market, license, and distribute datasets derived from Bolt Model Development Content that is eligible under Section 3.5(d) to third parties, including for compensation"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   terms-optout:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.5(c)"
     quote: "you may opt out of the uses described in Sections 3.5(a) and 3.5(b) at any time, free of charge and regardless of your plan, through your account settings"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   terms-unwind:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.5(c)"
     quote: "An opt-out or withdrawal does not, by itself, unwind processing completed before the request, models already trained, or datasets already delivered to licensees"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   terms-excluded:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.5(h), Excluded Accounts"
     quote: "organization-managed accounts, including Teams and Enterprise workspaces"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   old-content:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.5(d)"
     quote: "the content submitted to or processed by Bolt AI Features at that time, together with the resulting AI Output and interaction data, is eligible"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   forge-optout:
     url: https://stackblitz.com/terms-of-service
     title: "StackBlitz Terms of Service, section 3.6"
     quote: "The opt-out in Section 3.5(c) does not apply to Forge Content while Forge is enabled"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261216113431/https://stackblitz.com/terms-of-service
   policy-admin:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 5.C, Excluded Accounts"
     quote: "or to organization-managed accounts except to the extent the organization’s administrator has enabled such uses and we have provided any notice and choices required by applicable law"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   policy-region:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 5.C"
     quote: "These practices also do not apply to accounts located in the European Economic Area, the United Kingdom, or Switzerland"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   policy-location:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 5.C"
     quote: "We determine an account’s location from billing address, account country, network location, and other information available to us"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   policy-retention:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 11"
     quote: "Personal information and user content associated with an account are retained while the account remains active."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   forge-stop:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 5.C, Bolt Forge"
     quote: "on a plan in which Forge is the only AI mode, by changing your plan (including to a free plan)"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   forge-withdraw:
     url: https://stackblitz.com/privacy-policy
     title: "StackBlitz Privacy Policy, section 5.C, Bolt Forge"
     quote: "Stopping use of Forge ends the collection of new Forge Content but does not by itself withdraw your consent"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206032338/https://stackblitz.com/privacy-policy
   settings-default:
     url: https://support.bolt.new/settings/account-settings
     title: "Bolt docs: Account settings, Model training"
     quote: "Controls whether Bolt can use your projects and chats to train AI models. Default is on, except for accounts based in the EU, UK, or Switzerland"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218125502/https://support.bolt.new/settings/account-settings
   old-projects:
     url: https://support.bolt.new/settings/account-settings
     title: "Bolt docs: Account settings, Model training"
     quote: "including older content you submit to one of Bolt’s AI features (for example, by prompting Bolt in an existing project) on or after that date"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218125502/https://support.bolt.new/settings/account-settings
   project-deletion:
     url: https://support.bolt.new/managing-projects/projects-files
     title: "Bolt docs: Manage your projects"
     quote: "Deleting a project permanently removes the project and all its data, including your chat history, project files, and database."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261106182757/https://support.bolt.new/managing-projects/projects-files
   forge-consent:
     url: https://support.bolt.new/account/bolt-forge
     title: "Bolt docs: Bolt Forge"
     quote: "Because using Forge shares your data to help train open-source models, you must agree to this before sending any prompts."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101005517/https://support.bolt.new/account/bolt-forge
   forge-only:
     url: https://support.bolt.new/account/bolt-forge
     title: "Bolt docs: Bolt Forge"
     quote: "Forge is the only agent available on the Lite plan."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101005517/https://support.bolt.new/account/bolt-forge
   forge-ended:
     url: https://support.bolt.new/release-notes
     title: "Bolt docs: Release notes"
     quote: "The Bolt Forge research preview ended on November 30. Forge is now available only on the Lite plan."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261215102941/https://support.bolt.new/release-notes
   security-contract:
     url: https://bolt.new/platform/security
     title: "Bolt: Security"
     quote: "Enterprise and Team customers under an MSA or DPA are excluded from model training and data sharing."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261129082902/https://bolt.new/platform/security
   enterprise-own-cloud:
     url: https://bolt.new/enterprise
     title: "Bolt: Enterprise, BYOK Deployment"
     quote: "Your code and prompts never leave your infrastructure"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261129071108/https://bolt.new/enterprise
   trust-prompts:
     url: https://trust.bolt.new/
     title: "Bolt Trust Center, Data Erasure"
     quote: "User prompts are logged for 90 days and then permanently deleted from all systems."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261222095330/https://trust.bolt.new/

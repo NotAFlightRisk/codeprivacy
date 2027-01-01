@@ -227,11 +227,13 @@ sources:
     title: "Emergent Help: Deletion & retention"
     quote: "This is permanent, not reversible and a project's data will be deleted within 45 days from Emergent's end."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101005627/https://help.emergent.sh/deletion-retention
   help-every-plan:
     url: https://help.emergent.sh/data-processing-agreement
     title: "Emergent Help: Data Processing Agreement"
     quote: "The DPA forms part of our Terms of Service and applies to every customer on every plan."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101005657/https://help.emergent.sh/data-processing-agreement
   help-public:
     url: https://help.emergent.sh/plans-the-free-tier
     title: "Emergent Help: Plans & the free tier"

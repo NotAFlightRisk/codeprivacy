@@ -243,6 +243,7 @@ sources:
     title: "GitHub Changelog: Claude Fable 5.2 in GitHub Copilot"
     quote: "After that point, continued use of the models will require EFS, which will enable automated safety monitoring while also giving eligible customers more options for how their data is retained."
     read: 2027-01-01
+    archive: https://web.archive.org/web/20261221161918/https://blog.github.com/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/
   sync-default:
     url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
     title: "GitHub Docs: About GitHub Copilot session data"

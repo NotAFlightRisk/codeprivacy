@@ -193,51 +193,61 @@ sources:
     title: "Kimi Business: Data security and privacy"
     quote: "Enterprise data is stored independently in an isolated workspace, and your data is never used for training."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261207010453/https://www.kimi.ai/business
   platform-training:
     url: https://platform.kimi.ai/docs/agreement/modeluse
     title: "Terms of Service for Kimi OpenPlatform, section 4"
     quote: "Customer who requires restrictions on the use of Customer Content for training or improving Moonshot AI models may contact Moonshot AI to discuss available enterprise arrangements or separate written agreements."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261122024751/https://platform.kimi.ai/docs/agreement/modeluse
   platform-unless:
     url: https://platform.kimi.ai/docs/agreement/modeluse
     title: "Terms of Service for Kimi OpenPlatform, section 4"
     quote: "Unless otherwise expressly agreed in writing, Customer Content may be used for the foregoing purposes."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261122024751/https://platform.kimi.ai/docs/agreement/modeluse
   platform-deletion:
     url: https://platform.kimi.ai/docs/agreement/modeluse
     title: "Terms of Service for Kimi OpenPlatform, section 11"
     quote: "After your service is terminated, we will delete your content and data in accordance with the requirements of applicable laws and regulations."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261122024751/https://platform.kimi.ai/docs/agreement/modeluse
   platform-docs-training:
     url: https://platform.kimi.ai/docs/guide/zero-data-retention
     title: "Kimi API Platform docs: Zero Data Retention"
     quote: "By default, the Kimi Open Platform does not use enterprise customer data to train models."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261107062809/https://platform.kimi.ai/docs/guide/zero-data-retention
   platform-zdr:
     url: https://platform.kimi.ai/docs/guide/zero-data-retention
     title: "Kimi API Platform docs: Zero Data Retention"
     quote: "ZDR is available on request to enterprise customers."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261107062809/https://platform.kimi.ai/docs/guide/zero-data-retention
   platform-zdr-exceptions:
     url: https://platform.kimi.ai/docs/guide/zero-data-retention
     title: "Kimi API Platform docs: Zero Data Retention"
     quote: "ZDR cannot be guaranteed for images or videos submitted directly through the File Upload API"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261107062809/https://platform.kimi.ai/docs/guide/zero-data-retention
   feedback-models:
     url: https://www.kimi.com/code/docs/en/kimi-code/feedback.html
     title: "Kimi Code docs: About feedback collection"
     quote: "For personal plans, we may use diagnostic information and session content related to your feedback to improve our models."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101005824/https://www.kimi.com/code/docs/en/kimi-code/feedback.html
   feedback-codebase:
     url: https://www.kimi.com/code/docs/en/kimi-code/contact-and-feedback.html
     title: "Kimi Code docs: Contact and Feedback"
     quote: "also includes your codebase for deeper diagnosis; sensitive files (.env, config files, secret keys) are automatically excluded, and attachments are used only for diagnosis and never shared"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261208010611/https://www.kimi.com/code/docs/en/kimi-code/contact-and-feedback.html
   region-signin:
     url: https://www.kimi.com/code/docs/en/kimi-code-desktop/getting-started.html
     title: "Kimi Code docs: Desktop quick start"
     quote: "The sign-in site depends on your region: kimi.com for mainland China and kimi.ai for other regions."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261206173114/https://www.kimi.com/code/docs/en/kimi-code-desktop/getting-started.html
   china-storage:
     url: https://www.kimi.com/user/agreement/userPrivacy?version=v2
     title: "Kimi Privacy Policy for mainland China, section 5.1"
@@ -249,13 +259,16 @@ sources:
     title: "Kimi Code docs: Configuration files"
     quote: "Whether anonymous telemetry is enabled; disabled only when explicitly set to false"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261204051604/https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html
   telemetry-off:
     url: https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html
     title: "Kimi Code docs: Environment variables"
     quote: "Set to 1 to turn off anonymous telemetry reporting"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261023170046/https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html
   remote-relay:
     url: https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html
     title: "Kimi Code docs: Remote Control"
     quote: "remote access goes through the Kimi relay service"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261215044053/https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html

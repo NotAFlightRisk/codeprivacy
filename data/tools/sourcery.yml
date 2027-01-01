@@ -77,58 +77,70 @@ sources:
     title: "Sourcery docs: Sourcery does not retain your code"
     quote: "None of your code is used by OpenAI, Anthropic, or Sourcery to train any model."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20260813175802/https://docs.sourcery.ai/trust/code-retention/
   docs-none:
     url: https://docs.sourcery.ai/trust/code-retention/
     title: "Sourcery docs: Sourcery does not retain your code"
     quote: "Sourcery does not retain your code after a review"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20260813175802/https://docs.sourcery.ai/trust/code-retention/
   docs-zdr:
     url: https://docs.sourcery.ai/trust/code-retention/
     title: "Sourcery docs: You can request a stricter setup"
     quote: "If you need a zero-retention setup across all providers, want to use your own model deployments, or need a self-hosted version of Sourcery"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20260813175802/https://docs.sourcery.ai/trust/code-retention/
   docs-openai:
     url: https://docs.sourcery.ai/trust/llm-providers/
     title: "Sourcery docs: LLM providers and data handling"
     quote: "Anthropic retains nothing, and OpenAI retains data for no more than 30 days."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20260813184630/https://docs.sourcery.ai/trust/llm-providers/
   docs-both:
     url: https://docs.sourcery.ai/trust/llm-providers/
     title: "Sourcery docs: LLM providers and data handling"
     quote: "Sourcery sends the relevant sections of the diff and the surrounding code context to two LLM providers, OpenAI and Anthropic."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20260813184630/https://docs.sourcery.ai/trust/llm-providers/
   byo-enterprise:
     url: https://docs.sourcery.ai/trust/bring-your-own-llm/
     title: "Sourcery docs: Bring your own LLM"
     quote: "Available on the Enterprise plan. Sourcery sets it up for you on request."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20270101010003/https://docs.sourcery.ai/trust/bring-your-own-llm/
   agreement-providers:
     url: https://www.sourcery.ai/data-processing
     title: "Sourcery Data Processing Agreement, section 4"
     quote: "None of these providers use Client data to train their models, and none retain it for more than 30 days."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261214031730/https://www.sourcery.ai/data-processing
   agreement-own-model:
     url: https://www.sourcery.ai/data-processing
     title: "Sourcery Data Processing Agreement, section 4"
     quote: "source code is sent to whichever provider that Client selects, under the Client’s own agreement with that provider"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261214031730/https://www.sourcery.ai/data-processing
   retention-code:
     url: https://www.sourcery.ai/data-retention
     title: "Sourcery Data Retention Policy"
     quote: "Deleted immediately after processing."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261213171424/https://www.sourcery.ai/data-retention
   policy-zdr:
     url: https://www.sourcery.ai/privacy
     title: "Sourcery Privacy Policy"
     quote: "These require a Sourcery Pro license and can be requested by contacting teams@sourcery.ai."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218160344/https://www.sourcery.ai/privacy
   terms-messages:
     url: https://www.sourcery.ai/terms
     title: "Sourcery Terms and Conditions, section 3.4"
     quote: "We collect the messages you send to the Coding Assistant to help us improve the quality of responses we can provide you with."
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218160350/https://www.sourcery.ai/terms
   terms-telemetry:
     url: https://www.sourcery.ai/terms
     title: "Sourcery Terms and Conditions, section 3.4"
     quote: "You can opt out of us collecting this information by disabling telemetry in your IDE"
     read: 2026-12-31
+    archive: https://web.archive.org/web/20261218160350/https://www.sourcery.ai/terms
