@@ -329,6 +329,16 @@
   quote: "Business and Enterprise workspace data is excluded from model training by default"
   before: https://web.archive.org/web/20260727105120/https://docs.lovable.dev/features/business/data-opt-out
 
+- date: 2026-07-20
+  tool: figma-make
+  kind: policy
+  title: Figma says that Organization and Enterprise can't turn on AI training
+  summary: It was already off by default on both, but Organization admins used to be able to switch it on. There's no date on the change, and the line wasn't there on 27 June.
+  url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  source: "Figma Learn: Manage AI settings and content training"
+  quote: "Content training is currently disabled for Organization and Enterprise plans and can't be toggled on right now."
+  before: https://web.archive.org/web/20251122015309/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+
 - date: 2026-06-30
   tool: windsurf
   kind: policy

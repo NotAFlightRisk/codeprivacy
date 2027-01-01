@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Figma Make
+vendor: Figma
+kind: assistant
+site: https://www.figma.com/make/
+domains: [figma.com]
+plans:
+  - id: starter
+    label: Starter
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Figma's AI terms let it train on what you make or upload while "Content Training" is on, and its help centre says it starts on for Starter.
+      sources: [terms-training, default-starter]
+    optout:
+      value: admin
+      note: Figma says that an admin can turn it off for the whole team at any time.
+      sources: [optout-starter]
+    retention:
+      value: until-deleted
+      note: Figma says it processes your content until you delete it, and that files stay in the trash until somebody deletes them for good.
+      sources: [dpa-retention, trash]
+    zdr:
+      value: no-offer
+      note: Figma says it takes steps to make the companies behind its models delete prompts and replies afterwards. None of its pages mention zero retention.
+      sources: [vendors-delete]
+  - id: professional
+    label: Professional
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Figma's AI terms let it train on what you make or upload while "Content Training" is on, and its help centre says it starts on for Professional.
+      sources: [terms-training, default-professional]
+    optout:
+      value: admin
+      note: Figma says that an admin can turn it off for the whole team at any time.
+      sources: [optout-professional]
+    retention:
+      value: until-deleted
+      note: Figma says it processes your content until you delete it, and that files stay in the trash until somebody deletes them for good.
+      sources: [dpa-retention, trash]
+    zdr:
+      value: no-offer
+      note: Figma says it takes steps to make the companies behind its models delete prompts and replies afterwards. None of its pages mention zero retention.
+      sources: [vendors-delete]
+  - id: organization
+    label: Organization
+    type: team
+    price: paid
+    trains:
+      value: opt-in
+      note: Figma's AI terms only allow training with "Content Training" on. It says that's off on this plan, and that you can't turn it on right now.
+      sources: [terms-training, disabled-organization]
+    retention:
+      value: until-deleted
+      note: Figma says it processes your content until you delete it, and that files stay in the trash until somebody deletes them for good.
+      sources: [dpa-retention, trash]
+    zdr:
+      value: no-offer
+      note: Figma says it takes steps to make the companies behind its models delete prompts and replies afterwards. None of its pages mention zero retention.
+      sources: [vendors-delete]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: paid
+    trains:
+      value: opt-in
+      note: Figma's AI terms only allow training with "Content Training" on. It says that's off on this plan, and that you can't turn it on right now.
+      sources: [terms-training, disabled-organization]
+    retention:
+      value: until-deleted
+      note: Figma says it processes your content until you delete it, and that files stay in the trash until somebody deletes them for good.
+      sources: [dpa-retention, trash]
+    zdr:
+      value: no-offer
+      note: Figma says it takes steps to make the companies behind its models delete prompts and replies afterwards. None of its pages mention zero retention.
+      sources: [vendors-delete]
+gotchas:
+  - text: On Starter, you can only publish to the web if you publish to Figma Community too. Figma says it trains its AI on free, public Community files.
+    sources: [starter-publish, community-training]
+  - text: Turning training off only covers new content and edits from then on.
+    sources: [terms-forward]
+  - text: Your drafts go by the setting of the team they're in, so check it in every team you use.
+    sources: [drafts]
+  - text: If you publish an app to Figma Community, anyone who remixes it can see your chat with the AI.
+    sources: [remix-history]
+  - text: Figma says it may hold on to some data for a while after you've deleted a file for good.
+    sources: [after-deleting]
+looked:
+  - https://www.figma.com/pricing/
+  - https://www.figma.com/make/
+  - https://www.figma.com/legal/tos/
+  - https://www.figma.com/legal/ai-terms/
+  - https://www.figma.com/legal/privacy/
+  - https://www.figma.com/legal/dpa/
+  - https://www.figma.com/legal/privacy-trust-center/
+  - https://www.figma.com/security/
+  - https://www.figma.com/sub-processors/
+  - https://www.figma.com/ai/our-approach/
+  - https://www.figma.com/ai-system-cards/
+  - https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  - https://help.figma.com/hc/en-us/articles/24919293730327-Figma-AI-FAQ
+  - https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs
+  - https://help.figma.com/hc/en-us/articles/33652209702423-Publish-a-functional-prototype-or-web-app-to-the-Figma-Community
+  - https://help.figma.com/hc/en-us/articles/360047512294-Delete-and-restore-files
+  - https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview
+sources:
+  terms-training:
+    url: https://www.figma.com/legal/ai-terms/
+    title: Figma AI Terms
+    quote: "Figma may use Customer Content to maintain, improve, and enhance Figma’s products and services by training machine learning and artificial intelligence algorithms and models"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261203194034/https://www.figma.com/legal/ai-terms/
+  terms-forward:
+    url: https://www.figma.com/legal/ai-terms/
+    title: Figma AI Terms
+    quote: "new Customer Content and edits added after the date the toggle was turned off will not be used to train AI models"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261203194034/https://www.figma.com/legal/ai-terms/
+  default-starter:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "By default, content training is turned on for Starter teams."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  default-professional:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "By default, content training is turned on for Professional teams."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  optout-starter:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "Admins of a Starter team can toggle off content training at any time in the team's settings."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  optout-professional:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "Admins of a Professional team can toggle off content training at any time in the team's settings."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  disabled-organization:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "Content training is currently disabled for Organization and Enterprise plans and can't be toggled on right now."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  drafts:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "Drafts organized into teams are treated the same as other files in that team and will only be used to train AI models if content training is set to ‘on’."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  vendors-delete:
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    title: "Figma Learn: Manage AI settings and content training"
+    quote: "We take steps to require our 3rd party model providers to delete inputs and outputs after processing."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213043606/https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+  dpa-retention:
+    url: https://www.figma.com/legal/dpa/
+    title: Figma Data Processing Addendum
+    quote: "Figma will process Customer Content until Customer elects to delete such Customer Content via the self-service tools within the Figma Platform"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261218072546/https://www.figma.com/legal/dpa/
+  trash:
+    url: https://help.figma.com/hc/en-us/articles/360047512294-Delete-and-restore-files
+    title: "Figma Learn: Delete and restore files"
+    quote: "Figma will keep files in the trash until you, or another team member with access to those files, restores or permanently deletes them."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261020205024/https://help.figma.com/hc/en-us/articles/360047512294-Delete-and-restore-files
+  starter-publish:
+    url: https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs
+    title: "Figma Learn: Figma Make FAQs"
+    quote: "Starter plans can only publish to the public web if they also publish to the Figma Community"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261123040844/https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs
+  community-training:
+    url: https://www.figma.com/ai/our-approach/
+    title: "Figma: Our approach to AI"
+    quote: "AI features are post-trained with data from public, free Community files"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261213071233/https://www.figma.com/ai/our-approach/
+  remix-history:
+    url: https://help.figma.com/hc/en-us/articles/33652209702423-Publish-a-functional-prototype-or-web-app-to-the-Figma-Community
+    title: "Figma Learn: Publish a functional prototype or web app to the Figma Community"
+    quote: "Currently, conversation history is displayed when someone remixes your functional prototype or web app."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20260611101848/https://help.figma.com/hc/en-us/articles/33652209702423-Publish-a-functional-prototype-or-web-app-to-the-Figma-Community
+  after-deleting:
+    url: https://help.figma.com/hc/en-us/articles/360047512294-Delete-and-restore-files
+    title: "Figma Learn: Delete and restore files"
+    quote: "Figma may temporarily retain data after a file has been deleted forever"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261020205024/https://help.figma.com/hc/en-us/articles/360047512294-Delete-and-restore-files
