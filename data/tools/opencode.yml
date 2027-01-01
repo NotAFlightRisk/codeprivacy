@@ -116,17 +116,17 @@ sources:
     url: https://opencode.ai/docs/console/go/
     title: "OpenCode Docs: Go"
     quote: "By default, paid endpoints that train on request data are blocked"
-    read: 2026-12-24
+    read: 2027-01-01
     archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/
   go-iceman:
     url: https://opencode.ai/docs/console/go/
     title: "OpenCode Docs: Go"
     quote: "Free for a limited time in exchange for permission to use your prompts and completions to improve the model."
-    read: 2026-12-24
+    read: 2027-01-01
     archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/
   go-gemini:
     url: https://opencode.ai/docs/console/go/
     title: "OpenCode Docs: Go"
     quote: "Requests are retained for up to 55 days for abuse monitoring"
-    read: 2026-12-24
+    read: 2027-01-01
     archive: https://web.archive.org/web/20261224114924/https://opencode.ai/docs/console/go/

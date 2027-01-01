@@ -81,12 +81,12 @@ gotchas:
     sources: [covered-models, covered-list, covered-terms]
   - text: If a session's flagged for breaking Anthropic's usage policy, it may keep what you sent and got back for up to 2 years, even with zero retention on.
     sources: [flagged-2-years]
-  - text: On Enterprise, turning on the Compliance API means Anthropic keeps transcripts of Claude Code sessions run on people's own machines, for 6 years by default.
-    sources: [compliance-6-years]
+  - text: On Enterprise, turning on the Compliance API means Anthropic keeps transcripts of Claude Code sessions run on people's own machines, for 6 years by default. A retention period set by your company doesn't cover anything that runs Claude Code in the cloud, routines included.
+    sources: [compliance-6-years, custom-retention-cloud]
   - text: Opting out on Pro, Max or Ultra has two exceptions. Anthropic says it still trains on sessions flagged for safety review, and ones you send feedback about, which it keeps for 5 years.
     sources: [opt-out-exceptions, feedback-5-years]
-  - text: On Enterprise, a retention period set by your company doesn't cover Claude Code routines, or anything else that runs Claude Code in the cloud.
-    sources: [custom-retention-cloud]
+  - text: Anthropic says it sent chat, project and artifact titles to Sift, a company it uses to spot fraud, by mistake. It says this covers Claude Code on the web from January to May 2026, and in Claude Desktop from January to December 2026, but not in the terminal. Titles can quote your prompts word for word.
+    sources: [sift-titles, sift-web, sift-desktop, sift-not-terminal, sift-quotes-prompts]
 looked:
   - https://claude.com/pricing
   - https://code.claude.com/docs/en/data-usage
@@ -103,6 +103,7 @@ looked:
   - https://privacy.claude.com/en/articles/15425996
   - https://support.claude.com/en/articles/15425695-covered-models
   - https://support.claude.com/en/articles/11174108-about-the-development-partner-program
+  - https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
   - https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
 sources:
   consumer-terms:
@@ -255,3 +256,28 @@ sources:
     quote: "They don't apply to standalone Claude Design, Claude Tag, Claude Managed Agents, Claude Code routines, or any other feature that runs Claude Code in the cloud."
     read: 2026-12-24
     archive: https://web.archive.org/web/20261224050618/https://privacy.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans
+  sift-titles:
+    url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+    title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
+    quote: "we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud"
+    read: 2027-01-01
+  sift-web:
+    url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+    title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
+    quote: "Claude Code on the web: January to May 2026"
+    read: 2027-01-01
+  sift-desktop:
+    url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+    title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
+    quote: "Claude Code on Claude Desktop: January to December 2026"
+    read: 2027-01-01
+  sift-not-terminal:
+    url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+    title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
+    quote: "Titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal (CLI)"
+    read: 2027-01-01
+  sift-quotes-prompts:
+    url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+    title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
+    quote: "they can also quote prompts word-for-word, and be edited by users directly"
+    read: 2027-01-01
