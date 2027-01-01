@@ -112,7 +112,7 @@ gotchas:
     sources: [terms-datasets, terms-optout]
   - text: Work from before 7 October 2026 isn't used, until you prompt Bolt in an old project. The code it processes then counts as new.
     sources: [old-projects, old-content]
-  - text: If you used Forge on Pro before it ended on 30 November, switching agent didn't withdraw your consent. You have to ask Bolt to stop using those sessions.
+  - text: If you used Forge on Pro before it ended on 30 November 2026, switching agent didn't withdraw your consent. You have to ask Bolt to stop using those sessions.
     sources: [forge-withdraw, forge-ended]
   - text: Bolt's security page says that Teams and Enterprise customers "under an MSA or DPA" are left out of training. Its terms don't ask for either.
     sources: [security-contract, terms-excluded]
