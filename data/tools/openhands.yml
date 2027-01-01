@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: OpenHands
+vendor: All Hands AI
+kind: assistant
+site: https://www.openhands.dev/
+domains: [openhands.dev]
+plans:
+  - id: cloud
+    label: Cloud
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: OpenHands' terms let it train on your code, and sell de-identified copies of it for AI training. That includes any private repos you connect.
+      sources: [terms-training, terms-private-repos]
+    optout:
+      value: nobody
+      note: OpenHands' terms say not to use it if you don't agree. They offer a paid enterprise agreement instead, with its own rules.
+      sources: [terms-no-opt-out, terms-enterprise]
+    retention:
+      value: as-needed
+      note: OpenHands says it keeps personal information for as long as it reasonably needs to, and to email it if you want your data deleted.
+      sources: [policy-retention, policy-email]
+    zdr: { value: no-offer }
+  - id: open-source
+    label: Open Source
+    type: individual
+    price: free
+    trains:
+      value: opt-in
+      note: OpenHands says you can run it with your own models without sharing any data back, and that you'll be able to swap data for free tokens.
+      sources: [own-models, data-for-tokens]
+    retention:
+      value: until-deleted
+      note: OpenHands' docs say your conversations are stored on your own machine, and that uninstalling it doesn't remove them.
+      sources: [local-storage, local-uninstall]
+    zdr:
+      value: no-offer
+      note: It runs on a model you pick, and OpenHands doesn't say what that model's provider keeps.
+      sources: [own-models]
+  - id: teams
+    label: Teams
+    type: team
+    price: paid
+    trains:
+      value: not-stated
+      note: OpenHands' terms allow training without an enterprise agreement, which Teams doesn't come with. They don't say how that works when you host it yourself.
+      sources: [terms-training, teams-enterprise-agreement]
+    optout: { value: not-stated }
+    retention:
+      value: admin-set
+      note: Teams is a way to get its Enterprise version, and OpenHands says that when you host that yourself, you control how long data's kept.
+      sources: [teams-is-enterprise, faq-control]
+    zdr:
+      value: no-offer
+      note: OpenHands says prompts and code may go to whichever model provider you set up, and doesn't say what they keep.
+      sources: [faq-provider]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: opt-in
+      note: OpenHands says it doesn't train on your data if you have an enterprise agreement, and that using it in AI systems takes your written consent.
+      sources: [faq-no-training, faq-consent]
+    retention:
+      value: admin-set
+      note: OpenHands says it doesn't hold any code or conversations from self-hosted versions, and that you control how long they're kept.
+      sources: [faq-self-hosted, faq-control]
+    zdr:
+      value: no-offer
+      note: OpenHands says prompts and code may go to whichever model provider you set up, and doesn't say what they keep.
+      sources: [faq-provider]
+gotchas:
+  - text: OpenHands' terms say that when you stop using it, it keeps the rights to what you've already sent, unless the law says otherwise.
+    sources: [terms-no-undo]
+  - text: If you get your data deleted, OpenHands says that it doesn't affect any de-identified copies it's already made or licensed.
+    sources: [policy-deleting]
+  - text: In December 2026, OpenHands said that it's joining micro1, a data company that works with AI labs to train their models.
+    sources: [joining-micro1]
+looked:
+  - https://www.openhands.dev/pricing
+  - https://www.openhands.dev/tos
+  - https://www.openhands.dev/privacy
+  - https://www.openhands.dev/enterprise
+  - https://www.openhands.dev/blog/openhands-joins-micro1
+  - https://www.openhands.dev/blog/introducing-openhands-teams
+  - https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+  - https://app.vanta.com/openhands.dev/trust/an0kgh9goh7xyqkhsb6tlp
+  - https://docs.openhands.dev/overview/introduction
+  - https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud
+  - https://docs.openhands.dev/openhands/usage/cloud/application-settings
+  - https://docs.openhands.dev/openhands/usage/agent-canvas/setup
+  - https://docs.openhands.dev/openhands/usage/llms/openhands-llms
+  - https://docs.openhands.dev/enterprise/architecture
+sources:
+  terms-training:
+    url: https://www.openhands.dev/tos
+    title: OpenHands Terms of Service
+    quote: "we may use User Content, Output, and Usage Data to develop and train AI models and may license or sell such data, solely as De-Identified Data, to third parties"
+    read: 2027-01-01
+  terms-private-repos:
+    url: https://www.openhands.dev/tos
+    title: OpenHands Terms of Service
+    quote: "User Content includes inputs and prompts you submit and content you make available through connected repositories, whether public or private."
+    read: 2027-01-01
+  terms-no-opt-out:
+    url: https://www.openhands.dev/tos
+    title: OpenHands Terms of Service
+    quote: "If you do not agree to the applicable data-use rights, do not use the Service or submit or connect content to it"
+    read: 2027-01-01
+  terms-enterprise:
+    url: https://www.openhands.dev/tos
+    title: OpenHands Terms of Service
+    quote: "You may contact us about a separately negotiated paid enterprise agreement."
+    read: 2027-01-01
+  terms-no-undo:
+    url: https://www.openhands.dev/tos
+    title: OpenHands Terms of Service
+    quote: "Discontinuing use does not revoke rights previously granted"
+    read: 2027-01-01
+  policy-retention:
+    url: https://www.openhands.dev/privacy
+    title: OpenHands Privacy Policy
+    quote: "We keep personal information for as long as reasonably necessary for the purposes described in this Privacy Policy"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094648/https://www.openhands.dev/privacy
+  policy-email:
+    url: https://www.openhands.dev/privacy
+    title: OpenHands Privacy Policy
+    quote: "If you require your data to be deleted, please email contact@all-hands.dev."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094648/https://www.openhands.dev/privacy
+  policy-deleting:
+    url: https://www.openhands.dev/privacy
+    title: OpenHands Privacy Policy
+    quote: "Deleting your data does not affect de-identified data that we have already created or licensed."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094648/https://www.openhands.dev/privacy
+  teams-enterprise-agreement:
+    url: https://www.openhands.dev/pricing
+    title: OpenHands Pricing
+    quote: "Everything in Teams Unlimited seats Unlimited users Enterprise agreement"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261228050832/https://www.openhands.dev/pricing
+  teams-is-enterprise:
+    url: https://www.openhands.dev/blog/introducing-openhands-teams
+    title: "OpenHands Blog: Introducing OpenHands Teams"
+    quote: "a new self-service way for developers and engineering teams to access OpenHands Enterprise"
+    read: 2027-01-01
+  faq-self-hosted:
+    url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+    title: OpenHands Enterprise Security FAQ
+    quote: "For self-hosted deployments, OpenHands does not host or retain customer code, conversations, or agent trajectories; these are stored in customer-controlled infrastructure."
+    read: 2027-01-01
+    by_hand: true
+  faq-control:
+    url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+    title: OpenHands Enterprise Security FAQ
+    quote: "The customer controls the data stores, backups, retention, disaster recovery, and the infrastructure where the deployment runs."
+    read: 2027-01-01
+    by_hand: true
+  faq-provider:
+    url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+    title: OpenHands Enterprise Security FAQ
+    quote: "When an external LLM is configured, selected prompts, code context, and model responses may be processed by that provider."
+    read: 2027-01-01
+    by_hand: true
+  faq-no-training:
+    url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+    title: OpenHands Enterprise Security FAQ
+    quote: "For customers with an Enterprise Customer Agreement, customer data is not used to train/test the AI systems in our products."
+    read: 2027-01-01
+    by_hand: true
+  faq-consent:
+    url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
+    title: OpenHands Enterprise Security FAQ
+    quote: "Enforceable policies preventing customer data from being reused/merged/shared in AI systems without written consent"
+    read: 2027-01-01
+    by_hand: true
+  own-models:
+    url: https://www.openhands.dev/blog/openhands-joins-micro1
+    title: "OpenHands Blog: OpenHands is joining micro1"
+    quote: "you’re also welcome to continue using the open source with your own LLMs, without sharing any data back!"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094622/https://www.openhands.dev/blog/openhands-joins-micro1
+  data-for-tokens:
+    url: https://www.openhands.dev/blog/openhands-joins-micro1
+    title: "OpenHands Blog: OpenHands is joining micro1"
+    quote: "our SaaS and open source users will be able to opt into free tokens, in exchange for sharing data back with micro1"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094622/https://www.openhands.dev/blog/openhands-joins-micro1
+  joining-micro1:
+    url: https://www.openhands.dev/blog/openhands-joins-micro1
+    title: "OpenHands Blog: OpenHands is joining micro1"
+    quote: "As a frontier data lab, micro1 provides the fuel that powers intelligence. They work closely with every major lab to train models that are powerful, efficient, and safe."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094622/https://www.openhands.dev/blog/openhands-joins-micro1
+  local-storage:
+    url: https://docs.openhands.dev/openhands/usage/agent-canvas/setup
+    title: "OpenHands docs: Install Agent Canvas"
+    quote: "Your settings and conversation data are stored outside the package or image"
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094656/https://docs.openhands.dev/openhands/usage/agent-canvas/setup
+  local-uninstall:
+    url: https://docs.openhands.dev/openhands/usage/agent-canvas/setup
+    title: "OpenHands docs: Install Agent Canvas"
+    quote: "Uninstalling the package or image does not automatically remove your persisted data."
+    read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094656/https://docs.openhands.dev/openhands/usage/agent-canvas/setup

@@ -94,6 +94,15 @@
   quote: "Subject to disclosures or user settings, your User Content may be used to improve our products and services and train our models or third-party models."
   before: https://web.archive.org/web/20261209222748/https://spacexsi.com/legal/x-subscription-terms-of-service
 
+- date: 2026-12-21
+  tool: openhands
+  kind: policy
+  title: OpenHands is joining micro1, and will offer free tokens for your data
+  summary: micro1 is a data company that works with AI labs to train their models. OpenHands says that people on its hosted and open source versions will be able to opt in to sharing data with micro1, and get free tokens for it. There's no date for that yet.
+  url: https://www.openhands.dev/blog/openhands-joins-micro1
+  source: "OpenHands Blog: OpenHands is joining micro1"
+  quote: "our SaaS and open source users will be able to opt into free tokens, in exchange for sharing data back with micro1"
+
 - date: 2026-12-17
   tool: lovable
   kind: policy
@@ -120,6 +129,16 @@
   url: https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html
   source: "Google Workspace Updates: Simplify and manage Google Antigravity usage for Google Workspace accounts"
   quote: "Your Workspace content is not used to train foundational Gemini models without explicit permission."
+
+- date: 2026-12-10
+  tool: openhands
+  kind: policy
+  title: OpenHands can now sell de-identified copies of your code for AI training
+  summary: Its new terms let it train on your code and prompts, and license or sell them to other companies once they're de-identified. That includes any private repos you connect, and there's no opt-out short of a paid enterprise agreement. The old terms only gave it a licence to use your content to run the service, though its privacy policy already let it train on it.
+  url: https://www.openhands.dev/tos
+  source: OpenHands Terms of Service
+  quote: "we may use User Content, Output, and Usage Data to develop and train AI models and may license or sell such data, solely as De-Identified Data, to third parties"
+  before: https://web.archive.org/web/20261105153437/https://www.openhands.dev/tos
 
 - date: 2026-11-30
   tool: bolt
