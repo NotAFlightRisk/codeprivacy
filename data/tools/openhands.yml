@@ -148,6 +148,7 @@ sources:
     title: "OpenHands Blog: Introducing OpenHands Teams"
     quote: "a new self-service way for developers and engineering teams to access OpenHands Enterprise"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20261222094705/https://www.openhands.dev/blog/introducing-openhands-teams
   faq-self-hosted:
     url: https://www.openhands.dev/assets/docs/OHE_Security_FAQ_22-July-2026.pdf
     title: OpenHands Enterprise Security FAQ
