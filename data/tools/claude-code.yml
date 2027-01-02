@@ -261,23 +261,28 @@ sources:
     title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
     quote: "we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20270102041058/https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
   sift-web:
     url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
     title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
     quote: "Claude Code on the web: January to May 2026"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20270102041058/https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
   sift-desktop:
     url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
     title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
     quote: "Claude Code on Claude Desktop: January to December 2026"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20270102041058/https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
   sift-not-terminal:
     url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
     title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
     quote: "Titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal (CLI)"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20270102041058/https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
   sift-quotes-prompts:
     url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
     title: "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider"
     quote: "they can also quote prompts word-for-word, and be edited by users directly"
     read: 2027-01-01
+    archive: https://web.archive.org/web/20270102041058/https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
