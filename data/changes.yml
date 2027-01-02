@@ -169,6 +169,16 @@
   quote: "Plans outside Enterprise can no longer turn session contents sync off, and the setting reads as locked"
 
 - date: 2026-11-18
+  tool: openai-codex
+  kind: policy
+  title: OpenAI stops mentioning Codex's separate training switch for environments
+  summary: Its help pages used to say that Codex had its own setting, called Include environments, for training on extra context from your environments, and that opting out in ChatGPT didn't change it. That line went between 15 and 18 November. They still say that opting out in ChatGPT covers your Codex tasks, but not what happened to the other setting.
+  url: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+  source: "OpenAI Help Center: Data controls in ChatGPT"
+  quote: "If you use Codex with a personal ChatGPT account, you can review or change your model-training preference in ChatGPT on the web"
+  before: https://web.archive.org/web/20261115135120/https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+
+- date: 2026-11-18
   tool: qwen-code
   kind: policy
   title: QwenCloud takes down its zero data retention page
