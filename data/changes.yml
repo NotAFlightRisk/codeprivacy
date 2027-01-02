@@ -273,6 +273,16 @@
   quote: "we're now formally extending our zero and minimal data retention policy to all Amp users and workspaces, not just to our Enterprise tier"
 
 - date: 2026-09-10
+  tool: builder-io
+  kind: policy
+  title: Builder.io's main agreement now allows training on every plan below Enterprise
+  summary: The clause is new, and doesn't mention a way to turn training off. Its AI terms do though, and they come first where the two disagree. They've let it train on free accounts since at least April 2025, and on paid ones below Enterprise unless you turn it off in your settings.
+  url: https://www.builder.io/legal/terms
+  source: "Builder.io: SaaS Services Agreement"
+  quote: "Unless Customer is on an Enterprise Order Form, Builder reserves the right to use Customer Data to train, retrain, fine-tune, or otherwise develop its artificial intelligence and machine-learning models."
+  before: https://web.archive.org/web/20260815064207/https://www.builder.io/legal/terms
+
+- date: 2026-09-10
   tool: qwen-code
   kind: policy
   title: Qwen's terms start letting it train on your content by default
