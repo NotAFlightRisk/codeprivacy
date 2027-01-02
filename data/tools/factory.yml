@@ -98,12 +98,12 @@ plans:
 gotchas:
   - text: Factory says your sessions sync to its cloud by default, including the contents of files Droid reads, even if you use your own model.
     sources: [sync-default, sync-own-model]
-  - text: Since November 2026, Factory's release notes say that only Enterprise can turn session sync off, which keeps sessions on your own machines. Its docs still say you can tag a new session local-only to skip it.
-    sources: [changelog-sync-locked, sync-off-local, local-only-tag]
+  - text: Since November 2026, Factory's release notes say that only Enterprise can turn session sync off, which keeps sessions on your own machines. Its docs say you can skip it for one run with a flag, or tag a new session local-only, but not which plans that works on.
+    sources: [changelog-sync-locked, sync-off-local, sync-off-flag, local-only-tag]
   - text: The terms for individual plans don't mention training. They do let Factory use aggregated, de-identified data from your use to improve its products.
     sources: [individual-terms-aggregated]
-  - text: Archiving a session only hides it, and turning sync off doesn't delete what Factory already has.
-    sources: [archive-keeps, sync-off-keeps]
+  - text: Archiving a session only hides it, and turning sync off doesn't delete what Factory already has. Even with it off, Factory says it still gets most of Droid's messages for work you hand over from apps like Slack.
+    sources: [archive-keeps, sync-off-keeps, sync-off-delegated, delegated-from]
   - text: Factory says Anthropic's Fable models come with 30 days' data retention, and that an organisation's admin has to opt in to it.
     sources: [anthropic-30-days, anthropic-opt-in]
 looked:
@@ -254,6 +254,12 @@ sources:
     quote: "Your own endpoint does not change the other flows: while cloud session sync is on, the transcript still syncs to Factory"
     read: 2026-12-24
     archive: https://web.archive.org/web/20261208220419/https://docs.factory.com/enterprise/privacy-and-data-flows
+  sync-off-flag:
+    url: https://docs.factory.com/droid-cli/cli-reference
+    title: "Factory docs: Droid CLI Reference"
+    quote: "Set cloudSessionSync to false for this run, so its session contents are not synced to Factory."
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261210140725/https://docs.factory.com/droid-cli/cli-reference
   local-only-tag:
     url: https://docs.factory.com/enterprise/privacy-and-data-flows
     title: "Factory docs: Data Flows & Privacy"
@@ -276,7 +282,19 @@ sources:
     url: https://docs.factory.com/enterprise/droid-session-data
     title: "Factory docs: What leaves the machine during a Droid turn"
     quote: "Turning off sync does not delete a transcript already synced to Factory."
-    read: 2026-12-24
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261224144747/https://docs.factory.com/enterprise/droid-session-data
+  sync-off-delegated:
+    url: https://docs.factory.com/enterprise/droid-session-data
+    title: "Factory docs: What leaves the machine during a Droid turn"
+    quote: "A delegated session still sends Factory a notice that it started, its running and idle status, Factory Droid's messages other than user-only ones"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261224144747/https://docs.factory.com/enterprise/droid-session-data
+  delegated-from:
+    url: https://docs.factory.com/enterprise/droid-session-data
+    title: "Factory docs: What leaves the machine during a Droid turn"
+    quote: "Delegated sessions include work handed to Droid from a delegation app such as Slack or Linear"
+    read: 2027-01-02
     archive: https://web.archive.org/web/20261224144747/https://docs.factory.com/enterprise/droid-session-data
   anthropic-30-days:
     url: https://docs.factory.com/models
