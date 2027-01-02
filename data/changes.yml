@@ -446,8 +446,8 @@
 - date: 2026-05-27
   tool: kimi-code
   kind: policy
-  title: Kimi's API terms spell out that it can train on what you send
-  summary: This is for Kimi Code with an Open Platform API key. The terms already let it use your content to improve its services, but didn't mention training. They do now, and if you don't want it, you have to ask about a written agreement.
+  title: Kimi's API terms now spell out that your content can train its models
+  summary: This is for Kimi Code with an Open Platform API key. The terms already let it use your content to improve its services, but didn't mention training. They do now. If you don't want it, they say to ask about a written agreement, but don't promise you'll get one.
   url: https://platform.kimi.ai/docs/agreement/modeluse
   source: "Kimi Open Platform: Terms of Service"
   quote: "Customer who requires restrictions on the use of Customer Content for training or improving Moonshot AI models may contact Moonshot AI to discuss available enterprise arrangements or separate written agreements."
