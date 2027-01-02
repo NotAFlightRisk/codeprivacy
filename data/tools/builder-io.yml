@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://codeprivacy.peng.ly/schema/tool.json
+name: Builder.io
+vendor: Builder.io
+kind: assistant
+site: https://www.builder.io/
+domains: [builder.io]
+plans:
+  - id: free
+    label: Free
+    type: individual
+    price: free
+    trains:
+      value: default-on
+      note: Builder's AI terms let it train on what free accounts put in, and its docs say that AI training is always on for them.
+      sources: [terms-free, docs-free]
+    optout:
+      value: nobody
+      note: Builder's docs say that it can't be turned off on a free account, only on a paid one.
+      sources: [docs-free, docs-turn-off]
+    retention:
+      value: as-needed
+      note: Builder's AI terms say that it only stores what you give the AI when that's needed to fix errors, and don't give a time limit.
+      sources: [terms-storage]
+    zdr:
+      value: never
+      note: Builder's pricing page doesn't include Privacy Mode, its version of zero retention, on this plan. It's only for Enterprise.
+      sources: [pricing-privacy-mode, privacy-mode-enterprise]
+  - id: pro
+    label: Pro
+    type: individual
+    price: paid
+    trains:
+      value: default-on
+      note: Builder's AI terms let it train while AI Training is on in your settings, and its docs have that as on for paid plans below Enterprise.
+      sources: [terms-toggle, docs-paid]
+    optout:
+      value: you
+      note: Builder's AI terms and docs say you can turn it off in your settings, but its pricing page just says "On" for Pro, with the opt-out starting at Team.
+      sources: [terms-toggle, docs-turn-off]
+      conflict:
+        value: nobody
+        sources: [pricing-grid]
+    retention:
+      value: as-needed
+      note: Builder's AI terms say that it only stores what you give the AI when that's needed to fix errors, and don't give a time limit.
+      sources: [terms-storage]
+    zdr:
+      value: never
+      note: Builder's pricing page doesn't include Privacy Mode, its version of zero retention, on this plan. It's only for Enterprise.
+      sources: [pricing-privacy-mode, privacy-mode-enterprise]
+  - id: team
+    label: Team
+    type: team
+    price: paid
+    trains:
+      value: default-on
+      note: Builder's AI terms let it train while AI Training is on in your settings, and its docs have that as on for paid plans below Enterprise.
+      sources: [terms-toggle, docs-paid]
+    optout:
+      value: admin
+      note: Builder's AI terms say that it's a switch in the account's settings, and its pricing page lists the opt-out on this plan.
+      sources: [terms-toggle, pricing-opt-out]
+    retention:
+      value: as-needed
+      note: Builder's AI terms say that it only stores what you give the AI when that's needed to fix errors, and don't give a time limit.
+      sources: [terms-storage]
+    zdr:
+      value: never
+      note: Builder's pricing page doesn't include Privacy Mode, its version of zero retention, on this plan. It's only for Enterprise.
+      sources: [pricing-privacy-mode, privacy-mode-enterprise]
+  - id: enterprise
+    label: Enterprise
+    type: enterprise
+    price: quote
+    trains:
+      value: never
+      note: Builder's terms rule out training on the data of Enterprise customers, and its docs say that it can't be turned on.
+      sources: [terms-enterprise, docs-enterprise]
+    retention:
+      value: as-needed
+      note: Builder's AI terms only allow storage for fixing errors, with no time limit. Its docs say that sessions in Privacy Mode stay until they're deleted.
+      sources: [terms-storage]
+      conflict:
+        value: until-deleted
+        sources: [privacy-mode-storage]
+    zdr:
+      value: self-serve
+      partial: true
+      note: An admin can turn on Privacy Mode, which Builder calls a zero retention "equivalent". That's for unencrypted code, as it still stores encrypted sessions.
+      sources: [privacy-mode-zdr, privacy-mode-admin]
+gotchas:
+  - text: Privacy Mode only works in Builder's desktop app and command line tool, so it doesn't cover the version in your browser.
+    sources: [privacy-mode-where]
+  - text: Without Privacy Mode, Builder says that it holds the keys to the sessions it stores for you.
+    sources: [default-keys]
+  - text: Builder's main agreement lets it train on everyone below Enterprise, without mentioning a way to turn that off. Its AI terms do mention one, and they win where the two disagree.
+    sources: [agreement-training, agreement-order]
+  - text: Builder's privacy policy says that it doesn't train on personal data from Team. That doesn't cover the rest of what you give it, like your code.
+    sources: [policy-personal]
+  - text: If you leave, Builder's agreement gives you 30 days to get your data out. After that, it only says that it may delete it.
+    sources: [agreement-leaving]
+looked:
+  - https://www.builder.io/pricing
+  - https://www.builder.io/enterprise
+  - https://www.builder.io/legal/terms
+  - https://www.builder.io/legal/ai-terms
+  - https://www.builder.io/legal/privacy
+  - https://www.builder.io/legal/usdpa
+  - https://www.builder.io/legal/edpa
+  - https://www.builder.io/legal/security-addendum
+  - https://www.builder.io/legal/takedown
+  - https://www.builder.io/legal/aup
+  - https://www.builder.io/legal/platform-rules
+  - https://www.builder.io/c/docs/ai-use
+  - https://www.builder.io/c/docs/ai-models
+  - https://www.builder.io/c/docs/privacy-mode
+  - https://www.builder.io/c/docs/settings
+  - https://www.builder.io/c/docs/builder-code-project-settings
+  - https://www.builder.io/c/docs/managing-users
+sources:
+  terms-free:
+    url: https://www.builder.io/legal/ai-terms
+    title: Builder.io AI Terms
+    quote: "Builder may use Customer Data to train and improve the AI if the customer is on a free plan"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261102141810/https://www.builder.io/legal/ai-terms
+  terms-toggle:
+    url: https://www.builder.io/legal/ai-terms
+    title: Builder.io AI Terms
+    quote: "for customers on self-service accounts, if AI Training is toggled ON within your account settings"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261102141810/https://www.builder.io/legal/ai-terms
+  terms-storage:
+    url: https://www.builder.io/legal/ai-terms
+    title: Builder.io AI Terms
+    quote: "Builder will not store Customer Data provided to the AI, except as necessary for purposes of debugging and fixing errors in the Services"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261102141810/https://www.builder.io/legal/ai-terms
+  terms-enterprise:
+    url: https://www.builder.io/legal/terms
+    title: Builder.io SaaS Services Agreement
+    quote: "Customers on an Enterprise Order Form are excluded from this use, and Builder will not use their Customer Data for AI training purposes."
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261116181540/https://www.builder.io/legal/terms
+  agreement-training:
+    url: https://www.builder.io/legal/terms
+    title: Builder.io SaaS Services Agreement
+    quote: "Unless Customer is on an Enterprise Order Form, Builder reserves the right to use Customer Data to train, retrain, fine-tune, or otherwise develop its artificial intelligence and machine-learning models."
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261116181540/https://www.builder.io/legal/terms
+  agreement-order:
+    url: https://www.builder.io/legal/terms
+    title: Builder.io SaaS Services Agreement
+    quote: "In the event of a conflict between this Agreement and any incorporated document with respect to the subject matter of that document, the incorporated document prevails"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261116181540/https://www.builder.io/legal/terms
+  agreement-leaving:
+    url: https://www.builder.io/legal/terms
+    title: Builder.io SaaS Services Agreement
+    quote: "Builder will make all Customer Data available to Customer for electronic retrieval for a period of thirty (30) days, after which Builder may delete stored Customer Data"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261116181540/https://www.builder.io/legal/terms
+  docs-free:
+    url: https://www.builder.io/c/docs/ai-use
+    title: "Builder.io docs: How Builder uses AI"
+    quote: "Free On, cannot be toggled off"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811141457/https://www.builder.io/c/docs/ai-use
+  docs-paid:
+    url: https://www.builder.io/c/docs/ai-use
+    title: "Builder.io docs: How Builder uses AI"
+    quote: "Self-serve paid On, but can be toggled off"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811141457/https://www.builder.io/c/docs/ai-use
+  docs-turn-off:
+    url: https://www.builder.io/c/docs/ai-use
+    title: "Builder.io docs: How Builder uses AI"
+    quote: "For self-serve paid plans only, you can prevent the AI from using content for training"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811141457/https://www.builder.io/c/docs/ai-use
+  docs-enterprise:
+    url: https://www.builder.io/c/docs/ai-use
+    title: "Builder.io docs: How Builder uses AI"
+    quote: "Enterprise Off, cannot be toggled on"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811141457/https://www.builder.io/c/docs/ai-use
+  pricing-opt-out:
+    url: https://www.builder.io/pricing
+    title: Builder.io pricing
+    quote: "Everything in Pro, plus: AI training opt-out"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261215105138/https://www.builder.io/pricing
+  pricing-grid:
+    url: https://www.builder.io/pricing
+    title: Builder.io pricing
+    quote: "AI training On On Can opt-out Off"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261215105138/https://www.builder.io/pricing
+  pricing-privacy-mode:
+    url: https://www.builder.io/pricing
+    title: Builder.io pricing
+    quote: "Privacy mode Not included Not included Not included"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261215105138/https://www.builder.io/pricing
+  privacy-mode-enterprise:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "This feature is designed for enterprise customers who require strict data privacy controls."
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  privacy-mode-zdr:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "implements a Zero Data Retention (ZDR) equivalent policy which enforces the following: Builder does not retain unencrypted code after request completion."
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  privacy-mode-admin:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "Only space admins can modify these settings"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  privacy-mode-storage:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "persistent until manually deleted"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  privacy-mode-where:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "Privacy mode is only accessible through the Builder CLI and the Builder Desktop Application"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  default-keys:
+    url: https://www.builder.io/c/docs/privacy-mode
+    title: "Builder.io docs: Privacy mode"
+    quote: "Builder.io controls the encryption keys used to protect stored session data"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20260811142819/https://www.builder.io/c/docs/privacy-mode
+  policy-personal:
+    url: https://www.builder.io/legal/privacy
+    title: Builder.io Privacy Policy
+    quote: "for business customers on Enterprise and Team plans, Builder does not use personal data of our business customers to train, retrain, or fine-tune AI models"
+    read: 2027-01-02
+    archive: https://web.archive.org/web/20261124204212/https://www.builder.io/legal/privacy
