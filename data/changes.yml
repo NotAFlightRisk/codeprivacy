@@ -333,12 +333,12 @@
 - date: 2026-08-13
   tool: kimi-code
   kind: policy
-  title: Kimi's terms start letting you opt out of training
-  summary: Its old terms, from January 2024, let it train on what you send and had you agree not to object. The new ones still do by default, but you can opt out by emailing it. That only counts from then on, and it won't remove anything from training it's already done.
+  title: Kimi's terms say that opting out of training only counts from then on
+  summary: You could already opt out by email, but its terms from January 2026 didn't say what that meant for training it had already done. The new ones say that it doesn't have to remove anything from that.
   url: https://www.kimi.ai/user/agreement/modelUse?version=v2
   source: "Kimi Terms of Service"
-  quote: "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai."
-  before: https://web.archive.org/web/20260817145049/https://www.kimi.ai/user/agreement/modelUse
+  quote: "Opt-out applies prospectively only and does not require us to delete or remove Content already used in prior training cycles."
+  before: https://web.archive.org/web/20260725023338/https://www.kimi.com/user/agreement/modelUse?version=v2
 
 - date: 2026-08-11
   tool: claude-code
