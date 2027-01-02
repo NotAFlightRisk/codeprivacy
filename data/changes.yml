@@ -320,6 +320,16 @@
   quote: "Input and output data are used by default to train our artificial intelligence models, unless you opt out of training at any time."
   before: https://web.archive.org/web/20260829235937/https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
 
+- date: 2026-08-13
+  tool: kimi-code
+  kind: policy
+  title: Kimi's terms start letting you opt out of training
+  summary: Its old terms, from January 2024, let it train on what you send and had you agree not to object. The new ones still do by default, but you can opt out by emailing it. That only counts from then on, and it won't remove anything from training it's already done.
+  url: https://www.kimi.ai/user/agreement/modelUse?version=v2
+  source: "Kimi Terms of Service"
+  quote: "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai."
+  before: https://web.archive.org/web/20260817145049/https://www.kimi.ai/user/agreement/modelUse
+
 - date: 2026-08-11
   tool: claude-code
   kind: policy
@@ -432,6 +442,16 @@
   url: https://zed.dev/blog/terms-update
   source: "Zed: We Overhauled Our Terms of Service and Privacy Policy"
   quote: "zero data retention now has an exception for provider-designated covered models (such as Anthropic's Mythos-class models), which require short-term safety retention by the provider"
+
+- date: 2026-05-27
+  tool: kimi-code
+  kind: policy
+  title: Kimi's API terms now spell out that your content can train its models
+  summary: This is for Kimi Code with an Open Platform API key. The terms already let it use your content to improve its services, but didn't mention training. They do now. If you don't want it, they say to ask about a written agreement, but don't promise you'll get one.
+  url: https://platform.kimi.ai/docs/agreement/modeluse
+  source: "Kimi Open Platform: Terms of Service"
+  quote: "Customer who requires restrictions on the use of Customer Content for training or improving Moonshot AI models may contact Moonshot AI to discuss available enterprise arrangements or separate written agreements."
+  before: https://web.archive.org/web/20260521013852/https://platform.kimi.ai/docs/agreement/modeluse
 
 - date: 2026-04-24
   tool: github-copilot
